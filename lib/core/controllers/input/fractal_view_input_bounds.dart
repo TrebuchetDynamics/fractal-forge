@@ -1,7 +1,11 @@
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart'
-    show kJuliaVariantSpecs, kPerturbableEscapeTimeIds;
+    show
+        kJuliaVariantSpecs,
+        kPerturbableEscapeTimeIds,
+        multibrotDegree,
+        multibrotOpeningDegrees;
 import 'package:vector_math/vector_math_64.dart';
 
 /// Pure bounds for gesture/view input accepted by FractalController.
@@ -36,10 +40,14 @@ final class FractalViewInputBounds {
     'multibrot3': 3,
     'multibrot4': 4,
     'multibrot5': 5,
+    ...multibrotOpeningDegrees,
   };
 
   /// The shader and viewer share the same explicit registrations.
   static bool supportsDeepZoom(String moduleId, Object? power) {
+    if (multibrotOpeningDegrees.containsKey(moduleId)) {
+      return multibrotDegree(moduleId, power) != null;
+    }
     final degree = perturbationPowers[moduleId];
     return (degree == null || power == degree) &&
         (kPerturbableEscapeTimeIds.contains(moduleId) ||

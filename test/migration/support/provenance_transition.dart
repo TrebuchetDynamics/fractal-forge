@@ -327,6 +327,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == mandelbrotPerturbationTask ||
           s['task'] == deepZoomPerturbationTask ||
           s['task'] == scaledPerturbationTask ||
+          s['task'] == integerPowersTask ||
           s['task'] == extraJuliaTask ||
           s['task'] == juliaDeDeepZoomTask ||
           s['task'] == newtonZ5DeepZoomTask ||

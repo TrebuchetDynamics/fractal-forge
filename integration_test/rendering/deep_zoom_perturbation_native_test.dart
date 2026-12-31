@@ -8,6 +8,12 @@ import '../../test/helpers/deep_zoom_oracle.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  testWidgets('native Multibrot edits switch degree and relief shading', (
+    tester,
+  ) async {
+    await tester.runAsync(expectMultibrotPowerEdit);
+  });
+
   testWidgets('native Julia at 1e20 matches the deep oracle', (tester) async {
     await tester.runAsync(() => expectDeepJuliaFrame(deepJuliaZoom));
   });
@@ -33,6 +39,14 @@ void main() {
     });
     testWidgets('native Burning Ship at $zoom', (tester) async {
       await tester.runAsync(() => expectDeepBurningShipFrame(zoom));
+    });
+  }
+
+  for (final id in multibrotBoundaries.keys) {
+    testWidgets('native $id opening matches the integer power oracle', (
+      tester,
+    ) async {
+      await tester.runAsync(() => expectMultibrotFrames(id));
     });
   }
 

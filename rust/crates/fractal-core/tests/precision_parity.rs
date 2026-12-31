@@ -217,6 +217,24 @@ fn named_policy_helpers_and_ordered_hysteresis() {
         };
         assert!(decide(unsupported, true).uses_cpu_renderer(), "{module_id}");
     }
+    for power in [-6.0_f64, 5.0, 6.0, 7.0, 7.0_f64.next_up(), 7.05, 20.0, 21.0] {
+        let sample = Sample {
+            module_id: "multibrot6",
+            dimension: &Dimension::TwoD,
+            zoom: 1e20,
+            power,
+            capabilities: perturbable,
+        };
+        assert_eq!(
+            decide(sample, true).uses_perturbation_gpu(),
+            matches!(power, 6.0 | 7.0 | 20.0)
+        );
+        let locked = Sample {
+            module_id: "f0094_multibrot_z_19",
+            ..sample
+        };
+        assert!(decide(locked, true).uses_perturbation_gpu());
+    }
     assert_eq!(
         gpu_renderable_ceiling_zoom("burning_ship", perturbable),
         1e30

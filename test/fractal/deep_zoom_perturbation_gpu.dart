@@ -81,6 +81,78 @@ Future<void> expectFamilyFrame(DeepBoundary fixture, double zoom) =>
       phoenixP: fixture.memory,
     );
 
+/// Check the opening controls against independent deep frames, and compare
+/// the shallow opening and relief palettes with the standalone renderer.
+Future<void> expectMultibrotFrames(String id) async {
+  final fixture = multibrotBoundaries[id]!;
+  final standard = ModuleRegistry().byId(id);
+  final preset = standard.defaultPreset;
+  expect(preset.params['power'], fixture.degree);
+  expect(preset.params['colorScheme'], 0);
+  final module = buildEscapeTimePerturbModule(standard);
+  debugPrint(
+    '$id power=${fixture.degree} center=(${fixture.x},${fixture.y}) bits=${fixture.center.bits}',
+  );
+  for (final zoom in familyZooms) {
+    final state = FractalRenderState(
+      view: preset.view.copyWith(
+        deepAnchor: fixture.center,
+        pan: Vector2.zero(),
+        zoom: zoom,
+      ),
+      params: preset.params,
+      transparentBackground: false,
+    );
+    final actual = await _draw(module, state, _deepFrameSize);
+    _expectOracleMatch(
+      actual,
+      fixture.render(zoom, (preset.params['iterations'] as num).toInt()),
+      _deepFrameSize,
+      '$id $zoom',
+    );
+  }
+  await _expectMultibrotOverlap(standard, module, fixture.degree, id);
+}
+
+/// A live power edit must change the recurrence, not just the orbit cache key.
+Future<void> expectMultibrotPowerEdit() async {
+  final standard = ModuleRegistry().byId('multibrot6');
+  final module = buildEscapeTimePerturbModule(standard);
+  for (final degree in [6, 7]) {
+    await _expectMultibrotOverlap(standard, module, degree, 'edit to $degree');
+  }
+}
+
+Future<void> _expectMultibrotOverlap(
+  FractalModule standard,
+  EscapeTimePerturbModule module,
+  int degree,
+  String label,
+) async {
+  final preset = standard.defaultPreset;
+  // Exercise all four normal-map base palettes before switching on relief.
+  for (final scheme in [0, 1, 2, 3, 53]) {
+    final shallow = FractalRenderState(
+      view: preset.view.copyWith(pan: Vector2(0.8, 0.125), zoom: 1),
+      params: {
+        ...preset.params,
+        'power': degree.toDouble(),
+        'colorScheme': scheme,
+        'iterations': 24,
+      },
+      transparentBackground: false,
+    );
+    final actual = await _draw(module, shallow, _deepFrameSize);
+    final plain = await _draw(standard, shallow, _deepFrameSize);
+    _expectOracleMatch(
+      actual,
+      plain,
+      _deepFrameSize,
+      '$label shallow scheme=$scheme',
+    );
+  }
+}
+
 /// Qualify the actual opening seed, orientation and palette, not core Julia.
 Future<void> expectJuliaPresetFrames(String id) async {
   final fixture = juliaBoundaries[id]!;
@@ -400,6 +472,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   final boundary = GlobalKey();
   final sink = FractalRenderSnapshotSink();
   final fixture = juliaBoundaries[id];
+  final multibrot = multibrotBoundaries[id];
   // Buffalo Julia's fixed point needs ~172 steps to resolve 1e60; exercise
   // the endpoint camera first, then export at 1e30 within Android's 160 cap.
   final zoom = id == 'buffalo_julia' ? 1e30 : 1e60;
@@ -408,6 +481,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
       kJuliaVariantSpecs[id]?.cReal == null &&
       kJuliaVariantSpecs.containsKey(id);
   final anchor =
+      multibrot?.center ??
       fixture?.center ??
       switch (id) {
         'mandelbrot' => DeepPoint.parse('-2', '0', bits: _bits),
@@ -453,7 +527,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   if (zoom != 1e60) controller.updateZoom(zoom);
   final pixel = 1 / (zoom * _deepFrameSize);
   controller.updatePan(Vector2(pixel, 0));
-  if (fixture != null) {
+  if (fixture != null || multibrot != null) {
     final uri = DeepLinkService.buildWebUri(
       moduleId: id,
       params: controller.params,
@@ -470,8 +544,12 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
       view: link.toViewState(),
       animateModule: false,
     );
-    expect(controller.params['juliaCReal'], fixture.real);
-    expect(controller.params['juliaCImag'], fixture.imaginary);
+    if (multibrot != null) {
+      expect(controller.params['power'], multibrot.degree);
+    } else {
+      expect(controller.params['juliaCReal'], fixture!.real);
+      expect(controller.params['juliaCImag'], fixture.imaginary);
+    }
     expect(controller.view.effectiveCenter(0), anchor.translate(pixel, 0));
   }
   final stopwatch = Stopwatch()..start();

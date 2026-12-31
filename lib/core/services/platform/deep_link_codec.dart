@@ -779,7 +779,7 @@ class DeepLinkCodec {
             ) ||
             (FractalViewInputBounds.perturbationPowers.containsKey(type) &&
                 query['power'] != null &&
-                power == null) ||
+                (power == null || power != double.tryParse(query['power']!))) ||
             bits == null ||
             query['db'] != bits.toString() ||
             bits < DeepPoint.bitsForZoom(deepZoom) ||

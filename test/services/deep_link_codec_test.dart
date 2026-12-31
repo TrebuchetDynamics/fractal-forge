@@ -303,6 +303,8 @@ void main() {
       base.replaceFirst('mandelbrot', 'tricorn&power=3'),
       base.replaceFirst('mandelbrot', 'multibrot5&power=4'),
       base.replaceFirst('mandelbrot', 'multibrot4&power=bad'),
+      base.replaceFirst('mandelbrot', 'multibrot6&power=7.05'),
+      base.replaceFirst('mandelbrot', 'multibrot6&power=20.000000000000004'),
       base.replaceFirst('mandelbrot', 'burning_ship&power=3'),
       '$base&dx=0e0',
     ]) {

@@ -406,6 +406,63 @@ the settled GPU draw byte for byte. Timings are single samples.
 | [`f0202_lacework_julia`](../../test/helpers/julia_boundaries.dart#L190) | 0.3,-0.5 | 100.00% | 64 / 16384 / 2522 / 1659 | 91 / 16384 / 2104 / 3041 | 171 / 16384 / 2472 / 3394 | 312 / 465789 |
 | [`yinfinite_julia`](../../test/helpers/julia_boundaries.dart#L198) | 0.252235,0.000169836 | 100.00% | 68 / 16384 / 655 / 1769 | 96 / 16384 / 734 / 2426 | 182 / 16384 / 742 / 2865 | 352 / 488410 |
 
+## Multibrot integer power qualification
+
+**#1172, 2026-12-30:** 186/186 native tests passed on WayDroid Android 13 x86_64
+(`192.168.240.112:5555`), Flutter 3.47.9, Skia (Impeller off), AMD Radeon
+navi21, Mesa 26.0.5 OpenGL ES 3.2. Physical Android is deferred to #1176.
+Debug APK SHA-256: `721a88c9e1b29607414c86f80fc802bee943ec2295f50115885c93e749c35fae`.
+
+```sh
+timeout 30 python3 tool/generate_multibrot_boundaries.py  # mpmath 1.3
+timeout 1600 flutter test --no-pub -r expanded --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
+```
+
+Each linked 320-bit centre takes the critical point to a repelling fixed
+point in two steps. The host uses this analytic orbit and a binary64
+divided difference, not the GPU orbit texture. On returns inside the unit
+disk it computes the next offset from c directly. Direct 448-bit iteration
+checks five pixels per depth plus two near-critical returns that caught
+false early escapes in the first host comparison.
+
+Across the 45 pairs of 128×128 frames, distinct columns were 128/128
+(host/GPU), except for degree 13 at 1e20 (128/126) and degree 20 at 1e20
+(126/128) and 1e30 (126/123). Depth cells
+show **pixels within ±2 per RGBA channel out of 16,384 / GPU colours /
+exact orbit + readback µs** at the opening iteration budget. Shallow cells
+show matching pixels against the original shader for schemes **0 / 53**
+(zoom 1, pan (0.8, 0.125), 24 iterations). Schemes 1–3 also passed.
+After a one-pixel pan and exact
+link reopen at 1e60, every decoded PNG matched the settled render byte for
+byte. PNG cells show **iterations / colours / viewer + capture µs**.
+Timings are single samples.
+
+The run starts by comparing both shaders during a 6→7 edit, then checks
+all openings after rendering other families. Scheme 53 matched 16,330 and
+16,323 pixels during the edit. Earlier runs warming only the shared shader
+before the comparison showed different interior colours for scheme 53.
+The procedural `fract(sin(...)*43758.5453)` phase is sensitive to GPU
+rounding; the paired checks do not establish identical colours across
+compiler states or drivers.
+
+| Opening power and centre | Iterations | Shallow | 1e20 | 1e30 | 1e60 | PNG |
+|---|---:|---:|---:|---:|---:|---:|
+| [`multibrot6`](../../test/helpers/multibrot_boundaries.dart#L6) | 200 | 16324 / 16340 | 16364 / 324 / 3924 | 16373 / 285 / 1173 | 16341 / 337 / 1066 | 160 / 334 / 472851 |
+| [`multibrot7`](../../test/helpers/multibrot_boundaries.dart#L13) | 200 | 16308 / 16323 | 16356 / 326 / 2262 | 16351 / 347 / 1181 | 16368 / 297 / 1116 | 160 / 298 / 472107 |
+| [`multibrot8`](../../test/helpers/multibrot_boundaries.dart#L20) | 200 | 16298 / 16315 | 16360 / 338 / 2175 | 16371 / 296 / 865 | 16363 / 325 / 984 | 160 / 319 / 473246 |
+| [`multibrot9`](../../test/helpers/multibrot_boundaries.dart#L27) | 200 | 16292 / 16322 | 16342 / 308 / 3029 | 16345 / 312 / 1494 | 16345 / 330 / 1443 | 160 / 333 / 473920 |
+| [`multibrot10`](../../test/helpers/multibrot_boundaries.dart#L34) | 200 | 16295 / 16323 | 16356 / 342 / 3809 | 16361 / 313 / 1232 | 16345 / 355 / 1075 | 160 / 351 / 482802 |
+| [`multibrot11`](../../test/helpers/multibrot_boundaries.dart#L41) | 200 | 16315 / 16322 | 16347 / 334 / 2321 | 16351 / 367 / 969 | 16318 / 385 / 1133 | 160 / 383 / 474159 |
+| [`multibrot12`](../../test/helpers/multibrot_boundaries.dart#L48) | 200 | 16329 / 16342 | 16283 / 404 / 2607 | 16279 / 395 / 1371 | 16247 / 452 / 1461 | 160 / 459 / 465302 |
+| [`f0088_multibrot_z_13`](../../test/helpers/multibrot_boundaries.dart#L55) | 180 | 16302 / 16328 | 16369 / 303 / 2594 | 16351 / 366 / 1231 | 16319 / 446 / 1199 | 160 / 453 / 464196 |
+| [`f0089_multibrot_z_14`](../../test/helpers/multibrot_boundaries.dart#L62) | 180 | 16317 / 16332 | 16242 / 376 / 3270 | 16207 / 418 / 1163 | 16210 / 457 / 1494 | 160 / 449 / 472753 |
+| [`f0090_multibrot_z_15`](../../test/helpers/multibrot_boundaries.dart#L69) | 180 | 16317 / 16325 | 16278 / 431 / 2829 | 16309 / 378 / 913 | 16166 / 534 / 1013 | 160 / 532 / 470626 |
+| [`f0091_multibrot_z_16`](../../test/helpers/multibrot_boundaries.dart#L76) | 180 | 16325 / 16334 | 16320 / 340 / 2956 | 16233 / 413 / 1404 | 16220 / 464 / 1477 | 160 / 452 / 473993 |
+| [`f0092_multibrot_z_17`](../../test/helpers/multibrot_boundaries.dart#L83) | 180 | 16322 / 16328 | 16310 / 358 / 2640 | 16249 / 500 / 1431 | 16340 / 398 / 1105 | 160 / 404 / 476523 |
+| [`f0093_multibrot_z_18`](../../test/helpers/multibrot_boundaries.dart#L90) | 180 | 16324 / 16344 | 16042 / 416 / 2799 | 16279 / 356 / 1097 | 16035 / 532 / 1205 | 160 / 535 / 475284 |
+| [`f0094_multibrot_z_19`](../../test/helpers/multibrot_boundaries.dart#L97) | 240 | 16315 / 16320 | 16064 / 535 / 3320 | 15998 / 411 / 1265 | 15959 / 459 / 1359 | 160 / 462 / 465078 |
+| [`f0095_multibrot_z_20`](../../test/helpers/multibrot_boundaries.dart#L104) | 180 | 16336 / 16349 | 16118 / 461 / 4713 | 15934 / 501 / 1724 | 16058 / 489 / 1435 | 160 / 489 / 467737 |
+
 ## Rust precision policy parity
 
 [`precision_parity_test.dart`](../../test/migration/precision_parity_test.dart)

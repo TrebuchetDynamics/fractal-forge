@@ -446,6 +446,7 @@ void main() {
       traceBandsTask,
       scaledPerturbationTask,
       extraJuliaTask,
+      integerPowersTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

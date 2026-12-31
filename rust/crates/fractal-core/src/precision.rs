@@ -130,6 +130,11 @@ pub fn decide(sample: Sample<'_>, cpu_fallback_active: bool) -> Decision<'_> {
         "multibrot3" => sample.power == 3.0,
         "multibrot4" => sample.power == 4.0,
         "multibrot5" => sample.power == 5.0,
+        // Shared z^13..20 openings lock power; only these seven are editable.
+        "multibrot6" | "multibrot7" | "multibrot8" | "multibrot9" | "multibrot10"
+        | "multibrot11" | "multibrot12" => {
+            (6.0..=20.0).contains(&sample.power) && sample.power.fract() == 0.0
+        }
         _ => true,
     };
     let lower = if sample.module_id == "mandelbrot" {

@@ -1,0 +1,1631 @@
+{
+  "base_revision": "d9165c3feabb542685448483540a9daf68c0e774",
+  "binding_changes": [
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "capabilities",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "capabilities",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "capabilities",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "capabilities",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
+      "map": "capabilities",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "modules",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "modules",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "modules",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "modules",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
+      "map": "modules",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "param-interpolation",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "param-interpolation",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "param-interpolation",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "param-interpolation",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
+      "before": "04d34f71d2d596e52848afe34bdbb63fed40c96e4141cd878314a29ab5a10446",
+      "map": "param-interpolation",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "parameters",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "parameters",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "parameters",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "parameters",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
+      "map": "parameters",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "physical-events",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "physical-events",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "d3d75091dc9d5bd0e45b2efdf91ac469b36e9fb249df4e2b9870df77d29bc8f6",
+      "before": "66b553cb2ca71b85a8da77824e14ca7aab9ec5d7d83e899e860ec931ff8a0495",
+      "map": "physical-events",
+      "path": "lib/core/services/platform/deep_link_codec.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "physical-events",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "01c25e80928d16d2cb6744faa45e4ff8ab87900ece78ae6b153bf9898d1151ae",
+      "before": "d832763c2bcfa0f8e78f1f59254a976e851fdc6873f256a7b0ee8d773e861322",
+      "map": "physical-events",
+      "path": "lib/features/looper/looper_controller.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "physical-events",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "c0fb8a27840f39e51d15220374508a8ad6e9a91b06d6826f90b76a6fea6528ba",
+      "before": "920521f8346b13410c08c65e88cb20348e764bed10f4a1c4c0864cd13a6b31b9",
+      "map": "physical-events",
+      "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
+    },
+    {
+      "after": "ecf760f04f7e5fd5f813b022ecebf49cf0ec76e1649d31db3d554027bd777b7a",
+      "before": "343b44908feea75a316cfbd7c6b87b818cff9230a5818b113f34279476d2359e",
+      "map": "physical-events",
+      "path": "lib/features/viewer/diagnostics/gpu_health_probe.dart"
+    },
+    {
+      "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
+      "before": "04d34f71d2d596e52848afe34bdbb63fed40c96e4141cd878314a29ab5a10446",
+      "map": "physical-events",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "precision-replay",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "precision-replay",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "precision-replay",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "precision-replay",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
+      "before": "04d34f71d2d596e52848afe34bdbb63fed40c96e4141cd878314a29ab5a10446",
+      "map": "precision-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "presets",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "presets",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "presets",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "presets",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
+      "map": "presets",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "randomization",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "randomization",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "randomization",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "randomization",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
+      "before": "04d34f71d2d596e52848afe34bdbb63fed40c96e4141cd878314a29ab5a10446",
+      "map": "randomization",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "reference",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "reference",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "reference",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "reference",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "c0fb8a27840f39e51d15220374508a8ad6e9a91b06d6826f90b76a6fea6528ba",
+      "before": "920521f8346b13410c08c65e88cb20348e764bed10f4a1c4c0864cd13a6b31b9",
+      "map": "reference",
+      "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
+    },
+    {
+      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
+      "map": "reference",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
+      "before": "04d34f71d2d596e52848afe34bdbb63fed40c96e4141cd878314a29ab5a10446",
+      "map": "reference",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "shader-contracts",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "shader-contracts",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "shader-contracts",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "shader-contracts",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
+      "map": "shader-contracts",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
+      "before": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+      "map": "state-replay",
+      "path": "lib/core/controllers/input/fractal_view_input_bounds.dart"
+    },
+    {
+      "after": "9d7dd34d05b990bc2d00390668c6293825965c90d7cd7e7c8e75cd20a9c9cc88",
+      "before": "9f2b02becd36c70765c456231f275164d379aa6910a44676d37f0d4538d26794",
+      "map": "state-replay",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "17779884e5884c1a919f09a31822d7a12b5bca59776ca718f51c0d5639923c6e",
+      "before": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+      "map": "state-replay",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "776f01a674616a41306804032f70f8688c2711b9c3a9531eb73aae961d85ae44",
+      "before": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+      "map": "state-replay",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
+      "before": "04d34f71d2d596e52848afe34bdbb63fed40c96e4141cd878314a29ab5a10446",
+      "map": "state-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "95617322ac9e1ee3579302b4c9e772cac5c35a005ee7e6c27f5981d6564417b0",
+  "compiled_artifacts": [],
+  "parent_identity": "4e2445f14da8808a7da2f775a6a3b8d8029c3def5aca10c8ceb0080c2c53dbd3",
+  "schema": 2,
+  "semantic_deltas": {
+    "capabilities": [
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/231/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/231/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/231/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/231/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/231/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/232/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/232/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/232/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/232/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/232/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/233/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/233/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/233/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/233/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/233/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/234/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/234/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/234/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/234/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/234/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/235/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/235/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/235/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/235/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/235/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/236/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/236/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/236/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/236/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/236/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/237/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/237/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/237/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/237/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/237/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/238/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/238/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/238/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/238/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/238/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/830/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/830/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "cpuPrecision",
+          "path": "cpu",
+          "shader_asset": null,
+          "tier": "precisionRefine",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/830/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "cpuPrecision",
+          "path": "cpu",
+          "shader_asset": null,
+          "tier": "precisionRefine",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/830/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "cpuPrecision",
+          "path": "cpu",
+          "shader_asset": null,
+          "tier": "precisionRefine",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/830/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/831/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/831/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/831/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/831/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/831/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/832/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/832/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/832/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/832/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/832/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/836/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/836/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/836/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/836/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/836/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/837/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/837/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/837/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/837/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/837/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/838/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/838/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/838/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/838/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/838/precision_samples/5"
+      },
+      {
+        "after": 1e+30,
+        "before": 10000000.0,
+        "path": "/payload/records/839/gpu_ceiling_zoom"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 5000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 5000000.0
+        },
+        "path": "/payload/records/839/precision_samples/2"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 10000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 10000000.0
+        },
+        "path": "/payload/records/839/precision_samples/3"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000.0
+        },
+        "path": "/payload/records/839/precision_samples/4"
+      },
+      {
+        "after": {
+          "cpu_fallback_pending": false,
+          "exactness": "extendedGpuPreview",
+          "path": "gpuPerturbation",
+          "shader_asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "tier": "extendedGpu",
+          "zoom": 1000000000000.0
+        },
+        "before": {
+          "cpu_fallback_pending": false,
+          "exactness": "approximate",
+          "path": "gpuFloat",
+          "shader_asset": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag",
+          "tier": "realtimeGpu",
+          "zoom": 1000000000000.0
+        },
+        "path": "/payload/records/839/precision_samples/5"
+      }
+    ]
+  },
+  "task": "DEEP-ZOOM-002-INTEGER-POWERS"
+}
