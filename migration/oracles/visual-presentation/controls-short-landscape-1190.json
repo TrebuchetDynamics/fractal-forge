@@ -1,0 +1,53 @@
+{
+  "base_revision": "b6b22057d9beb22022ddb2358185fe20aca20916",
+  "binding_changes": [
+    {
+      "after": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "before": "b51d0d37cef242eb74d8990183ec9df697f868c7702cc2d0b89eedcb83869a0d",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "f2dfeb5d4aa6fbc39b727998789f7e7f11afded775f2b5a54dacb84600f73b8a",
+      "before": "9c7068e5fc91d6d40f804a13250ff85460571e06d83ba0da4abaf5ed9b2f1875",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_controls_hud.dart"
+    },
+    {
+      "after": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "before": "b51d0d37cef242eb74d8990183ec9df697f868c7702cc2d0b89eedcb83869a0d",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "before": "b51d0d37cef242eb74d8990183ec9df697f868c7702cc2d0b89eedcb83869a0d",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "before": "b51d0d37cef242eb74d8990183ec9df697f868c7702cc2d0b89eedcb83869a0d",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "before": "b51d0d37cef242eb74d8990183ec9df697f868c7702cc2d0b89eedcb83869a0d",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "before": "b51d0d37cef242eb74d8990183ec9df697f868c7702cc2d0b89eedcb83869a0d",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "236328dd75bc2e0e5ca9a26e9d0264d4d26e3ef7f436b8827671622acf18e707",
+  "compiled_artifacts": [],
+  "parent_identity": "6347f57455f8b3538739d77ee643bd7540fb428ec2bc46d32c85d7e366e5153b",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "CONTROLS-SHORT-LANDSCAPE-1190"
+}
