@@ -2277,6 +2277,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/export/export_options_sheet.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-ROW-ALIGNMENT-1192', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'lib/shared/widgets/fractal_math_summary.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

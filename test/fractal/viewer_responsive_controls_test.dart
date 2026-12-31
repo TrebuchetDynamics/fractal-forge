@@ -570,6 +570,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Mandelbrot slider label and value fit at 390px and 2x text', (
+    tester,
+  ) async {
+    await open(tester, size: const Size(390, 844), scale: 2);
+    final hud = find.byType(FractalControlsHud);
+    final l10n = AppLocalizations.of(tester.element(hud))!;
+    await tester.tap(find.byTooltip(l10n.viewerAllControls));
+    await tester.pumpAndSettle();
+    final label = find.text(l10n.paramIterations);
+    final value = find.text('${controller.params['iterations']}');
+    await reveal(tester, label);
+    expect(value.hitTestable(), findsOneWidget);
+    expect(tester.getTopRight(label).dx, lessThan(tester.getTopLeft(value).dx));
+    expect(tester.getRect(label).height, greaterThanOrEqualTo(26));
+    expect(tester.getRect(value).height, greaterThanOrEqualTo(28));
+    expect(tester.takeException(), isNull);
+  });
+
   const landscape = Size(844, 390);
   final summary = find.byType(FractalMathSummary);
   final details = find.text('Formula details');

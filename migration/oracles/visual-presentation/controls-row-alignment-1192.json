@@ -1,0 +1,59 @@
+{
+  "base_revision": "59414805152cc8ede1f7f70ff389b35763f47cea",
+  "binding_changes": [
+    {
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "dc9476c50ff73bb7d6668169f78470f3d0245c55817e11e31eb5c0a7ad280beb",
+      "before": "f2dfeb5d4aa6fbc39b727998789f7e7f11afded775f2b5a54dacb84600f73b8a",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_controls_hud.dart"
+    },
+    {
+      "after": "6d9feb8960ef3352ea7bfc8c3cf22a375ad61ae3c8b8c5e81d816a4164243c87",
+      "before": "beccef4b2353e41c0da8ab0f9e7dc72088f382a5632463290997fb75971395b5",
+      "map": "physical-events",
+      "path": "lib/shared/widgets/fractal_math_summary.dart"
+    },
+    {
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "3c1c0009f7f962cbcb90498c1cef369b74826163d6dccd7d7c21fba3b516aad9",
+  "compiled_artifacts": [],
+  "parent_identity": "003c975ee7d946e43df811eb48f0fc4f098cb523e111445eac2f0fd973796597",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "CONTROLS-ROW-ALIGNMENT-1192"
+}

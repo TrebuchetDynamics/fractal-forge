@@ -426,6 +426,13 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
               if (controlsFirst) mathSummary,
               if (widget.onPresets != null)
                 TextButton.icon(
+                  style: TextButton.styleFrom(
+                    minimumSize: Size.square(metrics.touchTarget),
+                    // Compact desktop density would shrink the 48 dp target.
+                    visualDensity: VisualDensity.standard,
+                    padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 16, 12),
+                    alignment: AlignmentDirectional.centerStart,
+                  ),
                   onPressed: widget.onPresets,
                   icon: const Icon(Icons.bookmarks_outlined),
                   label: Text(l10n.presetsTitle),
@@ -814,17 +821,20 @@ class _CompactHudSliderRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      valueLabel,
-                      textDirection: TextDirection.ltr,
-                      textAlign: TextAlign.end,
-                      style: TextStyle(
-                        color: colors.secondary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        valueLabel,
+                        textDirection: TextDirection.ltr,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          color: colors.secondary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
                       ),
                     ),
                   ),
