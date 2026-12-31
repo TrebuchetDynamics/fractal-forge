@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
+import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/features/viewer/rendering/compare_renderer.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -9,6 +11,99 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../helpers/viewer_test_app.dart';
 
 void main() {
+  final panel = find.byKey(const Key('viewerPanel'));
+  Future<void> openPhoneTool(
+    WidgetTester tester,
+    String key, {
+    bool reduced = false,
+  }) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'accessibility_reduced_motion': reduced,
+    });
+    await tester.pumpWidget(
+      await viewerTestApp(
+        theme: await viewerPhoneTheme(tester),
+        home: const FractalViewerScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final tool = find.byKey(ValueKey(key));
+    await tester.ensureVisible(tool);
+    await tester.pumpAndSettle();
+    if (key == 'viewerExportButton') {
+      await tester.tap(tool);
+    } else {
+      await tester.longPress(tool);
+    }
+  }
+
+  for (final share in [false, true]) {
+    testWidgets(
+      'expanded ${share ? 'Share' : 'Kaleidoscope'} ends at its controls',
+      (tester) async {
+        await openPhoneTool(
+          tester,
+          share ? 'viewerExportButton' : 'viewerKaleidoscopeFab',
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Expand'));
+        await tester.pumpAndSettle();
+        final last = share
+            ? find.byKey(const Key('exportWallpaperButton'))
+            : find.byType(ChoiceChip).last;
+        final bounds = tester.getRect(panel);
+        expect(
+          bounds.bottom - tester.getRect(last).bottom,
+          inInclusiveRange(0, 24),
+        );
+        final pointer = find.byKey(const Key('viewerPanelPointer'));
+        expect(
+          tester.getCenter(pointer).dy,
+          share ? bounds.top : bounds.bottom,
+        );
+      },
+    );
+  }
+
+  testWidgets('expanded Random leaves the unused slot to the canvas', (
+    tester,
+  ) async {
+    await openPhoneTool(tester, 'viewerRandomFractalFab');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Expand'));
+    await tester.pumpAndSettle();
+    final point = tester.getRect(panel).topCenter - const Offset(0, 40);
+    final canvas = find.byType(FractalRenderer);
+    final rect = tester.getRect(canvas);
+    final alignment = Alignment(0, 2 * (point.dy - rect.top) / rect.height - 1);
+    expect(canvas.hitTestable(at: alignment), findsOneWidget);
+    await tester.tapAt(point);
+    await tester.pumpAndSettle();
+    expect(panel, findsNothing);
+  });
+
+  testWidgets(
+    'reduced motion shows Random at final height on the first frame',
+    (tester) async {
+      await openPhoneTool(tester, 'viewerRandomFractalFab', reduced: true);
+      await tester.pump();
+      final initial = tester.getRect(panel);
+      final fade = find.ancestor(of: panel, matching: find.byType(Opacity));
+      expect(tester.widget<Opacity>(fade.first).opacity, 1);
+      final last = find.byKey(const Key('randomOption_categories'));
+      expect(
+        initial.bottom - tester.getRect(last).bottom,
+        inInclusiveRange(0, 24),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.getRect(panel), initial);
+    },
+  );
+
   testWidgets('one panel: replace, resize, scroll, expand and change pane', (
     tester,
   ) async {

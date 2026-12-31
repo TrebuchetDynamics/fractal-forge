@@ -11,14 +11,82 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
+import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/toolbar_panel_harness.dart';
+import '../helpers/viewer_test_app.dart';
 
 void main() {
+  for (final (size, scale) in const [
+    (Size(390, 844), 1.0),
+    (Size(360, 640), 1.0),
+    (Size(390, 844), 2.0),
+  ]) {
+    testWidgets('Random actions fit or scroll on $size at ${scale}x', (
+      tester,
+    ) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = size;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        await viewerTestApp(
+          theme: await viewerPhoneTheme(tester),
+          home: const FractalViewerScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _revealTool(tester, 'viewerRandomFractalFab');
+      await tester.longPress(find.byKey(const Key('viewerRandomFractalFab')));
+      await tester.pumpAndSettle();
+      final panel = find.byKey(const Key('viewerPanel'));
+      final body = find.descendant(
+        of: panel,
+        matching: find.byType(SingleChildScrollView),
+      );
+      final fits = size.height == 844 && scale == 1;
+      expect(
+        tester.getSize(panel).height,
+        lessThanOrEqualTo((size.height - 16) / 2),
+      );
+      for (final name in ['fractal', 'params', 'colors', 'categories']) {
+        final action = find.byKey(ValueKey('randomOption_$name'));
+        if (!fits) {
+          await tester.ensureVisible(action);
+          await tester.pumpAndSettle();
+        }
+        final bounds = tester.getRect(action);
+        expect(tester.getRect(body).intersect(bounds), bounds, reason: name);
+        expect(action.hitTestable(), findsOneWidget);
+      }
+      if (fits) {
+        await tester.tap(find.byTooltip('Expand'));
+        await tester.pumpAndSettle();
+        final last = find.byKey(const Key('randomOption_categories'));
+        expect(
+          tester.getRect(panel).bottom - tester.getRect(last).bottom,
+          inInclusiveRange(0, 24),
+        );
+        await tester.tap(last);
+        await tester.pumpAndSettle();
+        expect(find.text('Random categories'), findsOneWidget);
+        expect(tester.getSize(panel).height, (size.height - 16) / 2);
+        final category = find.byType(CheckboxListTile).last;
+        await tester.ensureVisible(category);
+        await tester.pumpAndSettle();
+        expect(category.hitTestable(), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('long-pressing Mix offers category selection', (tester) async {
     var categories = 0;
     await _pumpHarness(tester, onRandomCategories: () => categories++);

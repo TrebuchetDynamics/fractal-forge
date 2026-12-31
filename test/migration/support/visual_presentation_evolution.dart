@@ -2250,6 +2250,12 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-PANEL-HEIGHT-1188', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_panel.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

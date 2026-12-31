@@ -427,6 +427,55 @@ void main() {
 
     final nextPalette = find.byKey(const Key('viewerColorCycleButton'));
 
+    for (final size in const [Size(390, 844), Size(360, 800)]) {
+      testWidgets('compact Color shows all of Next palette on $size', (
+        tester,
+      ) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        await openPicker(tester, theme: AppTheme.dark);
+        final bounds = tester.getRect(panel);
+        expect(bounds.top, greaterThanOrEqualTo(size.height * .64));
+        expectInside(tester.getRect(nextPalette), bounds);
+        expect(tester.getSize(nextPalette).height, 48);
+        expect(nextPalette.hitTestable(), findsOneWidget);
+      });
+    }
+
+    for (final (size, scale) in const [
+      (Size(360, 640), 1.0),
+      (Size(390, 844), 2.0),
+    ]) {
+      testWidgets('compact Color actions scroll on $size at ${scale}x', (
+        tester,
+      ) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        controller.selectModule(
+          registry.byId('chromatic_arachnid_lattice'),
+          animate: false,
+        );
+        await openPicker(tester, theme: AppTheme.dark, textScale: scale);
+        await tester.drag(row, const Offset(-20000, 0));
+        await tester.pumpAndSettle();
+        expect(choice(63).hitTestable(), findsOneWidget);
+        await tester.ensureVisible(nextPalette);
+        await tester.pumpAndSettle();
+        expectInside(tester.getRect(nextPalette), tester.getRect(panel));
+        final before = controller.params['colorScheme'];
+        await tester.tap(nextPalette);
+        await tester.pumpAndSettle();
+        expect(controller.params['colorScheme'], isNot(before));
+        final offset = find.byKey(const Key('paletteOffset'));
+        await tester.ensureVisible(offset);
+        await tester.pumpAndSettle();
+        expect(offset.hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     void setPhone(WidgetTester tester, Size size) {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = size;

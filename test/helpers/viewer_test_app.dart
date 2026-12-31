@@ -1,14 +1,35 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/exploration_stats_service.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'localized_material_app.dart';
+
+/// Use SDK Roboto instead of square Ahem glyphs for phone line wrapping.
+Future<ThemeData> viewerPhoneTheme(WidgetTester tester) async {
+  const family = 'ViewerPhoneRoboto';
+  await tester.runAsync(() async {
+    final root = Platform.environment['FLUTTER_ROOT'];
+    final font = File(
+      '$root/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
+    );
+    await (FontLoader(
+      family,
+    )..addFont(font.readAsBytes().then(ByteData.sublistView))).load();
+  });
+  final theme = AppTheme.dark;
+  return theme.copyWith(textTheme: theme.textTheme.apply(fontFamily: family));
+}
 
 /// Localized shell for `FractalViewerScreen` and `FractalCatalogScreen` tests.
 ///
