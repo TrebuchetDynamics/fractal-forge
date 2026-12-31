@@ -7,6 +7,34 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const policy = PrecisionLadderPolicy();
 
+  test('Julia switches GPU paths at the physical pixel cutoff, not CPU', () {
+    for (final (side, cutoff) in [(1280.0, 6553.6), (1024.0, 8192.0)]) {
+      final ladder = PrecisionLadderHysteresis();
+      for (final zoom in [
+        6670.600121549806,
+        cutoff - 1,
+        cutoff,
+        cutoff + 1,
+        cutoff,
+        cutoff - 1,
+      ]) {
+        final decision = ladder.update(
+          moduleId: 'julia',
+          dimension: FractalDimension.twoD,
+          shortSidePixels: side,
+          zoom: zoom,
+        );
+        expect(
+          decision.renderPath,
+          zoom < cutoff
+              ? PrecisionLadderRenderPath.gpuFloat
+              : PrecisionLadderRenderPath.gpuPerturbation,
+          reason: 'short side $side, zoom $zoom',
+        );
+      }
+    }
+  });
+
   test(
     'anchored navigation stays on perturbation at the inclusive ceiling',
     () {

@@ -2240,6 +2240,12 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('JULIA-OCEAN-1184', [
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

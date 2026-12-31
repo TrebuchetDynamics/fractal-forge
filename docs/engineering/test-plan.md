@@ -214,6 +214,46 @@ Local 1.2.0+139, Flutter 3.47.9: Linux Flutter test rasterizer and Chromium
 Not physical GPU, Android or iOS evidence. For a different failure, attach the
 shared view, app version, device, input and a screenshot after settling.
 
+### Julia Ocean precision crossing (#1184)
+
+Open the [reported Julia link](https://github.com/TrebuchetDynamics/fractal-forge/issues/1184)
+using its query on the local build. Use a fresh browser context per size, DPR 1,
+no animation or effects, and wheel at the viewport center. For an exact target
+use `deltaY = -1000 * Math.log(target / currentZoom)`. Capture the first and
+settled frames at each step, including the return trip.
+
+| CSS pixels | Open | Before → at → after → at → return |
+|---|---|---|
+| 1600×1280 | 6670.600121549806 (perturbation) | 6533.6 → 6553.6 → 6573.6 → 6553.6 → 6533.6 |
+| 1280×1024 | 6670.600121549806 (float) | 8172 → 8192 → 8212 → 8192 → 8172 |
+
+**Replay:** `d9165c3fe` versus the #1184 candidate on that base (debug
+`main.dart.js` SHA-256 prefix `5996bdbcc697`), Flutter 3.47.9, Playwright
+Chromium 147.0.7727.15, CanvasKit/WebGL2, ANGLE OpenGL on Radeon RX 6800 XT.
+Built with `flutter build web --debug --no-pub --no-web-resources-cdn` and
+served with `python3 scripts/serve-web.py --port 8765`. A draw log at
+`FractalCanvas.paint` confirmed `julia_gpu.frag` below and
+`escape_time_perturb_gpu.frag` at and above each cutoff, not CPU. Center
+(0.3877554684951384, 0.16891082893891937), c = 0.285 + 0.01i, bailout 5,
+scheme 1 and time 0 stayed fixed. The link requests 804 iterations; both
+web draws use 160. Both builds logged Flutter's debug “Could not navigate to
+initial route” before the app decoded the query; no page exception occurred.
+
+On the base, the orange band turned cyan and the purple field went black
+until zooming back out. The first cold 8192× switch also showed the shader
+loader. On the candidate, the first provisional and exact draws, reused
+references and reverse frames retained the purple spiral and orange edge.
+Across 63 captures (bitmap transfers and settled screenshots), four stable
+exterior probes were within one RGB byte of the independent Ocean formula.
+For example, at 6553.6× pixel (1430,310) changed from (106,221,233) to
+(245,161,84). Detail moved with zoom; repeated cameras matched outside the
+controls. A second pass without draw logging used Playwright mouse wheel
+deltas +20/−20 and −210/+210 respectively and returned to the same image.
+Inspect the full frame for flashes, not pixel equality along the unstable
+edge. The forced-render tests above also compare both shaders with
+804 requested iterations at times 0 and 750, a bounded nonzero seed and an
+escape at zero-based step 442 that only the longer budget resolves.
+
 ### Scaled perturbation, viewer navigation and PNG capture
 
 Use the [direct frame tests](../../test/fractal/deep_zoom_perturbation_gpu.dart)
