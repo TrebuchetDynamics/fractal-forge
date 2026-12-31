@@ -36,6 +36,22 @@ void main() {
     });
   }
 
+  // Exercise the switch with a warm perturbation shader and a cold standalone
+  // program. Warming both first can mask procedural palette discontinuities.
+  for (final id in multibrotBoundaries.keys) {
+    testWidgets('native $id opening matches the integer power oracle', (
+      tester,
+    ) async {
+      await tester.runAsync(() => expectMultibrotFrames(id));
+    });
+  }
+
+  testWidgets('native Multibrot edits switch degree and relief shading', (
+    tester,
+  ) async {
+    await tester.runAsync(expectMultibrotPowerEdit);
+  });
+
   for (final id in juliaBoundaries.keys) {
     testWidgets('native $id opening matches the periodic oracle', (
       tester,

@@ -446,6 +446,61 @@ the settled GPU draw byte for byte. Timings are single samples.
 | [`f0202_lacework_julia`](../../test/helpers/julia_boundaries.dart#L190) | 0.3,-0.5 | 100.00% | 64 / 16384 / 2522 / 1659 | 91 / 16384 / 2104 / 3041 | 171 / 16384 / 2472 / 3394 | 312 / 465789 |
 | [`yinfinite_julia`](../../test/helpers/julia_boundaries.dart#L198) | 0.252235,0.000169836 | 100.00% | 68 / 16384 / 655 / 1769 | 96 / 16384 / 734 / 2426 | 182 / 16384 / 742 / 2865 | 352 / 488410 |
 
+## Multibrot integer power qualification
+
+**#1172, 2026-12-31 (with #1184):** 186/186 native tests passed on WayDroid Android 13 x86_64
+(`192.168.240.112:5555`), Flutter 3.47.9, Skia (Impeller off), AMD Radeon
+navi21, Mesa 26.0.5 OpenGL ES 3.2. Physical Android is deferred to #1176.
+Debug APK SHA-256: `bfb4d5e346e3ce2beed6fd0bdfbd4cb1d5ca8bb6d9f2728a217f4208178ce4f2`.
+
+```sh
+timeout 30 python3 tool/generate_multibrot_boundaries.py  # mpmath 1.3
+timeout 1600 flutter test --no-pub -r expanded --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
+```
+
+Each linked 320-bit centre takes the critical point to a repelling fixed
+point in two steps. The host uses this analytic orbit and a binary64
+divided difference, not the GPU orbit texture. On returns inside the unit
+disk it computes the next offset from c directly. Direct 448-bit iteration
+checks five pixels per depth plus two near-critical returns that caught
+false early escapes in the first host comparison.
+
+Across the 45 pairs of 128×128 frames, distinct columns were 128/128
+(host/GPU), except for degree 13 at 1e20 (128/126) and degree 20 at 1e20
+(126/128) and 1e30 (126/123). Depth cells
+show **pixels within ±2 per RGBA channel out of 16,384 / GPU colours /
+exact orbit + readback µs** at the opening iteration budget. Shallow cells
+show matching pixels against the standalone shader for schemes **0 / 53**
+(zoom 1, pan (0.8, 0.125), 24 iterations). Schemes 1–3 also passed.
+After a one-pixel pan and exact link reopen at 1e60, every decoded PNG
+matched the settled render byte for byte. PNG cells show **iterations / colours / viewer + capture µs**.
+Timings are single samples.
+
+The matrix renders Julia, Mandelbrot and Burning Ship before opening
+Multibrot so that only the shared shader is warm at the first switch.
+In this order, the driver previously changed the procedural phase for
+scheme 53 (7,072/16,384 matching pixels at degree 20). Both shaders now
+keep the same integer seed in the fragment calculation. Scheme 53 matched
+16,313–16,350 pixels across all 15 openings. A live 6→7 edit follows the matrix.
+
+| Opening power and centre | Iterations | Shallow | 1e20 | 1e30 | 1e60 | PNG |
+|---|---:|---:|---:|---:|---:|---:|
+| [`multibrot6`](../../test/helpers/multibrot_boundaries.dart#L6) | 200 | 16324 / 16330 | 16364 / 324 / 3792 | 16373 / 285 / 1552 | 16341 / 337 / 1449 | 160 / 334 / 466717 |
+| [`multibrot7`](../../test/helpers/multibrot_boundaries.dart#L13) | 200 | 16308 / 16322 | 16356 / 326 / 2865 | 16351 / 347 / 1403 | 16368 / 297 / 1271 | 160 / 298 / 462609 |
+| [`multibrot8`](../../test/helpers/multibrot_boundaries.dart#L20) | 200 | 16298 / 16313 | 16360 / 338 / 2343 | 16371 / 296 / 1023 | 16363 / 325 / 1323 | 160 / 319 / 477787 |
+| [`multibrot9`](../../test/helpers/multibrot_boundaries.dart#L27) | 200 | 16292 / 16330 | 16342 / 308 / 3205 | 16345 / 312 / 1110 | 16345 / 330 / 1233 | 160 / 333 / 478160 |
+| [`multibrot10`](../../test/helpers/multibrot_boundaries.dart#L34) | 200 | 16295 / 16326 | 16356 / 342 / 2887 | 16361 / 313 / 1093 | 16345 / 355 / 965 | 160 / 351 / 477373 |
+| [`multibrot11`](../../test/helpers/multibrot_boundaries.dart#L41) | 200 | 16315 / 16319 | 16347 / 334 / 2585 | 16351 / 367 / 1079 | 16318 / 385 / 1016 | 160 / 383 / 474091 |
+| [`multibrot12`](../../test/helpers/multibrot_boundaries.dart#L48) | 200 | 16329 / 16342 | 16283 / 404 / 2833 | 16279 / 395 / 1165 | 16247 / 452 / 1347 | 160 / 459 / 483909 |
+| [`f0088_multibrot_z_13`](../../test/helpers/multibrot_boundaries.dart#L55) | 180 | 16302 / 16318 | 16369 / 303 / 3819 | 16351 / 366 / 1130 | 16319 / 446 / 1580 | 160 / 453 / 472233 |
+| [`f0089_multibrot_z_14`](../../test/helpers/multibrot_boundaries.dart#L62) | 180 | 16317 / 16328 | 16242 / 376 / 2674 | 16207 / 418 / 1134 | 16210 / 457 / 1380 | 160 / 449 / 475014 |
+| [`f0090_multibrot_z_15`](../../test/helpers/multibrot_boundaries.dart#L69) | 180 | 16317 / 16321 | 16278 / 431 / 4280 | 16309 / 378 / 1421 | 16166 / 534 / 1060 | 160 / 532 / 481690 |
+| [`f0091_multibrot_z_16`](../../test/helpers/multibrot_boundaries.dart#L76) | 180 | 16325 / 16329 | 16320 / 340 / 2873 | 16233 / 413 / 1156 | 16220 / 464 / 1300 | 160 / 452 / 472629 |
+| [`f0092_multibrot_z_17`](../../test/helpers/multibrot_boundaries.dart#L83) | 180 | 16322 / 16327 | 16310 / 358 / 2858 | 16249 / 500 / 1538 | 16340 / 398 / 1649 | 160 / 404 / 482106 |
+| [`f0093_multibrot_z_18`](../../test/helpers/multibrot_boundaries.dart#L90) | 180 | 16324 / 16345 | 16042 / 416 / 3247 | 16279 / 356 / 1135 | 16035 / 532 / 1014 | 160 / 535 / 461079 |
+| [`f0094_multibrot_z_19`](../../test/helpers/multibrot_boundaries.dart#L97) | 240 | 16315 / 16332 | 16064 / 535 / 3956 | 15998 / 411 / 1198 | 15959 / 459 / 1154 | 160 / 462 / 481826 |
+| [`f0095_multibrot_z_20`](../../test/helpers/multibrot_boundaries.dart#L104) | 180 | 16336 / 16350 | 16118 / 461 / 3043 | 15934 / 501 / 1837 | 16058 / 489 / 1374 | 160 / 489 / 472362 |
+
 ## Rust precision policy parity
 
 [`precision_parity_test.dart`](../../test/migration/precision_parity_test.dart)
@@ -462,6 +517,14 @@ decisions, budgets and helpers and all 56 ceilings. The full opt-in
 differential still fails on `mandelbrot_log_polar_tessellation` (Rust
 1e7 vs Dart 4096), also reproduced at `6be224db`. The anchored 1e60
 endpoint is a viewer check, not part of this replay.
+
+For #1172, Rust matched all 120 new Multibrot decisions, budgets and
+helpers and all 15 opening ceilings in the fresh Dart export. The full
+opt-in differential remains red on the log-polar ceiling above. Collecting
+all mismatches separately showed agreement on all 1,434 ordered events
+and 1,130 of 1,132 ceilings. The other pre-existing ceiling mismatch is
+`sculpture_branching_tree` (Rust 1e7 vs Dart 64). Neither exception is
+part of the Multibrot change.
 
 The companion envelope contains `replaySourceBindings()`, actual
 `hasNativeCpuFormula` and perturbation membership facts, fresh GPU ceilings and

@@ -66,13 +66,55 @@ void main() {
             expect(c.view.effectiveCenter(0), center);
           }
           if (c.params.containsKey('power') && id != 'newton_z3') {
-            c.updateParam('power', 6.0);
-            expect(c.view.zoom, 1e12);
-            expect(c.view.deepAnchor, isNull);
-            c.updateZoom(1e25);
-            expect(c.view.zoom, 1e12);
+            final control = c.module.parameters.singleWhere(
+              (p) => p.id == 'power',
+            );
+            if (control.min == control.max) {
+              final locked = c.params['power'];
+              c.updateParam('power', 7.05);
+              expect(c.params['power'], locked);
+              expect(c.view.zoom, 1e60);
+            } else {
+              if (id == 'multibrot6') {
+                c.updateParam('power', 7.0);
+                expect(c.params['power'], 7);
+                expect(c.view.zoom, 1e60);
+              }
+              c.updateParam(
+                'power',
+                multibrotOpeningDegrees.containsKey(id) ? 7.05 : 6.0,
+              );
+              expect(c.view.zoom, 1e12);
+              expect(c.view.deepAnchor, isNull);
+              c.updateZoom(1e25);
+              expect(c.view.zoom, 1e12);
+            }
           }
           c.deepZoomBackend.value = false;
+        }
+      },
+    );
+
+    test(
+      'partial Multibrot presets use the builder degree until GPU failure',
+      () async {
+        final registry = ModuleRegistry();
+        final c = FractalController(registry);
+        addTearDown(c.dispose);
+        for (final degree in [8, 10]) {
+          final module = registry.byId('multibrot$degree');
+          c.selectModule(module, animate: false);
+          final wide = module.builtInPresets.singleWhere(
+            (p) => p.id == '${module.id}-wide',
+          );
+          c.deepZoomBackend.value = true;
+          await c.applyPreset(wide);
+          expect(c.params['power'], degree);
+          c.updateZoom(1e60);
+          expect(c.view.zoom, 1e60);
+          c.deepZoomBackend.value = false;
+          expect(c.view.zoom, 1e12);
+          expect(c.view.deepAnchor, isNull);
         }
       },
     );

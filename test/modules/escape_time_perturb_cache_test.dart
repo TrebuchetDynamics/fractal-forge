@@ -76,6 +76,31 @@ void main() {
 
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test(
+    'integer Multibrot caches key the actual degree, including locks',
+    () async {
+      final registry = ModuleRegistry();
+      FractalRenderState state([double? power]) => FractalRenderState(
+        view: _state(zoom: 1e60).view,
+        params: {'iterations': 32, if (power != null) 'power': power},
+        transparentBackground: false,
+      );
+      final module = buildEscapeTimePerturbModule(registry.byId('multibrot6'));
+      await module.exactOrbitReady(state());
+      expect(module.hasExactOrbit(state(6)), isTrue);
+      expect(module.hasExactOrbit(state(7)), isFalse);
+      await module.exactOrbitReady(state(7));
+      expect(module.hasExactOrbit(state(6)), isFalse);
+      expect(module.hasExactOrbit(state(7)), isTrue);
+      expect(() => module.exactOrbitReady(state(7.05)), throwsArgumentError);
+      final locked = buildEscapeTimePerturbModule(
+        registry.byId('f0094_multibrot_z_19'),
+      );
+      await locked.exactOrbitReady(state(19));
+      expect(locked.hasExactOrbit(state(7.05)), isTrue);
+    },
+  );
+
   test('only core Ocean leaves the LUT for the same quadratic orbit', () async {
     final core = buildEscapeTimePerturbModule(_julia);
     final preset = buildEscapeTimePerturbModule(

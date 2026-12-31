@@ -779,7 +779,7 @@ class DeepLinkCodec {
             ) ||
             (FractalViewInputBounds.perturbationPowers.containsKey(type) &&
                 query['power'] != null &&
-                power == null) ||
+                (power == null || power != double.tryParse(query['power']!))) ||
             bits == null ||
             query['db'] != bits.toString() ||
             bits < DeepPoint.bitsForZoom(deepZoom) ||
@@ -897,7 +897,14 @@ class DeepLinkCodec {
         _colorSchemeParam,
         params['colorScheme'],
       );
-      _addBoundedDoubleQueryParam(queryParams, _powerParam, params['power']);
+      // The readable alias wins over the exact payload when reopening.
+      _addBoundedDoubleQueryParam(
+        queryParams,
+        _powerParam,
+        params['power'],
+        preservePrecision:
+            FractalViewInputBounds.perturbationPowers.containsKey(moduleId),
+      );
       _addBoundedDoubleQueryParam(
         queryParams,
         _juliaXParam,
@@ -1297,11 +1304,15 @@ class DeepLinkCodec {
       final String encoded;
       if (value is num && value.isFinite) {
         // Rounding c or memory can shift a deep Julia boundary by many frames.
-        encoded = anchored ? value.toString() : _formatParameterNumber(value);
+        // Even without an anchor, rounding power can enable a different orbit.
+        final exact = anchored ||
+            (id == 'power' &&
+                FractalViewInputBounds.perturbationPowers.containsKey(moduleId));
+        encoded = exact ? value.toString() : _formatParameterNumber(value);
         // Curated palettes may replay 0 instead of the schema's colorScheme.
         if (id != 'colorScheme' &&
             defaultValue is num &&
-            (anchored
+            (exact
                 ? value == defaultValue
                 : num.parse(encoded) ==
                       num.parse(_formatParameterNumber(defaultValue)))) {

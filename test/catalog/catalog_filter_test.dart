@@ -123,6 +123,15 @@ void main() {
       final ids = result.filteredEntries.map((entry) => entry.module.id);
       expect(ids, containsAll(['mandelbrot', 'julia', 'burning_ship']));
       expect(ids, containsAll(juliaBoundaries.keys));
+      expect(ids, containsAll(multibrotBoundaries.keys));
+      expect(ids, containsAll(['multibrot3', 'multibrot4', 'multibrot5']));
+      for (final id in [
+        'multibrot_15',
+        'multibrot_25',
+        'f0105_inverse_multibrot_d_5',
+      ]) {
+        expect(ids, isNot(contains(id)));
+      }
       expect(ids, isNot(contains('cosine_julia')));
       expect(ids, isNot(contains('mandelbox')));
       expect(

@@ -13,7 +13,7 @@ uniform float uIterations;
 uniform float uBailout;
 uniform float uTransparentBg;
 uniform float uFormula;
-uniform float uExtra0;
+uniform float uExtra0; // Phoenix memory or integer Multibrot degree
 uniform float uExtra1;
 uniform float uExtra2;
 uniform float uOrbitLength; // total sample count, including the critical orbit
@@ -96,6 +96,10 @@ vec3 mandelbrotPalette(float t, int scheme) {
     return vec3(g);
   }
   float s = float(scheme);
+  // Keep the Multibrot hash per fragment. A driver can otherwise fold sin
+  // differently in a warmed program, changing the palette at the switch.
+  // t is in [0,1), so this recovers the same integer even after rounding.
+  if (uFormula == 11.0) s = floor(s + 0.5 * t);
   vec3 a = 0.55 + 0.15 * sin(vec3(1.0, 2.0, 3.0) * (0.37 * s + 0.1));
   vec3 b = 0.45 + 0.25 * cos(vec3(1.7, 2.3, 2.9) * (0.29 * s + 0.2));
   vec3 c = 1.0  + 0.80 * sin(vec3(0.8, 1.3, 1.7) * (0.11 * s + 0.3));
@@ -190,6 +194,34 @@ vec3 binomialDelta(vec3 ref, vec3 delta, int degree) {
   return scaled(cmul(delta.xy, factor), delta.z + float(degree - 1) * e);
 }
 
+vec3 product(vec3 a, vec3 b) {
+  return scaled(cmul(a.xy, b.xy), a.z + b.z);
+}
+
+// Multiply pairs (A, da) and (B, db) without subtracting close powers.
+vec3 productDelta(vec3 a, vec3 da, vec3 b, vec3 db) {
+  return addScaled(addScaled(product(a, db), product(b, da)), product(da, db));
+}
+
+// Five binary digits cover degrees 6..20. Keep both parts scaled, even
+// when the reference is zero after a critical-point rebase.
+vec3 powerDelta(vec3 z, vec3 d, int power, out vec3 fullPower) {
+  vec3 a = vec3(1.0, 0.0, 0.0), da = vec3(0.0);
+  for (int bit = 0; bit < 5; bit++) {
+    int next = power / 2;
+    if (power != 2 * next) {
+      da = productDelta(a, da, z, d);
+      a = product(a, z);
+    }
+    if (next == 0) break;
+    d = productDelta(z, d, z, d);
+    z = product(z, z);
+    power = next;
+  }
+  fullPower = addScaled(a, da);
+  return da;
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
@@ -200,12 +232,14 @@ void main() {
   const int MAX_ITERS = 10000;
   int maxIter = int(clamp(uIterations, 4.0, float(MAX_ITERS)));
   bool mandelbrot = formula == 10;
+  bool multibrot = formula == 11;
+  float trapDistance = 1e9, orbitGlow = 0.0;
   int scheme = int(uColorScheme);
   // Mode 2 preserves the shared presets. Only Ocean opts core Julia (3)
   // into julia_gpu.frag's procedural exterior and bounded trap detail.
   bool coreJuliaOcean = uExtra2 == 3.0 && scheme == 1;
   bool sharedJulia = uExtra2 == 2.0 || coreJuliaOcean;
-  bool relief = (mandelbrot || sharedJulia) && scheme >= 50 && scheme <= 63;
+  bool relief = (mandelbrot || sharedJulia || multibrot) && scheme >= 50 && scheme <= 63;
   vec3 der = sharedJulia ? vec3(1.0, 0.0, 0.0) : vec3(0.0);
   float minDistSq = 1e9;
   float crossDist = 1e9;
@@ -257,13 +291,27 @@ void main() {
       sampleZ = vec4(0.0);
     }
 
-    if (relief) {
+    if (relief && !multibrot) {
       // Differentiate by z0 for Julia, by c for Mandelbrot.
       der = scaled(2.0 * cmul(full.xy, der.xy), full.z + der.z);
       if (mandelbrot) der = addScaled(der, vec3(1.0, 0.0, 0.0));
     }
 
-    if (formula >= 6 && formula <= 8) {
+    if (multibrot) {
+      vec3 zp;
+      delta = addScaled(powerDelta(ref, delta, int(uExtra0), zp), source);
+      if (relief) {
+        // p*z^(p-1) = p*z^p/z, as in multibrot3_gpu.frag.
+        vec2 z = full.xy * down(full.z);
+        if (dot(z, z) < 1e-12) {
+          der = vec3(1.0, 0.0, 0.0);
+        } else {
+          vec2 inverse = vec2(full.x, -full.y) / dot(full.xy, full.xy);
+          vec3 factor = scaled(uExtra0 * cmul(zp.xy, inverse), zp.z - full.z);
+          der = addScaled(product(factor, der), vec3(1.0, 0.0, 0.0));
+        }
+      }
+    } else if (formula >= 6 && formula <= 8) {
       delta = addScaled(binomialDelta(ref, delta, formula - 3), source);
     } else {
       vec2 d = delta.xy;
@@ -298,6 +346,10 @@ void main() {
     ref = nextZ;
     fullZ = full.xy * down(full.z);
     float mag2 = dot(fullZ, fullZ);
+    if (multibrot) {
+      trapDistance = min(trapDistance, abs(sqrt(mag2) - 0.75));
+      orbitGlow += exp(-4.0 * mag2);
+    }
     if (sharedJulia) {
       minDistSq = min(minDistSq, mag2);
       crossDist = min(crossDist, min(abs(fullZ.x), abs(fullZ.y)));
@@ -337,6 +389,10 @@ void main() {
   if (it >= maxIter) {
     if (uTransparentBg > 0.5) {
       fragColor = vec4(0.0);
+    } else if (multibrot) {
+      float t = fract(-log(max(1e-8, trapDistance)) * 0.18 + orbitGlow * 0.07 + uExtra0 * 0.013);
+      vec3 interior = mandelbrotPalette(t, scheme) * (0.35 + 0.45 * t);
+      fragColor = vec4(linearToSRGB(interior), 1.0);
     } else if (mandelbrot) {
       vec3 interior = 0.72 * mandelbrotPalette(fract(contour + phase), scheme);
       fragColor = vec4(linearToSRGB(interior), 1.0);
@@ -347,7 +403,10 @@ void main() {
   }
 
   float smoothVal = float(it) - log2(log2(max(1e-12, finalMag2))) + 4.0;
-  if (mandelbrot || sharedJulia) {
+  if (multibrot) {
+    smoothVal = float(it) + 1.0 - log(max(1e-12, 0.5 * log(finalMag2))) / log(uExtra0);
+  }
+  if (mandelbrot || sharedJulia || multibrot) {
     float t = fract(smoothVal / 64.0);
     vec3 color;
     if (relief) {

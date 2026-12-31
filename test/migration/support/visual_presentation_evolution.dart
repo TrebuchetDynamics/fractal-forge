@@ -97,6 +97,10 @@ const mandelbrotDf2Task = 'MANDELBROT-DF2-73';
 const mandelbrotPerturbationTask = 'DEEP-ZOOM-001-MANDELBROT-ROUTE';
 const juliaDeDeepZoomTask = 'JULIA-DE-DEEP-ZOOM-1054';
 const newtonZ5DeepZoomTask = 'NEWTON-Z5-DEEP-ZOOM-1051';
+const integerPowersTask = 'DEEP-ZOOM-002-INTEGER-POWERS';
+// Fifteen opening ceilings and four unanchored samples per power.
+const _integerPowersDeltaHash =
+    '807c7a4fb5a7323bf498fc2bb2a605a04df16d552dd609dab6f7398b32eefc6a';
 const extraJuliaTask = 'DEEP-ZOOM-002-JULIA-EXTRA';
 // 25 unanchored ceilings and four perturbation samples per opening.
 const _extraJuliaDeltaHash =
@@ -3838,6 +3842,19 @@ void validateVisualStage(Map stage,
             'shaders/root_finding/newton_z5_gpu.frag',
             ..._maintenanceHelpers,
           ],
+        integerPowersTask => const [
+            'lib/core/controllers/input/fractal_view_input_bounds.dart',
+            'lib/core/modules/escape_time_perturb_module.dart',
+            'lib/core/services/platform/deep_link_codec.dart',
+            _referenceOrbitWorker,
+            'lib/features/looper/looper_controller.dart',
+            'lib/features/renderer/policy/precision_ladder_policy.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            'lib/features/viewer/diagnostics/gpu_health_probe.dart',
+            _perturbationShader,
+            'shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag',
+            ..._maintenanceHelpers,
+          ],
         extraJuliaTask => const [
             'lib/core/modules/escape_time_perturb_module.dart',
             'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
@@ -4237,6 +4254,7 @@ void validateVisualStage(Map stage,
         precisionChange ||
         mandelbrotPerturbation ||
         deepZoomPerturbation ||
+        stage['task'] == integerPowersTask ||
         stage['task'] == extraJuliaTask ||
         stage['task'] == scaledPerturbationTask ||
         stage['task'] == juliaUniformOrderTask ||
@@ -4517,6 +4535,9 @@ void validateVisualStage(Map stage,
     final changes = deltas['shader-contracts'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'perturbation may update only its shader contract');
+  } else if (stage['task'] == integerPowersTask) {
+    visualRequire(visualHash(deltas) == _integerPowersDeltaHash,
+        'unexpected Multibrot precision samples or ceilings');
   } else if (stage['task'] == extraJuliaTask) {
     visualRequire(visualHash(deltas) == _extraJuliaDeltaHash,
         'unexpected Julia precision samples or ceilings');
@@ -5828,6 +5849,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
+          (stage['task'] == integerPowersTask && name == 'capabilities') ||
           (stage['task'] == extraJuliaTask && name == 'capabilities') ||
           stage['task'] == juliaDeDeepZoomTask ||
           stage['task'] == newtonZ5DeepZoomTask ||

@@ -132,6 +132,35 @@ void main() {
     );
   }
 
+  for (final entry in multibrotBoundaries.entries) {
+    test('${entry.key} analytic fixed point vs 448-bit direct iteration', () {
+      final fixture = entry.value;
+      final center = DeepPoint.parse(fixture.x, fixture.y, bits: 448);
+      for (final zoom in familyZooms) {
+        expect(
+          fixture.center.bits,
+          greaterThanOrEqualTo(DeepPoint.bitsForZoom(zoom)),
+        );
+        for (final (x, y) in [
+          (0, 0), (127, 5), (63, 64), (64, 63), (39, 98),
+          // Near-critical returns: losing z^p here changes the escape count.
+          if (fixture.degree == 19 && zoom == 1e20) (8, 65),
+          if (fixture.degree == 20 && zoom == 1e30) (7, 18),
+        ]) {
+          final point = center.translate(
+            (x - 63.5) / 128 / zoom,
+            (y - 63.5) / 128 / zoom,
+          );
+          expect(
+            fixture.pixel(x, y, zoom, 240).escape,
+            _directEscape(point, null, 240, power: fixture.degree),
+            reason: '$zoom ($x,$y)',
+          );
+        }
+      }
+    });
+  }
+
   for (final fixture in [...familyBoundaries, buffaloFold]) {
     test('${fixture.id} boundary and controls agree on a 448-bit grid', () {
       const fine = 448;
@@ -304,16 +333,19 @@ int? _directEscape(
   int iterations, {
   DeepOracleFormula formula = DeepOracleFormula.mandelbrot,
   double phoenixP = 0,
+  int? power,
 }) {
   final grid = BigInt.two.pow(c.bits);
   final p = DeepPoint.parse('$phoenixP', '0', bits: c.bits).mx;
   var px = BigInt.zero, py = BigInt.zero;
-  final degree = switch (formula) {
-    DeepOracleFormula.multibrot3 => 3,
-    DeepOracleFormula.multibrot4 => 4,
-    DeepOracleFormula.multibrot5 => 5,
-    _ => 2,
-  };
+  final degree =
+      power ??
+      switch (formula) {
+        DeepOracleFormula.multibrot3 => 3,
+        DeepOracleFormula.multibrot4 => 4,
+        DeepOracleFormula.multibrot5 => 5,
+        _ => 2,
+      };
   final divisor = grid.pow(degree - 1);
   final limit = BigInt.from(16) * grid * grid;
   // Independent flooring via Euclidean remainder, not arithmetic shifts.

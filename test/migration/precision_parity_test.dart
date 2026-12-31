@@ -59,6 +59,26 @@ List<dynamic> _inputs(List<dynamic> recorded, List<String> ids) {
     add('policy zoom is not camera-clipped: $id', id, 1e20);
   }
 
+  for (final entry in multibrotOpeningDegrees.entries) {
+    for (final power in [
+      entry.value,
+      6,
+      20,
+      -6,
+      7.05,
+      _neighbor(7, -1),
+      _neighbor(7, 1),
+    ]) {
+      add(
+        'integer power ${entry.key} at $power',
+        entry.key,
+        1e20,
+        power: power,
+      );
+    }
+    add('unanchored ceiling ${entry.key}', entry.key, 1e30, power: entry.value);
+  }
+
   for (final id in kJuliaVariantSpecs.keys) {
     for (final zoom in [5e6, 1e20, 1e30]) {
       add('unanchored Julia replay $id at $zoom', id, zoom);
