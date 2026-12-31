@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -567,6 +569,103 @@ void main() {
     expect(find.byKey(const Key('viewerPanel')), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  const landscape = Size(844, 390);
+  final summary = find.byType(FractalMathSummary);
+  final details = find.text('Formula details');
+  final qualification = find.text(
+    'Source-reviewed recurrence; numerical regularization may apply',
+  );
+
+  Future<void> openMandelbrotControls(WidgetTester tester, Size size) async {
+    await open(
+      tester,
+      size: size,
+      toolbarOnly: true,
+      padding: EdgeInsets.zero,
+      viewPadding: EdgeInsets.zero,
+    );
+    await tester.tap(find.byKey(const Key('viewerEditParametersAction')));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Mandelbrot Controls show the full slider in short landscape', (
+    tester,
+  ) async {
+    await openMandelbrotControls(tester, landscape);
+    final body = find.descendant(
+      of: find.byType(FractalControlsHud),
+      matching: find.byType(SingleChildScrollView),
+    );
+    final viewport = tester.getRect(body);
+    final slider = find.byType(Slider).first;
+    expect(tester.getSize(slider).height, 48);
+    for (final target in [find.text('Iterations'), slider]) {
+      final bounds = tester.getRect(target);
+      expect(viewport.intersect(bounds), bounds);
+      expect(target.hitTestable(), findsOneWidget);
+    }
+
+    await reveal(tester, details);
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    final formula = find.text('z(n+1) = z(n)^2 + c; z(0) = 0');
+    for (final text in [formula, qualification]) {
+      await reveal(tester, text);
+      expect(tester.widget<Text>(text).maxLines, isNull);
+    }
+    final presets = find.widgetWithText(TextButton, 'Presets');
+    await reveal(tester, presets);
+    expect(
+      tester.getRect(find.text('Kaleidoscope')).bottom,
+      lessThanOrEqualTo(tester.getRect(summary).top),
+    );
+    expect(tester.getRect(summary).bottom, tester.getRect(presets).top);
+  });
+
+  testWidgets('Mandelbrot Controls keep formula details open across rotation', (
+    tester,
+  ) async {
+    await openMandelbrotControls(tester, const Size(390, 844));
+    final iterations = find.text('Iterations');
+    expect(
+      tester.getRect(summary).bottom,
+      lessThanOrEqualTo(tester.getRect(iterations).top),
+    );
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    expect(qualification, findsOneWidget);
+
+    tester.view.physicalSize = landscape;
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(qualification, findsOneWidget);
+    expect(
+      tester.getRect(iterations).bottom,
+      lessThanOrEqualTo(tester.getRect(summary).top),
+    );
+  });
+
+  testWidgets(
+    'Mandelbrot Controls tab to the slider first in short landscape',
+    (tester) async {
+      await openMandelbrotControls(tester, landscape);
+      expect(
+        Focus.of(tester.element(find.byIcon(Icons.close_rounded))).hasFocus,
+        isTrue,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      final focused = FocusManager.instance.primaryFocus!.context!.widget;
+      expect(
+        find.descendant(
+          of: find.byType(Slider).first,
+          matching: find.byWidget(focused),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('Mandelbrot preserves a preset bailout through Controls',
       (tester) async {
