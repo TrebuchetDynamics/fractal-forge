@@ -201,7 +201,10 @@ void main() {
   int maxIter = int(clamp(uIterations, 4.0, float(MAX_ITERS)));
   bool mandelbrot = formula == 10;
   int scheme = int(uColorScheme);
-  bool sharedJulia = uExtra2 > 1.5;
+  // Mode 2 preserves the shared presets. Only Ocean opts core Julia (3)
+  // into julia_gpu.frag's procedural exterior and bounded trap detail.
+  bool coreJuliaOcean = uExtra2 == 3.0 && scheme == 1;
+  bool sharedJulia = uExtra2 == 2.0 || coreJuliaOcean;
   bool relief = (mandelbrot || sharedJulia) && scheme >= 50 && scheme <= 63;
   vec3 der = sharedJulia ? vec3(1.0, 0.0, 0.0) : vec3(0.0);
   float minDistSq = 1e9;

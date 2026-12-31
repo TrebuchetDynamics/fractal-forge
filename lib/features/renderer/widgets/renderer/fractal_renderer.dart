@@ -308,6 +308,24 @@ class _FractalRendererState extends State<FractalRenderer>
     );
   }
 
+  Future<void> _warmJuliaProgram(String asset) async {
+    if (_ShaderLoaderMixin._programCache.containsKey(asset)) return;
+    final epoch = _ShaderLoaderMixin._programLoadEpoch;
+    final generation = epoch.capture();
+    try {
+      final program = await _loadProgramFromAsset(asset);
+      if (epoch.isCurrent(generation)) {
+        _storeProgramInCache(asset, program);
+      }
+    } catch (error) {
+      // The normal loader owns retry and error UI if this asset is needed.
+      AppLogger.instance.debug('gpu', 'Shader warmup failed', data: {
+        'asset': asset,
+        'error': error.toString(),
+      });
+    }
+  }
+
   void _syncAnimationTicker({
     required FractalModule module,
     required FractalController controller,
@@ -915,7 +933,16 @@ class _FractalRendererState extends State<FractalRenderer>
     if (_shaderAsset != effectiveModule.shaderAsset) {
       widget.renderSnapshotSink?.snapshot = null;
       _firstFrameLogged = false;
-      if (!_loading) _loadShader(effectiveModule.shaderAsset);
+      if (!_loading) {
+        _loadShader(effectiveModule.shaderAsset);
+        // A cold precision switch otherwise replaces Ocean with a loading
+        // screen for a frame. Warm the other program, not a second renderer.
+        if (module.id == 'julia' && controller.params['colorScheme'] == 1) {
+          unawaited(_warmJuliaProgram(effectiveModule is EscapeTimePerturbModule
+              ? module.shaderAsset
+              : EscapeTimePerturbModule.shaderPath));
+        }
+      }
     }
 
     // Show error if shader failed to load

@@ -1261,6 +1261,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/modules/escape_time_perturb_module.dart',
   ]));
   applyTransition(extraJulia);
+  final juliaOcean = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1184.json')
+      .readAsStringSync()) as Map;
+  expect(juliaOcean.keys, unorderedEquals(extraJulia.keys));
+  applyTransition(juliaOcean);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

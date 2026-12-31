@@ -76,6 +76,44 @@ void main() {
 
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('only core Ocean leaves the LUT for the same quadratic orbit', () async {
+    final core = buildEscapeTimePerturbModule(_julia);
+    final preset = buildEscapeTimePerturbModule(
+      ModuleRegistry().byId('f0143_dendrite_julia'),
+    );
+    final program = await ui.FragmentProgram.fromAsset(core.shaderAsset);
+    final shader = program.fragmentShader();
+    addTearDown(shader.dispose);
+    // Both modules receive the same bounded seed. Generic LUT interiors
+    // remain opaque black, including when switching back from Ocean.
+    for (final module in [preset, core]) {
+      for (final scheme in [1, 0]) {
+        final state = FractalRenderState(
+          view: _julia.defaultPreset.view.copyWith(
+            pan: Vector2(0.98, 0),
+            zoom: 8192,
+          ),
+          params: {
+            'iterations': 6,
+            'juliaCReal': 0.0,
+            'juliaCImag': 0.0,
+            'colorScheme': scheme,
+          },
+          transparentBackground: false,
+        );
+        await module.exactOrbitReady(state);
+        module.setUniforms(shader, state, _size, 0);
+        final pixel = (await _pixels(shader)).take(4);
+        expect(pixel.last, 255);
+        expect(
+          pixel.take(3).any((c) => c > 0),
+          module == core && scheme == 1,
+          reason: '${module.id} scheme $scheme',
+        );
+      }
+    }
+  });
+
   test('unknown IDs never inherit the Mandelbrot reference', () {
     expect(() => formulaForId('unknown'), throwsArgumentError);
     expect(
