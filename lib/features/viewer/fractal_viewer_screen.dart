@@ -2887,7 +2887,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l10n.randomCategoriesSubtitle),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  0,
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                ),
+                child: Text(l10n.randomCategoriesSubtitle),
+              ),
               for (final category in categories)
                 CheckboxListTile(
                   key: ValueKey('randomCategory:$category'),
@@ -4391,28 +4399,29 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final target = ControlsHudMetrics.of(context).touchTarget;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Wrap(
-          spacing: AppSpacing.xs,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final size in QuoteSize.values)
-              ChoiceChip(
-                label: Text(switch (size) {
-                  QuoteSize.small => l10n.textOverlaySmall,
-                  QuoteSize.standard => l10n.textOverlayStandard,
-                  QuoteSize.large => l10n.textOverlayLarge,
-                }),
-                selected: widget.size == size,
-                onSelected: (_) => widget.onChanged(_controller.text, size),
-              ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          child: TextField(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Wrap(
+            spacing: AppSpacing.xs,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final size in QuoteSize.values)
+                ChoiceChip(
+                  label: Text(switch (size) {
+                    QuoteSize.small => l10n.textOverlaySmall,
+                    QuoteSize.standard => l10n.textOverlayStandard,
+                    QuoteSize.large => l10n.textOverlayLarge,
+                  }),
+                  selected: widget.size == size,
+                  onSelected: (_) => widget.onChanged(_controller.text, size),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextField(
             key: const ValueKey('viewerTextOverlayField'),
             controller: _controller,
             onChanged: (text) => widget.onChanged(text, widget.size),
@@ -4438,14 +4447,13 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
               ),
             ),
           ),
-        ),
-        Theme(
-          data:
-              Theme.of(context).copyWith(visualDensity: VisualDensity.standard),
-          child: AppSheetActions(
+          Theme(
+            data: Theme.of(
+              context,
+            ).copyWith(visualDensity: VisualDensity.standard),
+            child: AppSheetActions(
               stackBelow: 260,
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
               actions: [
                 AppActionButton(
                   minHeight: target,
@@ -4460,13 +4468,16 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
                   label: l10n.buttonSave,
                   onPressed: widget.onSave,
                 ),
-              ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          child: Text(l10n.textOverlaySubtitle),
-        ),
-      ],
+              ],
+            ),
+          ),
+          // Keep the caption visible when the size chips wrap to two rows.
+          DefaultTextStyle.merge(
+            style: const TextStyle(height: 1.2),
+            child: Text(l10n.textOverlaySubtitle),
+          ),
+        ],
+      ),
     );
   }
 }
