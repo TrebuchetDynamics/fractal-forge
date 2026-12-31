@@ -308,6 +308,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         ? Text(summary, textDirection: TextDirection.ltr)
         : Text(_showCustomization ? l10n.exportResolutionCustom : sizeError);
     final name = widget.fractalName ?? widget.fractalType;
+    final previewHeight = MediaQuery.sizeOf(context).height < 480 ? 56.0 : 128.0;
     final fallback = Text(
       l10n.shareViewLinkPreviewUnavailable,
       textAlign: TextAlign.center,
@@ -326,18 +327,18 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
             borderRadius: BorderRadius.circular(16),
             child: Image.memory(
               bytes,
-              height: 128,
+              height: previewHeight,
               fit: BoxFit.contain,
               semanticLabel: name,
               errorBuilder: (_, __, ___) => fallback,
             ),
           )
         else if (_deadline != null)
-          const SizedBox(height: 128)
+          SizedBox(height: previewHeight)
         else if (widget.onClose != null)
           // A failed preview must not move the actions under a pending tap.
           ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 128),
+            constraints: BoxConstraints(minHeight: previewHeight),
             child: Center(child: fallback),
           )
         else

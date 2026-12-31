@@ -1,9 +1,9 @@
 {
-  "base_revision": "fdfc4b272581e9b311e50f05d406e6f142af1354",
+  "base_revision": "59414805152cc8ede1f7f70ff389b35763f47cea",
   "binding_changes": [
     {
-      "after": "170c5ed107581259e695a0ed0c36ff076cf9f34f8821b1439f05e139c187bf9d",
-      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
       "map": "param-interpolation",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -20,39 +20,39 @@
       "path": "lib/shared/widgets/fractal_math_summary.dart"
     },
     {
-      "after": "170c5ed107581259e695a0ed0c36ff076cf9f34f8821b1439f05e139c187bf9d",
-      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
       "map": "physical-events",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "170c5ed107581259e695a0ed0c36ff076cf9f34f8821b1439f05e139c187bf9d",
-      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
       "map": "precision-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "170c5ed107581259e695a0ed0c36ff076cf9f34f8821b1439f05e139c187bf9d",
-      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
       "map": "randomization",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "170c5ed107581259e695a0ed0c36ff076cf9f34f8821b1439f05e139c187bf9d",
-      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
       "map": "reference",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "170c5ed107581259e695a0ed0c36ff076cf9f34f8821b1439f05e139c187bf9d",
-      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "after": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "before": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
       "map": "state-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "47c88cfbce472b60f7e0cf016b5c27cab9150d4ba7f0e5452b90601913784880",
+  "candidate_identity": "3c1c0009f7f962cbcb90498c1cef369b74826163d6dccd7d7c21fba3b516aad9",
   "compiled_artifacts": [],
-  "parent_identity": "236328dd75bc2e0e5ca9a26e9d0264d4d26e3ef7f436b8827671622acf18e707",
+  "parent_identity": "003c975ee7d946e43df811eb48f0fc4f098cb523e111445eac2f0fd973796597",
   "schema": 2,
   "semantic_deltas": {},
   "task": "CONTROLS-ROW-ALIGNMENT-1192"
