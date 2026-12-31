@@ -1,0 +1,53 @@
+{
+  "base_revision": "fdfc4b272581e9b311e50f05d406e6f142af1354",
+  "binding_changes": [
+    {
+      "after": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d8355fb1bd7112c57a94074482eff3e57e40f8cfdb4ef6e7554eafc0fc309c16",
+      "before": "16ceb20fbf28d69a2a262d84d400fbaa2b3e5890f7e7ba3785773834ce8b05d2",
+      "map": "physical-events",
+      "path": "lib/features/export/export_options_sheet.dart"
+    },
+    {
+      "after": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "36ab1247ccfce6d768bcdbe1a6d2b066ca07eac04276e94713f46179442b2895",
+      "before": "8130b8bdee05dc6116a0d894bb3d6c8989f8bb183af9c6624e89f7b08feb191b",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "003c975ee7d946e43df811eb48f0fc4f098cb523e111445eac2f0fd973796597",
+  "compiled_artifacts": [],
+  "parent_identity": "236328dd75bc2e0e5ca9a26e9d0264d4d26e3ef7f436b8827671622acf18e707",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "SHARE-SHORT-LANDSCAPE-1191"
+}
