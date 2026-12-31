@@ -74,6 +74,12 @@ Widget _viewerBuildTopFab({
   );
 }
 
+final _viewerTitleStyle = AppTypography.labelMedium.copyWith(
+  fontSize: 14,
+  height: 1.25,
+  fontWeight: FontWeight.w600,
+);
+
 Widget _viewerBuildViewerTitleChip(
   BuildContext context,
   FractalController controller, {
@@ -130,12 +136,7 @@ Widget _viewerBuildViewerTitleChip(
                     textAlign: TextAlign.center,
                     maxLines: compact ? 1 : 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelMedium.copyWith(
-                      color: colors.onSurface,
-                      fontSize: 14,
-                      height: 1.25,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: _viewerTitleStyle.copyWith(color: colors.onSurface),
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -320,6 +321,7 @@ Widget? _viewerBuildFavoriteButton(
   final isFavorite = store.contains(catalogId);
   final largeTargets =
       context.watch<AccessibilityService?>()?.largeTargetsEnabled == true;
+  final target = AccessibleSizing.touchTargetSize(largeTargets: largeTargets);
   final label =
       isFavorite ? l10n.viewerRemoveFromFavorites : l10n.viewerAddToFavorites;
 
@@ -350,18 +352,32 @@ Widget? _viewerBuildFavoriteButton(
           style: IconButton.styleFrom(
             visualDensity: VisualDensity.standard,
             foregroundColor: isFavorite ? colors.primary : colors.onSurface,
-            backgroundColor: colors.surface,
             shape: const CircleBorder(),
-            side: BorderSide(
-              color:
-                  Theme.of(context).dividerTheme.color ?? colors.outlineVariant,
-            ),
             padding: EdgeInsets.zero,
-            fixedSize: Size.square(largeTargets ? 56 : 48),
+            fixedSize: Size.square(target),
+          ).copyWith(
+            side: WidgetStateProperty.resolveWith((states) =>
+                states.contains(WidgetState.focused)
+                    ? const BorderSide(
+                        color: HighContrastColors.focusIndicator,
+                        width: AccessibleSizing.focusIndicatorWidth,
+                      )
+                    : BorderSide.none),
           ),
           onPressed: enabled ? toggleFavorite : null,
-          icon: Icon(
-            isFavorite ? Icons.star_rounded : Icons.star_border_rounded,
+          icon: Container(
+            width: target - 12,
+            height: target - 12,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: colors.surface,
+              border: Border.all(color: colors.onSurface.withValues(alpha: 0.24)),
+            ),
+            child: Icon(
+              isFavorite ? Icons.star_rounded : Icons.star_border_rounded,
+              size: 20,
+            ),
           ),
         ),
       ),

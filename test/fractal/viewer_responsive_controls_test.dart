@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -121,6 +123,169 @@ void main() {
     await tester.longPress(controls);
     await tester.pumpAndSettle();
     return toolbar;
+  }
+
+  const headerButtons = [
+    'viewerBackToCatalogButton',
+    'viewerFavoriteButton',
+    'viewerEditParametersAction',
+    'viewerSaveShareButton',
+  ];
+  final linux = TargetPlatformVariant.only(TargetPlatform.linux);
+
+  testWidgets('header keeps Mandelbrot on one line with desktop Report', (
+    tester,
+  ) async {
+    // Below 1x there is no zoom readout to force the actions onto a new row.
+    controller.updateZoom(0.5);
+    await open(
+      tester,
+      size: const Size(390, 844),
+      toolbarOnly: true,
+      favorites: true,
+    );
+    expect(find.byKey(const Key('viewerReportFractalFab')), findsOneWidget);
+    expect(find.byKey(const Key('viewerZoomScale')), findsNothing);
+    final title = tester.renderObject<RenderParagraph>(
+      find.byKey(const Key('viewerTitleChipText')),
+    );
+    expect(title.text.toPlainText(), 'Mandelbrot');
+    final painter = TextPainter(
+      text: title.text,
+      textDirection: title.textDirection,
+      textScaler: title.textScaler,
+    )..layout(maxWidth: title.size.width);
+    addTearDown(painter.dispose);
+    expect(painter.computeLineMetrics(), hasLength(1));
+    expect(title.didExceedMaxLines, isFalse);
+  }, variant: linux);
+
+  for (final large in [false, true]) {
+    testWidgets(
+      'header circles match the toolbar large=$large',
+      (tester) async {
+        // On Android, Report is only available in debug mode, on the toolbar.
+        final android = defaultTargetPlatform == TargetPlatform.android;
+        await settings.setDebugModeEnabled(android);
+        await open(
+          tester,
+          size: const Size(390, 844),
+          toolbarOnly: true,
+          favorites: true,
+          large: large,
+        );
+        BoxDecoration? menu;
+        for (final key in [
+          ...headerButtons,
+          android ? 'viewerDebugReportButton' : 'viewerReportFractalFab',
+        ]) {
+          final button = find.byKey(Key(key));
+          expect(button.hitTestable(), findsOneWidget);
+          expect(
+            tester.getSize(button),
+            Size.square(large ? 56 : 48),
+            reason: key,
+          );
+          final circle = find.descendant(
+            of: button,
+            matching: find.byWidgetPredicate(
+              (widget) => switch (widget) {
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: != null,
+                  ),
+                ) =>
+                  true,
+                _ => false,
+              },
+            ),
+          );
+          expect(circle, findsOneWidget, reason: key);
+          expect(
+            tester.getSize(circle),
+            Size.square(large ? 44 : 36),
+            reason: key,
+          );
+          final paint =
+              tester.widget<DecoratedBox>(circle).decoration as BoxDecoration;
+          // Share keeps its own accent; the other four use the menu surface.
+          if (key != 'viewerSaveShareButton') {
+            menu ??= paint;
+            expect(paint.color, menu.color, reason: key);
+            expect(paint.border, menu.border, reason: key);
+          }
+        }
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.linux,
+      }),
+    );
+  }
+
+  for (final (size, scale, locale) in const [
+    (Size(320, 640), 1.0, 'en'),
+    (Size(360, 800), 1.0, 'en'),
+    (Size(390, 844), 1.0, 'en'),
+    (Size(390, 844), 2.0, 'en'),
+    (Size(844, 390), 1.0, 'en'),
+    (Size(1280, 800), 1.0, 'en'),
+    (Size(360, 800), 1.0, 'de'),
+    (Size(390, 844), 1.0, 'ja'),
+  ]) {
+    testWidgets('header rows and zoom at $size ${scale}x $locale', (
+      tester,
+    ) async {
+      if (locale != 'en') {
+        controller.selectModule(
+          registry.byId('sierpinski_curve_julia'),
+          animate: false,
+        );
+      }
+      controller.updateZoom(10);
+      await open(
+        tester,
+        size: size,
+        scale: scale,
+        locale: Locale(locale),
+        toolbarOnly: true,
+        favorites: true,
+      );
+      final rects = {
+        for (final key in [
+          ...headerButtons,
+          'viewerReportFractalFab',
+          'viewerTitleChip',
+          'viewerZoomScale',
+        ])
+          key: tester.getRect(find.byKey(Key(key))),
+      };
+      for (final entry in rects.entries) {
+        final rect = entry.value;
+        expect(rect.intersect(Offset.zero & size), rect, reason: entry.key);
+        for (final other in rects.entries) {
+          if (other.key == entry.key) break;
+          expect(
+            rect.overlaps(other.value),
+            isFalse,
+            reason: '${entry.key} vs ${other.key}',
+          );
+        }
+      }
+      final controls = rects['viewerEditParametersAction']!;
+      expect(
+        rects['viewerZoomScale']!.center.dy,
+        closeTo(controls.center.dy, 1),
+      );
+      expect(rects['viewerFavoriteButton']!.top, controls.top);
+      expect(rects['viewerReportFractalFab']!.top, controls.top);
+      expect(
+        controls.top == rects['viewerSaveShareButton']!.top,
+        size.width >= 844,
+      );
+      expect(tester.takeException(), isNull);
+    }, variant: linux);
   }
 
   for (final (size, large) in moduleBarSizes) {
