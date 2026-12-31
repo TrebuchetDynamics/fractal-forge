@@ -3470,6 +3470,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final exploreStatusHeight = exploreStatus == null
                   ? 0.0
                   : explorePillHeight + (statusChip == null ? 0 : hudMetrics.touchTarget);
+              // A second header row can leave room for the rail or zoom, but
+              // not both vertically. Share the row only if all three targets fit.
+              final zoomBesideRail =
+                  sideRail &&
+                  headerWidth >= 3 * metrics.touchTarget &&
+                  (showDebugReportShortcut ||
+                      (compactHeader && stackedActions));
               final viewerChrome = ViewerChromeLayout.compute(
                 viewportHeight: constraints.maxHeight,
                 bottomInset: safeInsets.bottom,
@@ -3482,11 +3489,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 toolbarWidth: constraints.maxWidth -
                     safeInsets.horizontal -
                     2 * ViewerChromeLayout.toolbarMargin,
-                // In debug mode zoom sits beside the pinned rail.
                 railMinimumHeight: sideRail
                     ? toolbarExtent +
                         ViewerChromeLayout.toolbarMargin +
-                        (showDebugReportShortcut ? 0 : zoomHeight)
+                        (zoomBesideRail ? 0 : zoomHeight)
                     : null,
                 autoExplorePillHeight: exploreStatusHeight,
                 usesCoreChrome: _usesCoreViewerChrome,
@@ -3576,7 +3582,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   exploreStatusHeight;
               // On a fixed rail the optional zoom row still sits at the
               // trailing edge, directly below the CPU banner.
-              final bannerBottom = sideRail &&
+              var bannerBottom = sideRail &&
                       showZoomButtons &&
                       viewerChrome.tools == ViewerChromeSlot.fixed
                   ? math.min(
@@ -3587,6 +3593,17 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           zoomHeight,
                     )
                   : statusBannerBottom;
+              if (stackedActions) {
+                // Prefer to clear the canvas center, but leave one scrollable
+                // target when the header reaches it, without covering zoom.
+                bannerBottom = math.min(
+                  bannerBottom,
+                  math.max(
+                    constraints.maxHeight * .45,
+                    overlayTop + metrics.touchTarget,
+                  ),
+                );
+              }
               final share = ViewerShareCommands(
                 quickSave: () {
                   _dismissEditHint();
@@ -3758,6 +3775,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 compactViewport: viewerChrome.toolsScrolled,
                 fabController: _fabController,
                 bottomRow: zoomButtons,
+                zoomBesideRail: zoomBesideRail,
                 supportsAuxiliaryTools:
                     !activeController.module.hidesEffectControls,
                 isExporting: isNavigationBlocked,
@@ -4106,16 +4124,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       // the viewport but covered by the bottom toolbar.
                       chrome(ConstrainedBox(
                         constraints: BoxConstraints(
-                          // A second header row must not push the banner over
-                          // the center of the interactive canvas.
-                          maxHeight: math.max(
-                            0,
-                            (stackedActions
-                                    ? math.min(bannerBottom,
-                                        constraints.maxHeight * .45)
-                                    : bannerBottom) -
-                                overlayTop,
-                          ),
+                          maxHeight: math.max(0, bannerBottom - overlayTop),
                         ),
                         child: SingleChildScrollView(
                           child: CpuFallbackBanner(
