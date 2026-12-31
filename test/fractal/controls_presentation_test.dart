@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
@@ -48,6 +49,149 @@ void main() {
     await (FontLoader(AppTypography.bodyFont)..addFont(Future.value(bytes)))
         .load();
   });
+
+  Future<FractalControllerWidgetHarness> openControls(
+    WidgetTester tester,
+    Size size, {
+    String language = 'en',
+    double scale = 1,
+  }) async {
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    await tester.binding.setSurfaceSize(size);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final panels = ViewerPanelHost(
+      owner: () => harness.controller,
+      changed: () {},
+    );
+    addTearDown(panels.dispose);
+    panels.show(
+      tool: 'controls',
+      title: 'Controls',
+      trigger: null,
+      preferredSize: const Size(400, 460),
+      ownSurface: true,
+      builder: (_, panel) => FractalControlsHud(panel: panel),
+    );
+    await tester.pumpWidget(
+      harness.wrapScaffold(
+        MediaQuery(
+          data: MediaQueryData(
+            size: size,
+            textScaler: TextScaler.linear(scale),
+          ),
+          child: ViewerPanelSurface(panel: panels.active!),
+        ),
+        locale: Locale(language),
+        theme: AppTheme.dark,
+      ),
+    );
+    await tester.pumpAndSettle();
+    return harness;
+  }
+
+  void expectChipsInsidePanel(WidgetTester tester, String module) {
+    final panel = tester.getRect(find.byKey(const Key('controlsHudSurface')));
+    final chips = find.byType(ChoiceChip);
+    expect(chips, findsWidgets, reason: module);
+    for (final chip in chips.evaluate()) {
+      final rect = tester.getRect(find.byWidget(chip.widget));
+      expect(rect.left, greaterThanOrEqualTo(panel.left), reason: module);
+      expect(rect.right, lessThanOrEqualTo(panel.right), reason: module);
+      expect(rect.width, greaterThanOrEqualTo(48), reason: module);
+      expect(rect.height, greaterThanOrEqualTo(48), reason: module);
+    }
+    expect(tester.takeException(), isNull, reason: module);
+  }
+
+  for (final (module, selected) in [
+    ('epicycles', 'Custom path'),
+    ('fractal_flame', 'Swirl'),
+    ('lyapunov', 'AB'),
+  ]) {
+    testWidgets('Controls show every $module choice at 390px', (tester) async {
+      final harness = await openControls(tester, const Size(390, 844));
+      final controller = harness.controller;
+      controller.selectModule(harness.registry.byId(module));
+      if (module == 'epicycles') controller.updateParam('path', 4);
+      await tester.pumpAndSettle();
+      expectChipsInsidePanel(tester, module);
+      final active = find.widgetWithText(ChoiceChip, selected);
+      expect(active.hitTestable(), findsOneWidget);
+      expect(tester.widget<ChoiceChip>(active).selected, isTrue);
+      if (module == 'lyapunov') {
+        final changes = <Object?>[];
+        controller.addListener(
+          () => changes.add(controller.params['sequence']),
+        );
+        final abac = find.widgetWithText(ChoiceChip, 'ABAC');
+        await tester.tap(abac);
+        await tester.pumpAndSettle();
+        expect(changes, [4]);
+        expect(tester.widget<ChoiceChip>(abac).selected, isTrue);
+        expect(tester.widget<ChoiceChip>(active).selected, isFalse);
+        expectChipsInsidePanel(tester, module);
+      }
+    });
+  }
+
+  testWidgets('Controls fit every registered chip option at 360px', (
+    tester,
+  ) async {
+    final harness = await openControls(tester, const Size(360, 800));
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(FractalControlsHud)),
+    )!;
+    for (final module in harness.registry.modules) {
+      final options = module.parameters
+          .where(
+            (p) =>
+                p.showInControls &&
+                p.id != 'colorScheme' &&
+                p.resolvedControl == FractalParamControl.chips,
+          )
+          .expand((p) => p.options);
+      if (options.isEmpty) continue;
+      harness.controller.selectModule(module);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+            .map((chip) => (chip.label as Text).data),
+        options.map((option) => option.label(l10n)),
+        reason: module.id,
+      );
+      expectChipsInsidePanel(tester, module.id);
+    }
+  });
+
+  for (final language in ['en', 'ar']) {
+    testWidgets(
+      'Controls start each chip row at the reading edge at 2x ($language)',
+      (tester) async {
+        final harness = await openControls(
+          tester,
+          const Size(360, 800),
+          language: language,
+          scale: 2,
+        );
+        harness.controller.selectModule(harness.registry.byId('epicycles'));
+        await tester.pumpAndSettle();
+        expectChipsInsidePanel(tester, 'epicycles');
+        final l10n = AppLocalizations.of(
+          tester.element(find.byType(FractalControlsHud)),
+        )!;
+        double start(Rect r) => language == 'ar' ? r.right : r.left;
+        final edge = start(tester.getRect(find.text(l10n.epicyclesPath)));
+        final rows = <double>{};
+        for (final chip in find.byType(ChoiceChip).evaluate()) {
+          final rect = tester.getRect(find.byWidget(chip.widget));
+          if (rows.add(rect.top)) expect(start(rect), closeTo(edge, 1));
+        }
+        expect(rows.length, greaterThan(1));
+      },
+    );
+  }
 
   for (final language in ['en', 'ar']) {
     testWidgets('Controls align values and Presets at 390px ($language)', (

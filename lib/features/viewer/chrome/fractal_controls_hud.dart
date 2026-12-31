@@ -651,21 +651,17 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 ),
               ),
               const SizedBox(height: 4),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: param.options
-                      .map((option) => Padding(
-                            padding: const EdgeInsetsDirectional.only(end: 4),
-                            child: _HudChip(
-                              label: option.label(l10n),
-                              selected: option.value == value,
-                              onTap: () => controller.updateParam(
-                                  param.id, option.value),
-                            ),
-                          ))
-                      .toList(),
-                ),
+              Wrap(
+                spacing: 4,
+                runSpacing: 0,
+                children: [
+                  for (final option in param.options)
+                    _HudChip(
+                      label: option.label(l10n),
+                      selected: option.value == value,
+                      onTap: () => controller.updateParam(param.id, option.value),
+                    ),
+                ],
               ),
             ],
           ),

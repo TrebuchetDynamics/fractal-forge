@@ -2282,6 +2282,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/shared/widgets/fractal_math_summary.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-CHOICE-VISIBILITY-1193', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('SELECTED-STATE-1194', [
     'lib/core/theme/app_theme.dart',
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
