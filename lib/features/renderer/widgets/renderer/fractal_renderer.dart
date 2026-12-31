@@ -223,6 +223,9 @@ class FractalRenderer extends StatefulWidget {
   /// Top-start position of the status indicator, outside the capture boundary.
   final Offset? indicatorOffset;
 
+  /// Screen-relative top of module action bars, including the safe inset.
+  final double? overlayTop;
+
   /// Extra inset for an exact renderer's cell readout, outside the plot.
   ///
   /// The viewer supplies its safe area and tool geometry so the readout clears
@@ -262,6 +265,7 @@ class FractalRenderer extends StatefulWidget {
     this.renderPlan,
     this.showRendererIndicator = true,
     this.indicatorOffset,
+    this.overlayTop,
     this.readoutClearance = EdgeInsets.zero,
     this.renderSnapshotSink,
     this.gestureClock = DateTime.now,
@@ -712,6 +716,7 @@ class _FractalRendererState extends State<FractalRenderer>
         animationEnabled: widget.animationEnabled,
         interactive: widget.gesturesEnabled,
         showControls: showControls,
+        overlayTop: widget.overlayTop,
         wrapCanvas: (child) => !widget.gesturesEnabled
             ? child
             : GestureDetector(
@@ -745,6 +750,7 @@ class _FractalRendererState extends State<FractalRenderer>
         animationEnabled: widget.animationEnabled,
         interactive: widget.gesturesEnabled,
         showControls: showControls,
+        overlayTop: widget.overlayTop,
         transparent: controller.transparentBackground,
       );
     }
@@ -757,6 +763,7 @@ class _FractalRendererState extends State<FractalRenderer>
         animationEnabled: widget.animationEnabled,
         controlsEnabled: widget.gesturesEnabled,
         showControls: showControls,
+        overlayTop: widget.overlayTop,
         wrapCanvas: _wrapWithGestures,
       );
     }

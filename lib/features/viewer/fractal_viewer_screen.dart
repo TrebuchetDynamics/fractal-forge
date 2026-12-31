@@ -3864,6 +3864,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 onCameraTap:
                                     _editingLoop ? panel?.canvasTap : null,
                                 indicatorOffset: indicatorOffset,
+                                overlayTop: overlayTop,
                                 readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
@@ -3902,6 +3903,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                     _editingLoop ? panel?.canvasTap : null,
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
+                                overlayTop: overlayTop,
                                 readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,

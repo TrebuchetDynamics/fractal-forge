@@ -2,12 +2,18 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/catalog/fractal_catalog_screen.dart';
 import 'package:fractal_engine_bridge/fractal_engine_bridge.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/viewer_module_bar.dart';
 import '../helpers/viewer_test_app.dart';
 
 const _plot = Key('epicyclesPlot');
@@ -22,22 +28,35 @@ void main() {
   });
   tearDown(RustLib.dispose);
 
-  Future<void> openEpicycles(WidgetTester tester) async {
+  Future<void> openEpicycles(
+    WidgetTester tester, {
+    Size? size,
+    bool large = false,
+  }) async {
     tester.binding.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(
       tester.binding.platformDispatcher.clearAccessibilityFeaturesTestValue,
     );
-    await tester.binding.setSurfaceSize(const Size(1200, 840));
+    await tester.binding.setSurfaceSize(size ?? const Size(1200, 840));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await PresetStore.create();
     await tester.pumpWidget(
       await viewerTestApp(
-        extraProviders: [Provider.value(value: store)],
+        extraProviders: [
+          Provider.value(value: store),
+          if (size != null)
+            ChangeNotifierProvider(create: (_) => CatalogFavoritesStore()),
+        ],
         home: const Scaffold(body: FractalCatalogScreen()),
       ),
     );
     await tester.pumpAndSettle();
+    if (large) {
+      final context = tester.element(find.byType(FractalCatalogScreen));
+      await context.read<AccessibilityService>().setLargeTargets(true);
+      await tester.pumpAndSettle();
+    }
     await tester.tap(find.byKey(const Key('catalogSearchToggleButton')));
     await tester.pumpAndSettle();
     await tester.enterText(
@@ -50,6 +69,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
   }
+
+  final wave = find.text('Circle and wave');
+  final bar = find.ancestor(of: wave, matching: find.byType(Wrap)).first;
+  for (final (size, large) in moduleBarSizes) {
+    testWidgets('Epicycles bar clears header $size large=$large', (
+      tester,
+    ) async {
+      tester.view.padding = const FakeViewPadding(top: 24);
+      addTearDown(tester.view.resetPadding);
+      await openEpicycles(tester, size: size, large: large);
+      expectBarBelowHeader(tester, bar, size);
+      await tester.tap(wave);
+      await tester.pumpAndSettle();
+      expect(find.text('Drawing with circles'), findsOneWidget);
+      expect(find.byKey(const Key('viewerPanel')), findsNothing);
+    });
+  }
+
+  testWidgets('standalone Epicycles bar keeps its safe top plus 62', (
+    tester,
+  ) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry)
+      ..selectModule(registry.byId('epicycles'), animate: false);
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      await viewerTestApp(
+        controller: controller,
+        home: const MediaQuery(
+          data: MediaQueryData(padding: EdgeInsets.only(top: 24)),
+          child: Scaffold(body: FractalRenderer(animationEnabled: false)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(bar).dy, 24 + 62);
+  });
 
   testWidgets('catalog → Terms slider changes plot count and error', (
     tester,
