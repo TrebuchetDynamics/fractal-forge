@@ -1,9 +1,9 @@
 {
-  "base_revision": "edda35abefd58ae875609f35eb01b477649cf8a1",
+  "base_revision": "32ebf3444968d15d518ee0cafab637cb39cfab6e",
   "binding_changes": [
     {
-      "after": "d21dcae286bc3c55fb269f2d58f798cc77e6e4780dd15e69f160d362a8218f57",
-      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "after": "3a013ac8a0b7d7913fa99b77134df2ce4e424430b5b8d0f4f739ea10c409c8a9",
+      "before": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
       "map": "param-interpolation",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -26,8 +26,8 @@
       "path": "lib/features/viewer/epicycles_view.dart"
     },
     {
-      "after": "59c85ae340fd0d17fbbc7c54a1a719e5c3924accdc1ae7cefbbf6545915b3268",
-      "before": "c20bc6d931835b13a2e37c2721311f90e6bca26df4340626ae830b7ecec931d8",
+      "after": "d368ab628ff221862774509964388bdc667c849aadfb3186e49e3b184f581171",
+      "before": "aa5b7b253fef26429c01340e3775fff8b7f753eec7a2011bcb394824e67b7e9b",
       "map": "physical-events",
       "path": "lib/features/viewer/fractal_viewer_screen.dart"
     },
@@ -38,20 +38,20 @@
       "path": "lib/features/viewer/langton_ant_view.dart"
     },
     {
-      "after": "d21dcae286bc3c55fb269f2d58f798cc77e6e4780dd15e69f160d362a8218f57",
-      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "after": "3a013ac8a0b7d7913fa99b77134df2ce4e424430b5b8d0f4f739ea10c409c8a9",
+      "before": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
       "map": "physical-events",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "d21dcae286bc3c55fb269f2d58f798cc77e6e4780dd15e69f160d362a8218f57",
-      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "after": "3a013ac8a0b7d7913fa99b77134df2ce4e424430b5b8d0f4f739ea10c409c8a9",
+      "before": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
       "map": "precision-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "d21dcae286bc3c55fb269f2d58f798cc77e6e4780dd15e69f160d362a8218f57",
-      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "after": "3a013ac8a0b7d7913fa99b77134df2ce4e424430b5b8d0f4f739ea10c409c8a9",
+      "before": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
       "map": "randomization",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -80,21 +80,21 @@
       "path": "lib/features/viewer/langton_ant_view.dart"
     },
     {
-      "after": "d21dcae286bc3c55fb269f2d58f798cc77e6e4780dd15e69f160d362a8218f57",
-      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "after": "3a013ac8a0b7d7913fa99b77134df2ce4e424430b5b8d0f4f739ea10c409c8a9",
+      "before": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
       "map": "reference",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "d21dcae286bc3c55fb269f2d58f798cc77e6e4780dd15e69f160d362a8218f57",
-      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "after": "3a013ac8a0b7d7913fa99b77134df2ce4e424430b5b8d0f4f739ea10c409c8a9",
+      "before": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
       "map": "state-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "3714e3da85d79957372b5be74365df26b37037c2c4377ce2c957ad4bd782ebab",
+  "candidate_identity": "91fbf2cd6a2dacb384fadf5e6dcddfa92c800d12d9c4c1ad6bbda5724765f85c",
   "compiled_artifacts": [],
-  "parent_identity": "64a4c05388aadfe41a485d55c0d91dfe1100f5b29f5dbc7838d273010652993b",
+  "parent_identity": "f9918a9b2e9b87beef47715cc955f2e1707c896fb797d200b39278d0996bda28",
   "schema": 2,
   "semantic_deltas": {},
   "task": "VIEWER-MODULE-BARS-1187"
