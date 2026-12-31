@@ -179,6 +179,9 @@ String mathematicalLabel(BuildContext context, String value) {
   };
 }
 
+TextStyle _formulaStyle(ColorScheme colors) => AppTypography.labelSmall
+    .copyWith(color: colors.onSurface, fontSize: 12, height: 1.25);
+
 class FractalMathSummary extends StatelessWidget {
   const FractalMathSummary({
     super.key,
@@ -197,52 +200,24 @@ class FractalMathSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (module.id == 'sle_trace') {
+    final l10n = AppLocalizations.of(context)!;
+    final description = switch (module.id) {
+      'sle_trace' => l10n.sleDescription,
+      'fk_random_cluster' => l10n.fkDescription,
+      'self_similar_measure' => l10n.measureDescription,
+      'poisson_voronoi_crossing' => l10n.vorDescription,
+      'uniform_spanning_tree' => l10n.treeDescription,
+      'double_dimer' => l10n.dimerDescription,
+      _ => null,
+    };
+    if (description != null) {
       return Text(
-        AppLocalizations.of(context)!.sleDescription,
+        description,
         maxLines: compact ? 2 : null,
         overflow: compact ? TextOverflow.ellipsis : null,
-        style: AppTypography.labelSmall,
-      );
-    }
-    if (module.id == 'fk_random_cluster') {
-      return Text(
-        AppLocalizations.of(context)!.fkDescription,
-        maxLines: compact ? 2 : null,
-        overflow: compact ? TextOverflow.ellipsis : null,
-        style: AppTypography.labelSmall,
-      );
-    }
-    if (module.id == 'self_similar_measure') {
-      return Text(
-        AppLocalizations.of(context)!.measureDescription,
-        maxLines: compact ? 2 : null,
-        overflow: compact ? TextOverflow.ellipsis : null,
-        style: AppTypography.labelSmall,
-      );
-    }
-    if (module.id == 'poisson_voronoi_crossing') {
-      return Text(
-        AppLocalizations.of(context)!.vorDescription,
-        maxLines: compact ? 2 : null,
-        overflow: compact ? TextOverflow.ellipsis : null,
-        style: AppTypography.labelSmall,
-      );
-    }
-    if (module.id == 'uniform_spanning_tree') {
-      return Text(
-        AppLocalizations.of(context)!.treeDescription,
-        maxLines: compact ? 2 : null,
-        overflow: compact ? TextOverflow.ellipsis : null,
-        style: AppTypography.labelSmall,
-      );
-    }
-    if (module.id == 'double_dimer') {
-      return Text(
-        AppLocalizations.of(context)!.dimerDescription,
-        maxLines: compact ? 2 : null,
-        overflow: compact ? TextOverflow.ellipsis : null,
-        style: AppTypography.labelSmall,
+        style: compact
+            ? AppTypography.labelSmall
+            : _formulaStyle(Theme.of(context).colorScheme),
       );
     }
     if (module.id == 'fibonacci_complex_julia') {
@@ -271,7 +246,6 @@ class FractalMathSummary extends StatelessWidget {
       return legend;
     }
     final math = FractalMathematics.forModule(module, category: category);
-    final l10n = AppLocalizations.of(context)!;
     final formula = math.describeFormula(
       l10n,
       params ?? module.defaultPreset.params,
@@ -388,11 +362,10 @@ class _MathDisclosureState extends State<_MathDisclosure> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final style = AppTypography.labelSmall
-        .copyWith(color: colors.onSurface, fontSize: 12, height: 1.25);
+    final style = _formulaStyle(colors);
     final abbreviate = widget.abbreviateFormula && !_expanded;
     return Material(
-      color: colors.surface,
+      color: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
         child: Column(
@@ -412,8 +385,8 @@ class _MathDisclosureState extends State<_MathDisclosure> {
               title: Text(AppLocalizations.of(context)!.viewerFormulaDetails,
                   style: style),
               onExpansionChanged: (value) => setState(() => _expanded = value),
-              backgroundColor: colors.surface,
-              collapsedBackgroundColor: colors.surface,
+              backgroundColor: Colors.transparent,
+              collapsedBackgroundColor: Colors.transparent,
               textColor: colors.onSurface,
               collapsedTextColor: colors.onSurface,
               iconColor: colors.onSurface,

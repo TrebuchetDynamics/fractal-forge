@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
+import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,6 +48,75 @@ void main() {
     await (FontLoader(AppTypography.bodyFont)..addFont(Future.value(bytes)))
         .load();
   });
+
+  for (final language in ['en', 'ar']) {
+    testWidgets('Controls align values and Presets at 390px ($language)', (
+      tester,
+    ) async {
+      final harness = FractalControllerWidgetHarness();
+      addTearDown(harness.dispose);
+      const size = Size(390, 844);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final panels = ViewerPanelHost(
+        owner: () => harness.controller,
+        changed: () {},
+      );
+      addTearDown(panels.dispose);
+      // The unexpanded phone panel shows a chooser rather than slider rows.
+      panels.show(
+        tool: 'controls',
+        title: 'Controls',
+        trigger: null,
+        preferredSize: size,
+        ownSurface: true,
+        builder: (_, panel) =>
+            FractalControlsHud(panel: panel, onPresets: () {}),
+      );
+      final panel = panels.active!..setExpanded(true);
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          ViewerPanelSurface(panel: panel),
+          locale: Locale(language),
+          theme: AppTheme.dark,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final rtl = language == 'ar';
+      double start(Rect rect) => rtl ? rect.right : rect.left;
+      double end(Rect rect) => rtl ? rect.left : rect.right;
+      final sliders = find.byType(Slider);
+      expect(sliders, findsWidgets);
+      for (var i = 0; i < sliders.evaluate().length; i++) {
+        final slider = sliders.at(i);
+        final row = find
+            .ancestor(of: slider, matching: find.byType(Column))
+            .first;
+        final value = find
+            .descendant(of: row, matching: find.byType(Text))
+            .last;
+        expect(tester.widget<Text>(value).textDirection, TextDirection.ltr);
+        expect(
+          end(tester.getRect(value)),
+          closeTo(end(tester.getRect(slider)), 1),
+        );
+      }
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(FractalControlsHud)),
+      )!;
+      final label = find.text(l10n.paramIterations);
+      final icon = find.byIcon(Icons.bookmarks_outlined);
+      expect(
+        start(tester.getRect(icon)),
+        closeTo(start(tester.getRect(label)), 1),
+      );
+      final presets = find.widgetWithText(TextButton, l10n.presetsTitle);
+      expect(tester.getSize(presets).height, greaterThanOrEqualTo(48));
+    }, variant: TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.linux,
+    }));
+  }
 
   testWidgets('Controls rows share one left edge and one label size', (
     tester,
