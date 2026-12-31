@@ -307,7 +307,7 @@ void main() {
       // Toggle on - sectors and rotation sliders should appear
       await tester.tap(find.text('Kaleidoscope'));
       await tester.pumpAndSettle();
-      expect(find.text('Sectors'), findsOneWidget);
+      expect(find.text('Wedges'), findsOneWidget);
       expect(find.text('Rotation'), findsOneWidget);
     });
 
@@ -337,7 +337,7 @@ void main() {
             await tester.ensureVisible(find.text('Kaleidoscope'));
             await tester.tap(find.text('Kaleidoscope'));
             await tester.pumpAndSettle();
-            expect(find.text('Sectors'), findsOneWidget);
+            expect(find.text('Wedges'), findsOneWidget);
           },
           reason: 'expanded at $scale x',
         );
@@ -453,7 +453,7 @@ void main() {
       );
       for (final label in const [
         'Iterations',
-        'Kaleidoscope sectors',
+        'Kaleidoscope wedges',
         'Kaleidoscope rotation',
       ]) {
         expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);
@@ -471,7 +471,7 @@ void main() {
 
       final sectorsSlider = find.descendant(
         of: find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.label == 'Kaleidoscope sectors',
+          (w) => w is Semantics && w.properties.label == 'Kaleidoscope wedges',
         ),
         matching: find.byType(Slider),
       );

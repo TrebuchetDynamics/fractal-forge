@@ -368,7 +368,7 @@ void main() {
       expect(
         find.text(spanish
             ? 'Gira según LRRL[k], cambia el color a (k + 1) mod la longitud de la regla y avanza una celda'
-            : 'Turn by LRRL[k], set colour to (k + 1) mod rule length, then move one cell'),
+            : 'Turn by LRRL[k], set color to (k + 1) mod rule length, then move one cell'),
         findsOneWidget,
       );
     });

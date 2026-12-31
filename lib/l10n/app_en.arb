@@ -95,7 +95,7 @@
   "catalogParamColorCount": "Color count",
   "catalogParamColorMode": "Color Mode",
   "catalogParamColorSpeed": "Color speed",
-  "catalogParamColourCycle": "Colour Cycle",
+  "catalogParamColourCycle": "Color Cycle",
   "catalogParamComplexity": "Complexity",
   "catalogParamConformalWarp": "Conformal Warp",
   "catalogParamConstant": "Constant",
@@ -1695,7 +1695,7 @@
   "resetParams": "Reset Params",
   "randomize": "Randomize",
   "kaleidoscopeEnable": "Enable",
-  "kaleidoscopeSectors": "Sectors",
+  "kaleidoscopeSectors": "Wedges",
   "kaleidoscopeRotation": "Rotate",
   "kaleidoscopeMirror": "Mirror",
   "kaleidoscopeMirrorAlternate": "Alternate",
@@ -1787,9 +1787,9 @@
   "@numberWallCell": {"placeholders": {"row": {}, "column": {}, "prime": {}, "residue": {}, "divisibility": {}}},
   "numberWallDivisible": "Divisible by p",
   "numberWallNonzero": "Not divisible by p",
-  "numberWallForeground": "Nonzero colour",
-  "numberWallZero": "Zero colour",
-  "numberWallBackground": "Background colour",
+  "numberWallForeground": "Nonzero color",
+  "numberWallZero": "Zero color",
+  "numberWallBackground": "Background color",
   "numberWallGrid": "Grid lines",
   "numberWallRandomizeModulus": "Randomize modulus (verified quick picks only)",
   "numberWallSeed": "Random seed",
@@ -2375,7 +2375,7 @@
   "rendererCpu": "Renderer preference: CPU only",
   "rendererGpu": "Renderer preference: GPU only (debug)",
   "tooltipGpuDebug": "GPU debug report",
-  "tooltipRandomFractal": "Random Fractal",
+  "tooltipRandomFractal": "Random fractal",
 
   "deletePresetTitle": "Delete Preset",
   "deletePresetMessage": "Delete \"{name}\"? This cannot be undone.",
@@ -2656,7 +2656,7 @@
   "exportOptionsLinkDescription": "Copy a replayable link to this exact view.",
   "exportOptionsImageDescription": "Render an image and send it to installed apps.",
   "exportOptionsWallpaperDescription": "Set this view as your home or lock screen wallpaper.",
-  "kaleidoscopeOptionsTitle": "Kaleidoscope sections",
+  "kaleidoscopeOptionsTitle": "Kaleidoscope wedges",
   "kaleidoscopeOptionsSubtitle": "Pick a symmetry count and mirror behavior for this view.",
   "kaleidoscopeWedgeCount": "Wedge count",
   "kaleidoscopeMirrorWedges": "Mirror wedges",
@@ -2668,7 +2668,7 @@
   "hudResetViewLabel": "Reset view",
   "hudResetParamsLabel": "Reset parameters",
   "hudRandomizeTooltip": "Randomize parameters",
-  "hudSemanticKaleidoscopeSectors": "Kaleidoscope sectors",
+  "hudSemanticKaleidoscopeSectors": "Kaleidoscope wedges",
   "hudSemanticKaleidoscopeRotation": "Kaleidoscope rotation",
   "paletteChoicesUnavailable": "No palette choices for this fractal.",
   "paletteOffset": "Offset",
@@ -2834,7 +2834,7 @@
   "reportTagMissingShader": "Shader is missing",
   "reportTagOther": "Something else",
   "moduleZetaCriticalStrip": "Riemann Zeta Critical Strip",
-  "zetaContours": "Colour contours",
+  "zetaContours": "Color contours",
   "zetaPhaseOnly": "Phase only",
   "zetaPhaseAndModulus": "Phase + modulus bands",
   "zetaGpuOnly": "This zeta plot requires its shader. Switch to the GPU renderer to view it; no CPU substitute is available.",
@@ -3068,14 +3068,14 @@
   },
   "mathNumberTheory": "Number Theory",
   "@mathNumberTheory": {"description": "Catalog filter and section title for a family of fractals. The mathematical study of integers."},
-  "mathDomainColoring": "Domain colouring",
+  "mathDomainColoring": "Domain coloring",
   "mathBorwein": "Borwein accelerated eta series with functional equation",
-  "mathZetaLimits": "Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.",
+  "mathZetaLimits": "Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colors meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.",
   "@mathZetaLimits": {
     "description": "Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof."
   },
   "mathSquareGrid": "Square grid",
-  "mathAntWalk": "Exact multicolour ant walk",
+  "mathAntWalk": "Exact multicolor ant walk",
   "mathAntLimits": "Finite walk on a bounded grid",
   "@mathAntLimits": {
     "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
@@ -3134,7 +3134,7 @@
   "@mathLatticeLimits": {
     "description": "Catalog and viewer formula caption. Explain the periodic boundary, row limit and simultaneous update in a short spoken sentence."
   },
-  "mathAntRule": "Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell",
+  "mathAntRule": "Turn by {turn}, set color to (k + 1) mod rule length, then move one cell",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
     "placeholders": {

@@ -7055,7 +7055,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Ansicht als Hintergrund für den Start- oder Sperrbildschirm festlegen.';
 
   @override
-  String get kaleidoscopeOptionsTitle => 'Kaleidoskopsegmente';
+  String get kaleidoscopeOptionsTitle => 'Kaleidoskopsektoren';
 
   @override
   String get kaleidoscopeOptionsSubtitle =>

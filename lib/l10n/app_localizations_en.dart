@@ -275,7 +275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogParamColorSpeed => 'Color speed';
 
   @override
-  String get catalogParamColourCycle => 'Colour Cycle';
+  String get catalogParamColourCycle => 'Color Cycle';
 
   @override
   String get catalogParamComplexity => 'Complexity';
@@ -4923,7 +4923,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kaleidoscopeEnable => 'Enable';
 
   @override
-  String get kaleidoscopeSectors => 'Sectors';
+  String get kaleidoscopeSectors => 'Wedges';
 
   @override
   String get kaleidoscopeRotation => 'Rotate';
@@ -5214,13 +5214,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberWallNonzero => 'Not divisible by p';
 
   @override
-  String get numberWallForeground => 'Nonzero colour';
+  String get numberWallForeground => 'Nonzero color';
 
   @override
-  String get numberWallZero => 'Zero colour';
+  String get numberWallZero => 'Zero color';
 
   @override
-  String get numberWallBackground => 'Background colour';
+  String get numberWallBackground => 'Background color';
 
   @override
   String get numberWallGrid => 'Grid lines';
@@ -6413,7 +6413,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tooltipGpuDebug => 'GPU debug report';
 
   @override
-  String get tooltipRandomFractal => 'Random Fractal';
+  String get tooltipRandomFractal => 'Random fractal';
 
   @override
   String get deletePresetTitle => 'Delete Preset';
@@ -6973,7 +6973,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set this view as your home or lock screen wallpaper.';
 
   @override
-  String get kaleidoscopeOptionsTitle => 'Kaleidoscope sections';
+  String get kaleidoscopeOptionsTitle => 'Kaleidoscope wedges';
 
   @override
   String get kaleidoscopeOptionsSubtitle =>
@@ -7008,7 +7008,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hudRandomizeTooltip => 'Randomize parameters';
 
   @override
-  String get hudSemanticKaleidoscopeSectors => 'Kaleidoscope sectors';
+  String get hudSemanticKaleidoscopeSectors => 'Kaleidoscope wedges';
 
   @override
   String get hudSemanticKaleidoscopeRotation => 'Kaleidoscope rotation';
@@ -7400,7 +7400,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moduleZetaCriticalStrip => 'Riemann Zeta Critical Strip';
 
   @override
-  String get zetaContours => 'Colour contours';
+  String get zetaContours => 'Color contours';
 
   @override
   String get zetaPhaseOnly => 'Phase only';
@@ -7937,7 +7937,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mathNumberTheory => 'Number Theory';
 
   @override
-  String get mathDomainColoring => 'Domain colouring';
+  String get mathDomainColoring => 'Domain coloring';
 
   @override
   String get mathBorwein =>
@@ -7945,13 +7945,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mathZetaLimits =>
-      'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
+      'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colors meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
 
   @override
   String get mathSquareGrid => 'Square grid';
 
   @override
-  String get mathAntWalk => 'Exact multicolour ant walk';
+  String get mathAntWalk => 'Exact multicolor ant walk';
 
   @override
   String get mathAntLimits => 'Finite walk on a bounded grid';
@@ -8013,7 +8013,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mathAntRule(String turn) {
-    return 'Turn by $turn, set colour to (k + 1) mod rule length, then move one cell';
+    return 'Turn by $turn, set color to (k + 1) mod rule length, then move one cell';
   }
 
   @override

@@ -232,7 +232,7 @@ void main() {
     await tester.longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Kaleidoscope sections'), findsOneWidget);
+    expect(find.text('Kaleidoscope wedges'), findsOneWidget);
     expect(find.text('Wedge count'), findsOneWidget);
     expect(
       find.text('Reflect each wedge for sharper radial symmetry.'),
@@ -245,6 +245,37 @@ void main() {
 
     expect(selectedSectors, 12);
   });
+
+  for (final (locale, title) in const [
+    (Locale('en'), 'Kaleidoscope wedges'),
+    (Locale('es'), 'Sectores del kaleidoscopio'),
+    (Locale('pt', 'BR'), 'Setores do caleidoscópio'),
+    (Locale('de'), 'Kaleidoskopsektoren'),
+  ]) {
+    testWidgets('kaleidoscope title fits at 360×800 in $locale', (
+      tester,
+    ) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+      await _pumpHarness(
+        tester,
+        locale: locale,
+        theme: await viewerPhoneTheme(tester),
+      );
+      await _revealTool(tester, 'viewerKaleidoscopeFab');
+      await tester.longPress(find.byKey(const Key('viewerKaleidoscopeFab')));
+      await tester.pumpAndSettle();
+
+      final header = find.text(title);
+      expect(header, findsOneWidget);
+      expect(
+        tester.renderObject<RenderParagraph>(header).didExceedMaxLines,
+        isFalse,
+      );
+    });
+  }
 
   testWidgets('kaleidoscope panel offers every reachable sector count', (
     tester,
@@ -558,12 +589,12 @@ void main() {
     await tester.longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Secciones del kaleidoscopio'), findsOneWidget);
+    expect(find.text('Sectores del kaleidoscopio'), findsOneWidget);
     expect(find.text('Número de sectores'), findsOneWidget);
     expect(find.text('Reflejar sectores'), findsOneWidget);
     expect(find.text('Alternado'), findsOneWidget);
     expect(find.text('Ninguno'), findsOneWidget);
-    expect(find.text('Kaleidoscope sections'), findsNothing);
+    expect(find.text('Kaleidoscope wedges'), findsNothing);
     expect(find.text('Wedge count'), findsNothing);
   });
 }

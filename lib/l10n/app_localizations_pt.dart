@@ -7095,7 +7095,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Use esta vista como papel de parede da tela inicial ou de bloqueio.';
 
   @override
-  String get kaleidoscopeOptionsTitle => 'Seções do caleidoscópio';
+  String get kaleidoscopeOptionsTitle => 'Setores do caleidoscópio';
 
   @override
   String get kaleidoscopeOptionsSubtitle =>

@@ -2667,6 +2667,7 @@ const _sierpinskiTriangleShader =
 // Like #232, only this module's default pan and zoom fields may change.
 const _sierpinskiTriangleFramingDeltaHash =
     '37c44480fbfd2cda30fc9ab44faf9808588eed035eb2ed355e33d9725abfd9af';
+const optionCopyTask = 'OPTION-COPY-1196';
 const reliefPaletteNamesTask = 'RELIEF-PALETTE-NAMES-419';
 // Only English display labels for colorScheme options 50–63 in the catalog
 // parameter inventory and interpolation schema snapshots.
@@ -3861,6 +3862,14 @@ void validateVisualStage(Map stage,
             _sierpinskiTriangleShader,
             'test/migration/support/reference_capture.dart',
           ],
+        optionCopyTask => const [
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_de.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            'lib/l10n/app_localizations_pt.dart',
+            ..._maintenanceHelpers,
+          ],
         reliefPaletteNamesTask => const [
             'lib/core/models/palette/built_in_palette_names.dart',
             'lib/l10n/app_localizations.dart',
@@ -4300,6 +4309,7 @@ void validateVisualStage(Map stage,
         branchingTree ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
+        stage['task'] == optionCopyTask ||
         reliefPaletteNames ||
         antPlayback ||
         precisionChange ||
@@ -4571,6 +4581,11 @@ void validateVisualStage(Map stage,
   } else if (sierpinskiTriangleFraming) {
     visualRequire(visualHash(deltas) == _sierpinskiTriangleFramingDeltaHash,
         'unapproved Sierpinski Triangle default framing semantic deltas');
+  } else if (stage['task'] == optionCopyTask) {
+    // Only the spelling of color in six English labels and the ant formula.
+    visualRequire(visualHash(deltas) ==
+        'df687baf1e206328ac11ffa62a4fc6700afbca5ffa167bfa028beec2f7042ed0',
+        'unapproved option copy deltas');
   } else if (reliefPaletteNames) {
     visualRequire(visualHash(deltas) == _reliefPaletteNamesDeltaHash,
         'unapproved relief palette label deltas');
@@ -5942,6 +5957,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               (stage['task'] == catalogFamiliesTask &&
                   (name == 'modules' || name == 'capabilities')) ||
               stage['task'] == sierpinskiTriangleFramingTask ||
+              stage['task'] == optionCopyTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
               (_randomRangeDeltaHashes.containsKey(stage['task']) &&

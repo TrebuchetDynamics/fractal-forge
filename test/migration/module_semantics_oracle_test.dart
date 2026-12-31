@@ -1277,6 +1277,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/policy/precision_ladder_policy.dart',
   ]));
   applyTransition(integerPowers);
+  final optionCopy = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1196.json')
+      .readAsStringSync()) as Map;
+  expect(optionCopy.keys, unorderedEquals([
+    self,
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_de.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/app_localizations_pt.dart',
+  ]));
+  applyTransition(optionCopy);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
