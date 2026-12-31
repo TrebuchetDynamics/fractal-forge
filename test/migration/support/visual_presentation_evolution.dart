@@ -2269,6 +2269,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-SHORT-LANDSCAPE-1190', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

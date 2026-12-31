@@ -362,6 +362,13 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
         ]),
       );
     }
+    final controlsFirst = media.size.height < 480;
+    late final mathSummary = FractalMathSummary(
+      key: const ValueKey('controlsHudMathSummary'),
+      module: controller.module,
+      params: viewerFormulaParams(controller),
+      collapsible: true,
+    );
     Widget content = widget.content ??
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
@@ -382,11 +389,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                             : l10n.numberWallRetainedInvalid,
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.onSurface))),
-              FractalMathSummary(
-                module: controller.module,
-                params: viewerFormulaParams(controller),
-                collapsible: true,
-              ),
+              if (!controlsFirst) mathSummary,
               ...hudParameters.map((param) {
                 final value = controller.params[param.id] ?? param.defaultValue;
                 return _buildExtraParamControl(
@@ -420,6 +423,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                   value: panel?.isolateSlider,
                   child: Builder(builder: build),
                 ),
+              if (controlsFirst) mathSummary,
               if (widget.onPresets != null)
                 TextButton.icon(
                   onPressed: widget.onPresets,
