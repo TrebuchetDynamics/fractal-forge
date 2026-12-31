@@ -26,10 +26,16 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "after": "e76f944b303cb5c832dc07ce02d1b8bc614222163920b023da98efad3f8357af",
       "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
       "map": "capabilities",
       "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "e8bb0e1acc3090185e519188e964d6ec1b0c3bba2af748f4a10274c979cefdb1",
+      "before": "e8df2b72001e516d38b5035e68894f0542c8c8a5071494ff3938f32c546f4006",
+      "map": "capabilities",
+      "path": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag"
     },
     {
       "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
@@ -56,10 +62,16 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "after": "e76f944b303cb5c832dc07ce02d1b8bc614222163920b023da98efad3f8357af",
       "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
       "map": "modules",
       "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "e8bb0e1acc3090185e519188e964d6ec1b0c3bba2af748f4a10274c979cefdb1",
+      "before": "e8df2b72001e516d38b5035e68894f0542c8c8a5071494ff3938f32c546f4006",
+      "map": "modules",
+      "path": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag"
     },
     {
       "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
@@ -92,7 +104,7 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "after": "2769d099b08ed3911cf3458cf7abf0b92dcede8de8399e5c798ce78d7e84d28d",
       "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
       "map": "param-interpolation",
       "path": "test/migration/support/visual_presentation_evolution.dart"
@@ -122,10 +134,16 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "after": "e76f944b303cb5c832dc07ce02d1b8bc614222163920b023da98efad3f8357af",
       "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
       "map": "parameters",
       "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "e8bb0e1acc3090185e519188e964d6ec1b0c3bba2af748f4a10274c979cefdb1",
+      "before": "e8df2b72001e516d38b5035e68894f0542c8c8a5071494ff3938f32c546f4006",
+      "map": "parameters",
+      "path": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag"
     },
     {
       "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
@@ -140,7 +158,7 @@
       "path": "lib/core/modules/escape_time_perturb_module.dart"
     },
     {
-      "after": "d3d75091dc9d5bd0e45b2efdf91ac469b36e9fb249df4e2b9870df77d29bc8f6",
+      "after": "923f6f41811d323d25df6f21d76a5a388fbff85e1e758e46a261726492c7064e",
       "before": "66b553cb2ca71b85a8da77824e14ca7aab9ec5d7d83e899e860ec931ff8a0495",
       "map": "physical-events",
       "path": "lib/core/services/platform/deep_link_codec.dart"
@@ -182,7 +200,7 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "after": "2769d099b08ed3911cf3458cf7abf0b92dcede8de8399e5c798ce78d7e84d28d",
       "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
       "map": "physical-events",
       "path": "test/migration/support/visual_presentation_evolution.dart"
@@ -218,7 +236,7 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "after": "2769d099b08ed3911cf3458cf7abf0b92dcede8de8399e5c798ce78d7e84d28d",
       "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
       "map": "precision-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
@@ -248,10 +266,16 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "after": "e76f944b303cb5c832dc07ce02d1b8bc614222163920b023da98efad3f8357af",
       "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
       "map": "presets",
       "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "e8bb0e1acc3090185e519188e964d6ec1b0c3bba2af748f4a10274c979cefdb1",
+      "before": "e8df2b72001e516d38b5035e68894f0542c8c8a5071494ff3938f32c546f4006",
+      "map": "presets",
+      "path": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag"
     },
     {
       "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
@@ -284,7 +308,7 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "after": "2769d099b08ed3911cf3458cf7abf0b92dcede8de8399e5c798ce78d7e84d28d",
       "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
       "map": "randomization",
       "path": "test/migration/support/visual_presentation_evolution.dart"
@@ -320,10 +344,16 @@
       "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
     },
     {
-      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "after": "e76f944b303cb5c832dc07ce02d1b8bc614222163920b023da98efad3f8357af",
       "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
       "map": "reference",
       "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "e8bb0e1acc3090185e519188e964d6ec1b0c3bba2af748f4a10274c979cefdb1",
+      "before": "e8df2b72001e516d38b5035e68894f0542c8c8a5071494ff3938f32c546f4006",
+      "map": "reference",
+      "path": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag"
     },
     {
       "after": "a7ac225e86d776eb3ab18a4519166a57dbb0b87bad41ca36a20c8940594c13c3",
@@ -332,7 +362,7 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "after": "2769d099b08ed3911cf3458cf7abf0b92dcede8de8399e5c798ce78d7e84d28d",
       "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
       "map": "reference",
       "path": "test/migration/support/visual_presentation_evolution.dart"
@@ -362,10 +392,16 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "cf61b2f32706971b0dfbe85ab1a416b090fe9e6c881863eeccabc38dbca1aeb7",
+      "after": "e76f944b303cb5c832dc07ce02d1b8bc614222163920b023da98efad3f8357af",
       "before": "975251bb748ba3311aaca7060af9e2866207c340b61e788acf97768c8b6ab92d",
       "map": "shader-contracts",
       "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "e8bb0e1acc3090185e519188e964d6ec1b0c3bba2af748f4a10274c979cefdb1",
+      "before": "e8df2b72001e516d38b5035e68894f0542c8c8a5071494ff3938f32c546f4006",
+      "map": "shader-contracts",
+      "path": "shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag"
     },
     {
       "after": "dcc9d1281ea1fb7886c454a75cf9564a504cf957e1835d292ab5d99b58f9dfe7",
@@ -398,13 +434,13 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "b003e1add15a0a3233e745321f5cd439eee8949fde553da0ce1cce2cb02924d4",
+      "after": "2769d099b08ed3911cf3458cf7abf0b92dcede8de8399e5c798ce78d7e84d28d",
       "before": "686f639f2423fa61a80c9d2cf646fe38515ad059a8faad38462c27d0ef024291",
       "map": "state-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "95617322ac9e1ee3579302b4c9e772cac5c35a005ee7e6c27f5981d6564417b0",
+  "candidate_identity": "b1a918a574b3a8e45b6b98ece64a3db26bda89456d8b46ec8a3d5e1bd8c0b9e5",
   "compiled_artifacts": [],
   "parent_identity": "4e2445f14da8808a7da2f775a6a3b8d8029c3def5aca10c8ceb0080c2c53dbd3",
   "schema": 2,

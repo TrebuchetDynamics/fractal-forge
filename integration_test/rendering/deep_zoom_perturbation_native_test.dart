@@ -8,12 +8,6 @@ import '../../test/helpers/deep_zoom_oracle.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('native Multibrot edits switch degree and relief shading', (
-    tester,
-  ) async {
-    await tester.runAsync(expectMultibrotPowerEdit);
-  });
-
   testWidgets('native Julia at 1e20 matches the deep oracle', (tester) async {
     await tester.runAsync(() => expectDeepJuliaFrame(deepJuliaZoom));
   });
@@ -42,6 +36,8 @@ void main() {
     });
   }
 
+  // Exercise the switch with a warm perturbation shader and a cold standalone
+  // program. Warming both first can mask procedural palette discontinuities.
   for (final id in multibrotBoundaries.keys) {
     testWidgets('native $id opening matches the integer power oracle', (
       tester,
@@ -49,6 +45,12 @@ void main() {
       await tester.runAsync(() => expectMultibrotFrames(id));
     });
   }
+
+  testWidgets('native Multibrot edits switch degree and relief shading', (
+    tester,
+  ) async {
+    await tester.runAsync(expectMultibrotPowerEdit);
+  });
 
   for (final id in juliaBoundaries.keys) {
     testWidgets('native $id opening matches the periodic oracle', (

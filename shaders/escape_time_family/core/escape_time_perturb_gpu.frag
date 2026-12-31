@@ -96,6 +96,10 @@ vec3 mandelbrotPalette(float t, int scheme) {
     return vec3(g);
   }
   float s = float(scheme);
+  // Keep the Multibrot hash per fragment. A driver can otherwise fold sin
+  // differently in a warmed program, changing the palette at the switch.
+  // t is in [0,1), so this recovers the same integer even after rounding.
+  if (uFormula == 11.0) s = floor(s + 0.5 * t);
   vec3 a = 0.55 + 0.15 * sin(vec3(1.0, 2.0, 3.0) * (0.37 * s + 0.1));
   vec3 b = 0.45 + 0.25 * cos(vec3(1.7, 2.3, 2.9) * (0.29 * s + 0.2));
   vec3 c = 1.0  + 0.80 * sin(vec3(0.8, 1.3, 1.7) * (0.11 * s + 0.3));

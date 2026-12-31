@@ -411,7 +411,7 @@ the settled GPU draw byte for byte. Timings are single samples.
 **#1172, 2026-12-30:** 186/186 native tests passed on WayDroid Android 13 x86_64
 (`192.168.240.112:5555`), Flutter 3.47.9, Skia (Impeller off), AMD Radeon
 navi21, Mesa 26.0.5 OpenGL ES 3.2. Physical Android is deferred to #1176.
-Debug APK SHA-256: `721a88c9e1b29607414c86f80fc802bee943ec2295f50115885c93e749c35fae`.
+Debug APK SHA-256: `f601d68d87167d5e16618cd2e9dd410ff24f82673851cdc2e545719e5306dcfd`.
 
 ```sh
 timeout 30 python3 tool/generate_multibrot_boundaries.py  # mpmath 1.3
@@ -430,38 +430,36 @@ Across the 45 pairs of 128×128 frames, distinct columns were 128/128
 (126/128) and 1e30 (126/123). Depth cells
 show **pixels within ±2 per RGBA channel out of 16,384 / GPU colours /
 exact orbit + readback µs** at the opening iteration budget. Shallow cells
-show matching pixels against the original shader for schemes **0 / 53**
+show matching pixels against the standalone shader for schemes **0 / 53**
 (zoom 1, pan (0.8, 0.125), 24 iterations). Schemes 1–3 also passed.
-After a one-pixel pan and exact
-link reopen at 1e60, every decoded PNG matched the settled render byte for
-byte. PNG cells show **iterations / colours / viewer + capture µs**.
+After a one-pixel pan and exact link reopen at 1e60, every decoded PNG
+matched the settled render byte for byte. PNG cells show **iterations / colours / viewer + capture µs**.
 Timings are single samples.
 
-The run starts by comparing both shaders during a 6→7 edit, then checks
-all openings after rendering other families. Scheme 53 matched 16,330 and
-16,323 pixels during the edit. Earlier runs warming only the shared shader
-before the comparison showed different interior colours for scheme 53.
-The procedural `fract(sin(...)*43758.5453)` phase is sensitive to GPU
-rounding; the paired checks do not establish identical colours across
-compiler states or drivers.
+The matrix renders Julia, Mandelbrot and Burning Ship before opening
+Multibrot so that only the shared shader is warm at the first switch.
+In this order, the driver previously changed the procedural phase for
+scheme 53 (7,072/16,384 matching pixels at degree 20). Both shaders now
+keep the same integer seed in the fragment calculation. Scheme 53 matched
+16,313–16,350 pixels across all 15 openings. A live 6→7 edit follows the matrix.
 
 | Opening power and centre | Iterations | Shallow | 1e20 | 1e30 | 1e60 | PNG |
 |---|---:|---:|---:|---:|---:|---:|
-| [`multibrot6`](../../test/helpers/multibrot_boundaries.dart#L6) | 200 | 16324 / 16340 | 16364 / 324 / 3924 | 16373 / 285 / 1173 | 16341 / 337 / 1066 | 160 / 334 / 472851 |
-| [`multibrot7`](../../test/helpers/multibrot_boundaries.dart#L13) | 200 | 16308 / 16323 | 16356 / 326 / 2262 | 16351 / 347 / 1181 | 16368 / 297 / 1116 | 160 / 298 / 472107 |
-| [`multibrot8`](../../test/helpers/multibrot_boundaries.dart#L20) | 200 | 16298 / 16315 | 16360 / 338 / 2175 | 16371 / 296 / 865 | 16363 / 325 / 984 | 160 / 319 / 473246 |
-| [`multibrot9`](../../test/helpers/multibrot_boundaries.dart#L27) | 200 | 16292 / 16322 | 16342 / 308 / 3029 | 16345 / 312 / 1494 | 16345 / 330 / 1443 | 160 / 333 / 473920 |
-| [`multibrot10`](../../test/helpers/multibrot_boundaries.dart#L34) | 200 | 16295 / 16323 | 16356 / 342 / 3809 | 16361 / 313 / 1232 | 16345 / 355 / 1075 | 160 / 351 / 482802 |
-| [`multibrot11`](../../test/helpers/multibrot_boundaries.dart#L41) | 200 | 16315 / 16322 | 16347 / 334 / 2321 | 16351 / 367 / 969 | 16318 / 385 / 1133 | 160 / 383 / 474159 |
-| [`multibrot12`](../../test/helpers/multibrot_boundaries.dart#L48) | 200 | 16329 / 16342 | 16283 / 404 / 2607 | 16279 / 395 / 1371 | 16247 / 452 / 1461 | 160 / 459 / 465302 |
-| [`f0088_multibrot_z_13`](../../test/helpers/multibrot_boundaries.dart#L55) | 180 | 16302 / 16328 | 16369 / 303 / 2594 | 16351 / 366 / 1231 | 16319 / 446 / 1199 | 160 / 453 / 464196 |
-| [`f0089_multibrot_z_14`](../../test/helpers/multibrot_boundaries.dart#L62) | 180 | 16317 / 16332 | 16242 / 376 / 3270 | 16207 / 418 / 1163 | 16210 / 457 / 1494 | 160 / 449 / 472753 |
-| [`f0090_multibrot_z_15`](../../test/helpers/multibrot_boundaries.dart#L69) | 180 | 16317 / 16325 | 16278 / 431 / 2829 | 16309 / 378 / 913 | 16166 / 534 / 1013 | 160 / 532 / 470626 |
-| [`f0091_multibrot_z_16`](../../test/helpers/multibrot_boundaries.dart#L76) | 180 | 16325 / 16334 | 16320 / 340 / 2956 | 16233 / 413 / 1404 | 16220 / 464 / 1477 | 160 / 452 / 473993 |
-| [`f0092_multibrot_z_17`](../../test/helpers/multibrot_boundaries.dart#L83) | 180 | 16322 / 16328 | 16310 / 358 / 2640 | 16249 / 500 / 1431 | 16340 / 398 / 1105 | 160 / 404 / 476523 |
-| [`f0093_multibrot_z_18`](../../test/helpers/multibrot_boundaries.dart#L90) | 180 | 16324 / 16344 | 16042 / 416 / 2799 | 16279 / 356 / 1097 | 16035 / 532 / 1205 | 160 / 535 / 475284 |
-| [`f0094_multibrot_z_19`](../../test/helpers/multibrot_boundaries.dart#L97) | 240 | 16315 / 16320 | 16064 / 535 / 3320 | 15998 / 411 / 1265 | 15959 / 459 / 1359 | 160 / 462 / 465078 |
-| [`f0095_multibrot_z_20`](../../test/helpers/multibrot_boundaries.dart#L104) | 180 | 16336 / 16349 | 16118 / 461 / 4713 | 15934 / 501 / 1724 | 16058 / 489 / 1435 | 160 / 489 / 467737 |
+| [`multibrot6`](../../test/helpers/multibrot_boundaries.dart#L6) | 200 | 16324 / 16330 | 16364 / 324 / 4163 | 16373 / 285 / 1184 | 16341 / 337 / 1048 | 160 / 334 / 468409 |
+| [`multibrot7`](../../test/helpers/multibrot_boundaries.dart#L13) | 200 | 16308 / 16322 | 16356 / 326 / 2248 | 16351 / 347 / 897 | 16368 / 297 / 1030 | 160 / 298 / 466733 |
+| [`multibrot8`](../../test/helpers/multibrot_boundaries.dart#L20) | 200 | 16298 / 16313 | 16360 / 338 / 2592 | 16371 / 296 / 1029 | 16363 / 325 / 1411 | 160 / 319 / 476243 |
+| [`multibrot9`](../../test/helpers/multibrot_boundaries.dart#L27) | 200 | 16292 / 16330 | 16342 / 308 / 3440 | 16345 / 312 / 1175 | 16345 / 330 / 1089 | 160 / 333 / 475411 |
+| [`multibrot10`](../../test/helpers/multibrot_boundaries.dart#L34) | 200 | 16295 / 16326 | 16356 / 342 / 3169 | 16361 / 313 / 1130 | 16345 / 355 / 1560 | 160 / 351 / 473704 |
+| [`multibrot11`](../../test/helpers/multibrot_boundaries.dart#L41) | 200 | 16315 / 16319 | 16347 / 334 / 2554 | 16351 / 367 / 1446 | 16318 / 385 / 1303 | 160 / 383 / 466673 |
+| [`multibrot12`](../../test/helpers/multibrot_boundaries.dart#L48) | 200 | 16329 / 16342 | 16283 / 404 / 3125 | 16279 / 395 / 1172 | 16247 / 452 / 1499 | 160 / 459 / 480978 |
+| [`f0088_multibrot_z_13`](../../test/helpers/multibrot_boundaries.dart#L55) | 180 | 16302 / 16318 | 16369 / 303 / 2611 | 16351 / 366 / 1269 | 16319 / 446 / 1626 | 160 / 453 / 475151 |
+| [`f0089_multibrot_z_14`](../../test/helpers/multibrot_boundaries.dart#L62) | 180 | 16317 / 16328 | 16242 / 376 / 2966 | 16207 / 418 / 1945 | 16210 / 457 / 1301 | 160 / 449 / 469280 |
+| [`f0090_multibrot_z_15`](../../test/helpers/multibrot_boundaries.dart#L69) | 180 | 16317 / 16321 | 16278 / 431 / 2791 | 16309 / 378 / 1224 | 16166 / 534 / 1211 | 160 / 532 / 478741 |
+| [`f0091_multibrot_z_16`](../../test/helpers/multibrot_boundaries.dart#L76) | 180 | 16325 / 16329 | 16320 / 340 / 2821 | 16233 / 413 / 1010 | 16220 / 464 / 1099 | 160 / 452 / 471080 |
+| [`f0092_multibrot_z_17`](../../test/helpers/multibrot_boundaries.dart#L83) | 180 | 16322 / 16327 | 16310 / 358 / 2918 | 16249 / 500 / 1714 | 16340 / 398 / 1100 | 160 / 404 / 477304 |
+| [`f0093_multibrot_z_18`](../../test/helpers/multibrot_boundaries.dart#L90) | 180 | 16324 / 16345 | 16042 / 416 / 2617 | 16279 / 356 / 1260 | 16035 / 532 / 1728 | 160 / 535 / 462560 |
+| [`f0094_multibrot_z_19`](../../test/helpers/multibrot_boundaries.dart#L97) | 240 | 16315 / 16332 | 16064 / 535 / 3462 | 15998 / 411 / 958 | 15959 / 459 / 1098 | 160 / 462 / 468289 |
+| [`f0095_multibrot_z_20`](../../test/helpers/multibrot_boundaries.dart#L104) | 180 | 16336 / 16350 | 16118 / 461 / 4406 | 15934 / 501 / 1940 | 16058 / 489 / 1381 | 160 / 489 / 484453 |
 
 ## Rust precision policy parity
 

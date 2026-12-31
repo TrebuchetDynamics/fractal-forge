@@ -3846,6 +3846,7 @@ void validateVisualStage(Map stage,
             'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
             'lib/features/viewer/diagnostics/gpu_health_probe.dart',
             _perturbationShader,
+            'shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag',
             ..._maintenanceHelpers,
           ],
         extraJuliaTask => const [
