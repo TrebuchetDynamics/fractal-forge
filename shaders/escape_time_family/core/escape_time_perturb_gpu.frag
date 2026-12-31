@@ -235,7 +235,10 @@ void main() {
   bool multibrot = formula == 11;
   float trapDistance = 1e9, orbitGlow = 0.0;
   int scheme = int(uColorScheme);
-  bool sharedJulia = uExtra2 > 1.5;
+  // Mode 2 preserves the shared presets. Only Ocean opts core Julia (3)
+  // into julia_gpu.frag's procedural exterior and bounded trap detail.
+  bool coreJuliaOcean = uExtra2 == 3.0 && scheme == 1;
+  bool sharedJulia = uExtra2 == 2.0 || coreJuliaOcean;
   bool relief = (mandelbrot || sharedJulia || multibrot) && scheme >= 50 && scheme <= 63;
   vec3 der = sharedJulia ? vec3(1.0, 0.0, 0.0) : vec3(0.0);
   float minDistSq = 1e9;

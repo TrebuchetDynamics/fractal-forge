@@ -204,7 +204,7 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
     throw ArgumentError.value(id, 'id', 'Unsupported perturbation formula');
   }
   final orbits = _PerturbOrbits(
-    id,
+    standardModule.id,
     variant,
     standardModule.defaultPreset.params,
   );
@@ -224,6 +224,10 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
 
 /// A perturbation module owns its reference independently of other viewers.
 final class EscapeTimePerturbModule extends FractalModule {
+  /// Shared program for the perturbation rung of the precision ladder.
+  static const shaderPath =
+      'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
+
   final _PerturbOrbits _orbits;
 
   EscapeTimePerturbModule._(
@@ -235,8 +239,7 @@ final class EscapeTimePerturbModule extends FractalModule {
         displayName: standard.displayName,
         dimension: standard.dimension,
         animationCapability: standard.animationCapability,
-        shaderAsset:
-            'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
+        shaderAsset: shaderPath,
         parameters: parameters,
         defaultPreset: standard.defaultPreset,
         builtInPresets: standard.builtInPresets,
@@ -311,8 +314,9 @@ final class _OrbitReference {
 }
 
 final class _PerturbOrbits extends ChangeNotifier {
-  final String id;
+  final String moduleId;
   final JuliaVariantSpec? variant;
+  String get id => variant?.baseId ?? moduleId;
   _OrbitReference? _reference;
   _OrbitReference? _provisional;
   Future<void>? _pending;
@@ -320,7 +324,7 @@ final class _PerturbOrbits extends ChangeNotifier {
   _OrbitRequest? _latest;
 
   final Map<String, Object> defaults;
-  _PerturbOrbits(this.id, this.variant, this.defaults);
+  _PerturbOrbits(this.moduleId, this.variant, this.defaults);
 
   _OrbitRequest request(FractalRenderState state) {
     final variant = this.variant;
@@ -562,8 +566,14 @@ final class _PerturbOrbits extends ChangeNotifier {
       11,
       readDouble(state.params, 'colorCycleSpeed', 0),
     ); // uExtra1
-    // uExtra2: parameter plane, fixed c with LUT, fixed c with Julia palette.
-    shader.setFloat(12, binary64Opening ? 2 : (params.cr != null ? 1 : 0));
+    // uExtra2: distinguish core Julia from other fixed-c modules sharing
+    // the same quadratic recurrence. This does not change the seed grid.
+    shader.setFloat(12, switch (moduleId) {
+      'julia' => 3,
+      _ when binary64Opening => 2,
+      _ when params.cr != null => 1,
+      _ => 0,
+    });
     shader.setFloat(13, current.length.toDouble()); // uOrbitLength
     shader.setFloat(
       14,
