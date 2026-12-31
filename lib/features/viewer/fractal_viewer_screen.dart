@@ -3379,10 +3379,21 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final reserveScale = zoomReadout != null ||
                   (compactHeader &&
                       activeController.module.dimension == FractalDimension.twoD);
+              // One word per line measures the widest word in a single layout.
+              // The chip uses 48 px for padding, borders, gap and info icon.
+              final wordWidth = TextPainter.computeWidth(
+                text: TextSpan(
+                  text: activeController.module.displayName(l10n).replaceAll(' ', '\n'),
+                  style: _viewerTitleStyle,
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: media.textScaler,
+                locale: Localizations.localeOf(context),
+              );
               final stackedActions = showTools &&
                   headerWidth <
                       cornerWidth +
-                          minimumTitleWidth +
+                          (wordWidth + 48).clamp(minimumTitleWidth, 160.0) +
                           metrics.touchTarget +
                           (hasFavorite ? metrics.touchTarget + 8 : 0) +
                           (showFractalReport ? metrics.touchTarget + 8 : 0) +
@@ -3627,10 +3638,16 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     : widget.catalogFamily
                         .catalogIdFor(activeController.module),
                 canFavorite: !_exporting,
-                trailing: showSizeComparison ? null : zoomReadout?.widget,
+                trailing: showSizeComparison || zoomReadout == null
+                    ? null
+                    : SizedBox(
+                        height: metrics.touchTarget,
+                        child: Center(widthFactor: 1, child: zoomReadout.widget),
+                      ),
                 controls: showTools
                     ? FloatingActionButtonWidget(
                         key: _controlsHeader,
+                        viewerToolbar: true,
                         focusNode: _panels.trigger(_controlsHeader),
                         icon: Icons.tune_rounded,
                         tooltip: l10n.controlsTitle,
@@ -3641,6 +3658,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     : null,
                 debugReport: reportInHeader
                     ? FloatingActionButtonWidget(
+                        viewerToolbar: true,
                         key: debugMode
                             ? ViewerToolLayout.debugReportKey
                             : ValueKey(
