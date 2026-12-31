@@ -22,10 +22,15 @@ import '../helpers/viewer_test_app.dart';
 
 Future<FractalController> _pumpViewer(
   WidgetTester tester,
-  Future<Uint8List> Function(double) capture,
-) async {
+  Future<Uint8List> Function(double) capture, {
+  Size size = const Size(390, 844),
+  double textScale = 1,
+}) async {
   SharedPreferences.setMockInitialValues({});
-  await tester.binding.setSurfaceSize(const Size(390, 844));
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = size;
+  addTearDown(tester.view.reset);
   final registry = ModuleRegistry();
   final controller = FractalController(registry);
   final presets = await PresetStore.create();
@@ -36,11 +41,11 @@ Future<FractalController> _pumpViewer(
     history.dispose();
     controller.dispose();
     renderer.dispose();
-    await tester.binding.setSurfaceSize(null);
   });
   await tester.pumpWidget(
     await viewerTestApp(
       controller: controller,
+      textScale: textScale,
       rendererSettings: renderer,
       extraProviders: [
         Provider.value(value: presets),
@@ -78,6 +83,61 @@ Uint8List _previewPng() {
 }
 
 void main() {
+  const landscape = Size(844, 390);
+  final save = find.byKey(const Key('exportSaveButton'));
+  final panel = find.byKey(const Key('viewerPanel'));
+
+  for (final fails in [false, true]) {
+    testWidgets(
+      'short landscape keeps Save fully visible when the preview ${fails ? 'fails' : 'loads'}',
+      (tester) async {
+        final preview = Completer<Uint8List>();
+        final controller = await _pumpViewer(
+          tester,
+          (_) => preview.future,
+          size: landscape,
+        );
+        expect(controller.module.id, 'mandelbrot');
+        await _openShare(tester);
+        final loading = tester.getRect(save);
+        if (fails) {
+          preview.completeError(StateError('render boundary not available'));
+        } else {
+          preview.complete(_previewPng());
+        }
+        await tester.pumpAndSettle();
+        if (fails) {
+          expect(find.text('Preview unavailable'), findsOneWidget);
+        } else {
+          expect(tester.getSize(find.byType(Image)).height, 56);
+        }
+        final button = tester.getRect(save);
+        expect(button, loading);
+        expect(tester.getRect(panel).intersect(button), button);
+        expect(save.hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('short landscape can scroll to Save at double text size', (
+    tester,
+  ) async {
+    await _pumpViewer(
+      tester,
+      (_) async => _previewPng(),
+      size: landscape,
+      textScale: 2,
+    );
+    await _openShare(tester);
+    await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
+    final button = tester.getRect(save);
+    expect(tester.getRect(panel).intersect(button), button);
+    expect(save.hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('viewer captures artwork preview without changing shared state', (
     tester,
   ) async {
@@ -104,6 +164,7 @@ void main() {
       matching: find.byType(Image),
     );
     expect(image, findsOneWidget);
+    expect(tester.getSize(image).height, 128);
     expect((tester.widget<Image>(image).image as MemoryImage).bytes, bytes);
     expect(controller.params, params);
     expect(controller.view.pan, view.pan);
