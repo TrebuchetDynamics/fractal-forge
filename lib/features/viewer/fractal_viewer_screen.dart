@@ -4470,7 +4470,10 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
             ),
           ),
           // Keep the caption visible when the size chips wrap to two rows.
-          Text(l10n.textOverlaySubtitle, style: const TextStyle(height: 1.2)),
+          DefaultTextStyle.merge(
+            style: const TextStyle(height: 1.2),
+            child: Text(l10n.textOverlaySubtitle),
+          ),
         ],
       ),
     );

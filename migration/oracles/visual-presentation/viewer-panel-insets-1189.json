@@ -14,7 +14,7 @@
       "path": "lib/features/viewer/chrome/fractal_view_controls.dart"
     },
     {
-      "after": "3a12bb7a140b24bfcb8d4dcebee8a3d335ced5dc59aa296b585d5dbc9b2e2d3b",
+      "after": "a91c25b46ba0a14b894d8d603735e958c62999f384c87fdb0c10c962d9a004ae",
       "before": "aa5b7b253fef26429c01340e3775fff8b7f753eec7a2011bcb394824e67b7e9b",
       "map": "physical-events",
       "path": "lib/features/viewer/fractal_viewer_screen.dart"
@@ -50,7 +50,7 @@
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "db2862c6ab1e9b7fb51823a3f503bfe0a598ae5e3836fbde1867168373fc6b36",
+  "candidate_identity": "44f78e4253300508b2b8eb483ed5aaf34eb86d8c1fca7dcaa909d458f06e3e87",
   "compiled_artifacts": [],
   "parent_identity": "f9918a9b2e9b87beef47715cc955f2e1707c896fb797d200b39278d0996bda28",
   "schema": 2,

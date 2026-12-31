@@ -1,6 +1,7 @@
 import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -57,7 +58,14 @@ void main() {
       final l10n = AppLocalizations.of(tester.element(panel))!;
       void checkIntro(String subtitle, Finder firstRow) {
         final bounds = tester.getRect(panel);
-        final intro = tester.getRect(find.text(subtitle));
+        final text = find.text(subtitle);
+        final paragraph = tester.renderObject<RenderParagraph>(text);
+        expect(paragraph.textAlign, TextAlign.start);
+        expect(
+          paragraph.textDirection,
+          language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        );
+        final intro = tester.getRect(text);
         expect(intro.left - bounds.left, closeTo(12, 1));
         expect(bounds.right - intro.right, closeTo(12, 1));
         expect(
