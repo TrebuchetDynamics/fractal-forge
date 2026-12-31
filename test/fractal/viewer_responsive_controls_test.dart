@@ -8,12 +8,15 @@ import 'package:flutter_fractals/core/services/storage/history_store.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.dart';
 import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/viewer_module_bar.dart';
 
 const _requiredTools = [
   Key('viewerFullscreenButton'),
@@ -53,6 +56,7 @@ void main() {
     Size size = const Size(320, 200),
     double scale = 1,
     bool toolbarOnly = false,
+    bool favorites = false,
     bool large = false,
     Locale locale = const Locale('en'),
     EdgeInsets gestures = EdgeInsets.zero,
@@ -67,6 +71,8 @@ void main() {
     await tester.pumpWidget(MultiProvider(
       providers: [
         Provider.value(value: registry),
+        if (favorites)
+          ChangeNotifierProvider(create: (_) => CatalogFavoritesStore()),
         ChangeNotifierProvider.value(value: controller),
         Provider.value(value: presets),
         ChangeNotifierProvider.value(value: settings),
@@ -114,6 +120,53 @@ void main() {
     await tester.pumpAndSettle();
     return toolbar;
   }
+
+  for (final (size, large) in moduleBarSizes) {
+    testWidgets('Langton Ant bar clears header $size large=$large', (
+      tester,
+    ) async {
+      controller.selectModule(registry.byId('langton_ant'), animate: false);
+      await open(
+        tester,
+        size: size,
+        large: large,
+        toolbarOnly: true,
+        favorites: true,
+      );
+      final step = find.textContaining('Current step:');
+      // The ant prepares its frame in a real isolate.
+      for (var i = 0; i < 300 && step.evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      final bar = find
+          .ancestor(of: step, matching: find.byType(Material))
+          .first;
+      expectBarBelowHeader(tester, bar, size);
+      expect(
+        find.descendant(of: bar, matching: find.text('Play')).hitTestable(),
+        findsOneWidget,
+      );
+    });
+  }
+
+  testWidgets('Feedback Loop bar clears header in debug mode', (tester) async {
+    const size = Size(360, 800);
+    await settings.setDebugModeEnabled(true);
+    controller.selectModule(registry.byId('feedback_loop'), animate: false);
+    await open(tester, size: size, toolbarOnly: true, favorites: true);
+    final bar = find
+        .ancestor(of: find.text('Reset feedback'), matching: find.byType(Wrap))
+        .first;
+    expectBarBelowHeader(
+      tester,
+      find.ancestor(of: bar, matching: find.byType(Material)).first,
+      size,
+      feedback: true,
+    );
+  });
 
   for (final size in const [Size(375, 667), Size(320, 568), Size(667, 320)]) {
     for (final zoom in [false, true]) {
