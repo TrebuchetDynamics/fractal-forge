@@ -18,6 +18,7 @@ class FeedbackLoopView extends StatefulWidget {
     required this.settings,
     required this.boundaryKey,
     this.showControls = true,
+    this.overlayTop,
     required this.animationEnabled,
     required this.interactive,
     required this.wrapCanvas,
@@ -31,6 +32,9 @@ class FeedbackLoopView extends StatefulWidget {
 
   /// Hide module chrome without changing the underlying canvas or playback.
   final bool showControls;
+
+  /// Screen-relative top of the action bar, including the safe inset.
+  final double? overlayTop;
 
   /// Whether automatic playback is permitted by the viewer.
   final bool animationEnabled;
@@ -238,7 +242,7 @@ class _FeedbackLoopViewState extends State<FeedbackLoopView>
         ),
         if (widget.interactive && widget.showControls)
           Positioned(
-            top: MediaQuery.paddingOf(context).top + 68,
+            top: widget.overlayTop ?? MediaQuery.paddingOf(context).top + 68,
             left: 8,
             right: 8,
             child: Center(

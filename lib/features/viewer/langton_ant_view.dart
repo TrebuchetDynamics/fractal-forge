@@ -20,6 +20,7 @@ class LangtonAntView extends StatefulWidget {
     super.key,
     required this.boundaryKey,
     this.showControls = true,
+    this.overlayTop,
     required this.controller,
     required this.animationEnabled,
     required this.controlsEnabled,
@@ -30,6 +31,10 @@ class LangtonAntView extends StatefulWidget {
 
   /// Hide module chrome without changing the underlying canvas or playback.
   final bool showControls;
+
+  /// Screen-relative top of the action bar, including the safe inset.
+  final double? overlayTop;
+
   final FractalController controller;
   final bool animationEnabled, controlsEnabled;
   final Widget Function(Widget) wrapCanvas;
@@ -212,7 +217,7 @@ class _LangtonAntViewState extends State<LangtonAntView>
       widget.wrapCanvas(canvas),
       if (frame != null && widget.controlsEnabled && widget.showControls)
         Positioned(
-          top: MediaQuery.paddingOf(context).top + 64,
+          top: widget.overlayTop ?? MediaQuery.paddingOf(context).top + 64,
           left: 12,
           right: 12,
           child: Center(

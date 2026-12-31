@@ -2256,6 +2256,14 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-MODULE-BARS-1187', [
+    'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/viewer/epicycles_view.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/langton_ant_view.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
