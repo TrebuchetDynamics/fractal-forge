@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -62,6 +63,7 @@ void main() {
   Future<_SheetHarness> pumpSheet(
     WidgetTester tester, {
     ExportOptions initialOptions = const ExportOptions(),
+    ThemeData? theme,
     String fractalType = 'mandelbrot',
     double textScale = 1,
     Locale locale = const Locale('en'),
@@ -70,6 +72,7 @@ void main() {
     final harness = _SheetHarness();
     await tester.pumpWidget(
       MaterialApp(
+        theme: theme,
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -295,6 +298,31 @@ void main() {
       }
     },
   );
+
+  testWidgets('phone Share uses primary for format and resolution', (
+    tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+    await pumpSheet(
+      tester,
+      theme: AppTheme.dark,
+      initialOptions: const ExportOptions(resolution: ExportResolution.hd),
+    );
+    await tap(tester, find.text('Image settings'));
+    await tap(tester, find.text('JPG'));
+    final format = tester.element(find.text('JPG'));
+    final fill = AppColors.primary.withValues(alpha: 0.2);
+    expect(format.findAncestorWidgetOfExactType<Material>()!.color, fill);
+    expect(DefaultTextStyle.of(format).style.color, AppColors.primaryLight);
+    final hd = tester.element(find.text('HD (1280×720)'));
+    final chip = hd.findAncestorWidgetOfExactType<ChoiceChip>()!;
+    expect(chip.selected, isTrue);
+    expect(chip.selectedColor ?? ChipTheme.of(hd).selectedColor, fill);
+    expect(DefaultTextStyle.of(hd).style.color, AppColors.primaryLight);
+  });
 
   testWidgets('web optimized preset advertises its actual JPG output', (
     tester,

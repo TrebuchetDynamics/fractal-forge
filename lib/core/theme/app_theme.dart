@@ -651,13 +651,21 @@ class AppTheme {
         selectedColor: AppColors.primary.withValues(alpha: 0.2),
         disabledColor: AppColors.surfaceVariant.withValues(alpha: 0.5),
         labelStyle: AppTypography.labelMedium,
+        checkmarkColor: AppColors.primaryLight,
         secondaryLabelStyle:
-            AppTypography.labelMedium.copyWith(color: AppColors.primary),
+            AppTypography.labelMedium.copyWith(color: AppColors.primaryLight),
         side: BorderSide(color: AppColors.border.withValues(alpha: 0.5)),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          foregroundColor: AppColors.textPrimary,
+          selectedForegroundColor: AppColors.primaryLight,
+          selectedBackgroundColor: AppColors.primary.withValues(alpha: 0.2),
+        ),
       ),
       listTileTheme: const ListTileThemeData(
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -1171,13 +1179,21 @@ class AppTheme {
         selectedColor: OledColors.primary.withValues(alpha: 0.2),
         disabledColor: OledColors.surfaceVariant.withValues(alpha: 0.5),
         labelStyle: AppTypography.labelMedium,
+        checkmarkColor: OledColors.primaryLight,
         secondaryLabelStyle:
-            AppTypography.labelMedium.copyWith(color: OledColors.primary),
+            AppTypography.labelMedium.copyWith(color: OledColors.primaryLight),
         side: BorderSide(color: OledColors.border.withValues(alpha: 0.5)),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.chipRadius),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          foregroundColor: OledColors.textPrimary,
+          selectedForegroundColor: OledColors.primaryLight,
+          selectedBackgroundColor: OledColors.primary.withValues(alpha: 0.2),
+        ),
       ),
       listTileTheme: const ListTileThemeData(
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
