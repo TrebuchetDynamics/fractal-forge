@@ -2282,6 +2282,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/shared/widgets/fractal_math_summary.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-CHOICE-VISIBILITY-1193', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
