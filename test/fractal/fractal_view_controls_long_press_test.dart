@@ -288,6 +288,41 @@ void main() {
     }
   });
 
+  testWidgets('Kaleidoscope uses primary and keeps selected wedges bold', (
+    tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+    await _pumpHarness(tester, kaleidoscopeEnabled: true, theme: AppTheme.dark);
+    await _revealTool(tester, 'viewerKaleidoscopeFab');
+    await tester.longPress(find.byKey(const Key('viewerKaleidoscopeFab')));
+    await tester.pumpAndSettle();
+    final selected = tester
+        .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+        .where((chip) => chip.selected);
+    expect(selected, hasLength(2));
+    for (final chip in selected) {
+      final context = tester.element(find.byWidget(chip));
+      expect(
+        chip.selectedColor ?? ChipTheme.of(context).selectedColor,
+        AppColors.primary.withValues(alpha: 0.2),
+      );
+      expect(
+        chip.labelStyle?.color ??
+            ChipTheme.of(context).secondaryLabelStyle!.color,
+        AppColors.primaryLight,
+      );
+    }
+    final wedge = tester.renderObject<RenderParagraph>(find.text('8'));
+    expect(wedge.text.style!.fontWeight, FontWeight.bold);
+    expect(
+      SliderTheme.of(tester.element(find.byType(Slider))).activeTrackColor,
+      AppColors.primary,
+    );
+  });
+
   const insets = FakeViewPadding(top: 49, bottom: 48);
   for (final (size, padding, large) in [
     (const Size(360, 640), FakeViewPadding.zero, false),
