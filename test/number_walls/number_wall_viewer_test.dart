@@ -518,7 +518,7 @@ void main() {
         expect(tester.getSize(apply).width, greaterThanOrEqualTo(48));
         expect(tester.getSize(apply).height, greaterThanOrEqualTo(48));
         final foreground = find.text(locale.languageCode == 'en'
-            ? 'Nonzero colour'
+            ? 'Nonzero color'
             : 'Color de no ceros');
         await tester.ensureVisible(foreground);
         await tester.tap(foreground);

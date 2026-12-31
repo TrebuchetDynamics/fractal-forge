@@ -84,7 +84,7 @@ void main() {
         'viewerControlsButton': 'Randomize parameters. Long press for controls',
         'viewerPaletteButton':
             'Randomize palette. Long press for palette settings',
-        'viewerRandomFractalFab': 'Random Fractal',
+        'viewerRandomFractalFab': 'Random fractal',
         'viewerSaveShareButton': 'Share. Long press to save image',
         'viewerFullscreenButton': 'Fullscreen view',
         'viewerKaleidoscopeFab': 'Kaleidoscope',

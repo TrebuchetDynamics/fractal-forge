@@ -3189,7 +3189,7 @@
   "exportOptionsLinkDescription": "Link kopieren, der genau diese Ansicht wiederherstellt.",
   "exportOptionsImageDescription": "Bild rendern und an installierte Apps senden.",
   "exportOptionsWallpaperDescription": "Diese Ansicht als Hintergrund für den Start- oder Sperrbildschirm festlegen.",
-  "kaleidoscopeOptionsTitle": "Kaleidoskopsegmente",
+  "kaleidoscopeOptionsTitle": "Kaleidoskopsektoren",
   "kaleidoscopeOptionsSubtitle": "Anzahl der Symmetrien und Spiegelung für diese Ansicht wählen.",
   "kaleidoscopeWedgeCount": "Anzahl der Sektoren",
   "kaleidoscopeMirrorWedges": "Sektoren spiegeln",

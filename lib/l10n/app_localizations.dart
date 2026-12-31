@@ -666,7 +666,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogParamColourCycle.
   ///
   /// In en, this message translates to:
-  /// **'Colour Cycle'**
+  /// **'Color Cycle'**
   String get catalogParamColourCycle;
 
   /// No description provided for @catalogParamComplexity.
@@ -9534,7 +9534,7 @@ abstract class AppLocalizations {
   /// No description provided for @kaleidoscopeSectors.
   ///
   /// In en, this message translates to:
-  /// **'Sectors'**
+  /// **'Wedges'**
   String get kaleidoscopeSectors;
 
   /// No description provided for @kaleidoscopeRotation.
@@ -10062,19 +10062,19 @@ abstract class AppLocalizations {
   /// No description provided for @numberWallForeground.
   ///
   /// In en, this message translates to:
-  /// **'Nonzero colour'**
+  /// **'Nonzero color'**
   String get numberWallForeground;
 
   /// No description provided for @numberWallZero.
   ///
   /// In en, this message translates to:
-  /// **'Zero colour'**
+  /// **'Zero color'**
   String get numberWallZero;
 
   /// No description provided for @numberWallBackground.
   ///
   /// In en, this message translates to:
-  /// **'Background colour'**
+  /// **'Background color'**
   String get numberWallBackground;
 
   /// No description provided for @numberWallGrid.
@@ -12182,7 +12182,7 @@ abstract class AppLocalizations {
   /// No description provided for @tooltipRandomFractal.
   ///
   /// In en, this message translates to:
-  /// **'Random Fractal'**
+  /// **'Random fractal'**
   String get tooltipRandomFractal;
 
   /// No description provided for @deletePresetTitle.
@@ -13106,7 +13106,7 @@ abstract class AppLocalizations {
   /// No description provided for @kaleidoscopeOptionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kaleidoscope sections'**
+  /// **'Kaleidoscope wedges'**
   String get kaleidoscopeOptionsTitle;
 
   /// No description provided for @kaleidoscopeOptionsSubtitle.
@@ -13172,7 +13172,7 @@ abstract class AppLocalizations {
   /// No description provided for @hudSemanticKaleidoscopeSectors.
   ///
   /// In en, this message translates to:
-  /// **'Kaleidoscope sectors'**
+  /// **'Kaleidoscope wedges'**
   String get hudSemanticKaleidoscopeSectors;
 
   /// No description provided for @hudSemanticKaleidoscopeRotation.
@@ -13832,7 +13832,7 @@ abstract class AppLocalizations {
   /// No description provided for @zetaContours.
   ///
   /// In en, this message translates to:
-  /// **'Colour contours'**
+  /// **'Color contours'**
   String get zetaContours;
 
   /// No description provided for @zetaPhaseOnly.
@@ -14828,7 +14828,7 @@ abstract class AppLocalizations {
   /// No description provided for @mathDomainColoring.
   ///
   /// In en, this message translates to:
-  /// **'Domain colouring'**
+  /// **'Domain coloring'**
   String get mathDomainColoring;
 
   /// No description provided for @mathBorwein.
@@ -14840,7 +14840,7 @@ abstract class AppLocalizations {
   /// Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof.
   ///
   /// In en, this message translates to:
-  /// **'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.'**
+  /// **'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colors meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.'**
   String get mathZetaLimits;
 
   /// No description provided for @mathSquareGrid.
@@ -14852,7 +14852,7 @@ abstract class AppLocalizations {
   /// No description provided for @mathAntWalk.
   ///
   /// In en, this message translates to:
-  /// **'Exact multicolour ant walk'**
+  /// **'Exact multicolor ant walk'**
   String get mathAntWalk;
 
   /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
@@ -14954,7 +14954,7 @@ abstract class AppLocalizations {
   /// The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.
   ///
   /// In en, this message translates to:
-  /// **'Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell'**
+  /// **'Turn by {turn}, set color to (k + 1) mod rule length, then move one cell'**
   String mathAntRule(String turn);
 
   /// The equation includes the chosen first number. Keep the range 0–500 and k = 1 unchanged.
