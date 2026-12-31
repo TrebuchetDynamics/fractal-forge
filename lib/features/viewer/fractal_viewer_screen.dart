@@ -2877,7 +2877,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       tool: ViewerTool.randomFractal,
       trigger: _panels.trigger(ViewerTool.randomFractal),
       title: l10n.randomCategoriesTitle,
-      preferredSize: const Size(320, 420),
+      preferredSize: const Size.fromWidth(320),
       builder: (context, panel) => StatefulBuilder(
         builder: (context, rebuild) {
           void update(VoidCallback change) {
@@ -2955,14 +2955,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       tool: ViewerTool.palette,
       title: AppLocalizations.of(context)!.paramColorScheme,
       trigger: _panels.trigger(ViewerTool.palette),
-      fitExpandedHeight: true,
-      preferredSize: Size(
-          320,
-          options.isEmpty
-              ? 128
-              : shift == null
-                  ? 152
-                  : 208),
+      preferredSize: const Size.fromWidth(320),
       builder: (context, panel) => _PaletteStrip(
         controller: controller,
         options: options,

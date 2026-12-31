@@ -316,7 +316,7 @@ class FractalViewControls extends StatelessWidget {
     panels.show(
       tool: ViewerTool.randomFractal,
       trigger: panels.trigger(ViewerTool.randomFractal),
-      preferredSize: const Size(320, 420),
+      preferredSize: const Size.fromWidth(320),
       title: l10n.randomOptionsTitle,
       builder: (context, panel) {
         Widget option(
