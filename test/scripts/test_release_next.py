@@ -1,8 +1,10 @@
 """release_next.py regressions: no network, no publication."""
+from contextlib import chdir
 import importlib.util
 from io import StringIO
 import json
 from pathlib import Path
+import shutil
 import stat
 import subprocess
 import sys
@@ -676,6 +678,23 @@ class DotenvTest(unittest.TestCase):
         self.assertEqual(environ, {"A": "one", "B": "two", "C": "shell"})
 
 
+def provision_web_checkout(root):
+    # Keep the real image check against fake Podman when changing the release root.
+    (root / "scripts/ci").mkdir(parents=True)
+    (root / release_next.FDROID_BUILD_CHECK).symlink_to(ROOT / release_next.FDROID_BUILD_CHECK)
+    (root / "fdroid").symlink_to(ROOT / "fdroid")
+    (root / "package.json").write_text('{"devDependencies":{"playwright":"1.59.2"}}')
+    package = root / "node_modules/playwright"
+    package.mkdir(parents=True)
+    (package / "package.json").write_text('{"version":"1.59.2"}')
+    cli = package / "cli.js"
+    cli.write_text(f'#!/bin/sh\necho local-playwright >> "{root}/calls"\nexit 1\n')
+    cli.chmod(0o755)
+    launcher = root / "node_modules/.bin/playwright"
+    launcher.parent.mkdir()
+    launcher.symlink_to("../playwright/cli.js")
+
+
 class LocalDefaultsTest(unittest.TestCase):
     def test_makes_an_existing_default_tmpdir_private(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -773,12 +792,14 @@ class LocalDefaultsTest(unittest.TestCase):
                 for name, output in (("wrangler", "--json"), ("fdroid", "399ac60")):
                     (tools / name).write_text(f"#!/bin/sh\necho {output}\n")
                     (tools / name).chmod(0o755)
-                for tool in ("flutter", "rustup", "wasm-bindgen"):
+                provision_web_checkout(Path(tmp))
+                for tool in ("flutter", "rustup", "wasm-bindgen", "npx"):
                     if tool != missing:
                         (tools / tool).touch(mode=0o755)
                 environ = {"TMPDIR": tmp, "PATH": str(tools), "FLUTTER_ROOT": tmp, "AUTOWORK_PORT_BASE": "41000",
                            "ANDROID_DEVICE": "fake", "ANDROID_DISPOSABLE_DEVICE": "fake"}
-                blockers = release_next.lane_blockers(environ)
+                with patch.object(release_next, "ROOT", Path(tmp)):
+                    blockers = release_next.lane_blockers(environ)
                 if missing is None:
                     self.assertEqual(blockers, [])
                 else:
@@ -811,6 +832,9 @@ class ReleaseToolPreflightTest(unittest.TestCase):
         (self.root / "build-tools").mkdir()
         for tool in ("flutter", "rustup", "wasm-bindgen"):
             (self.tools / tool).touch(mode=0o755)
+        provision_web_checkout(self.root)
+        for tool in ("npm", "npx", "playwright"):
+            self.tool(tool, "exit 1")
         self.tool("node", "echo v24.19.0")
         self.tool("adb", "printf 'Devices\\nfake device\\n'")
         self.tool("wrangler", "echo '  --json  Output as JSON [boolean]'")
@@ -823,8 +847,8 @@ class ReleaseToolPreflightTest(unittest.TestCase):
                                   "ANDROID_KEY_PROPERTIES_FILE", "PLAY_SERVICE_ACCOUNT_JSON", "GH_TOKEN",
                                   "GITHUB_TOKEN", "GITLAB_TOKEN", "CI_JOB_TOKEN"), "secret-canary"))
         self.enterContext(patch.dict(release_next.os.environ, env, clear=True))
-        self.enterContext(patch.multiple(release_next, load_dotenv=lambda path: [], local_defaults=lambda: [],
-                                         disk_blockers=lambda env: []))
+        self.enterContext(patch.multiple(release_next, ROOT=self.root, load_dotenv=lambda path: [],
+                                         local_defaults=lambda: [], disk_blockers=lambda env: []))
         self.release = self.enterContext(patch.object(release_next, "Release")).return_value
         self.release.git.return_value = ""
         self.release.open_and_merge_prep.side_effect = AssertionError("unexpected preparation")
@@ -839,13 +863,19 @@ class ReleaseToolPreflightTest(unittest.TestCase):
         path.write_text(script + body + "\n")
         path.chmod(0o755)
 
-    def assert_blocked(self, reason):
-        self.assertEqual(release_next.main([]), 1)
+    def assert_no_package_calls(self):
+        self.assertNotRegex(self.calls.read_text(), r"(?m)^(npm|npx|playwright|local-playwright)\b")
+
+    def assert_blocked(self, reason, *flags):
+        self.assertEqual(release_next.main(list(flags)), 1)
+        self.assertRegex(self.output.getvalue(), "would be skipped: " + reason)
+        self.assertNotIn("secret-canary", self.output.getvalue())
         self.release.plan.assert_not_called()
         self.output.truncate(0)
         self.output.seek(0)
-        self.assertEqual(release_next.main(["--dry-run"]), 0)
+        self.assertEqual(release_next.main([*flags, "--dry-run"]), 0)
         self.assertRegex(self.output.getvalue(), "would be skipped: " + reason)
+        self.assert_no_package_calls()
         self.assertNotIn("secret-canary", self.output.getvalue())
         self.assertNotIn("secret-canary", (self.root / "environment").read_text())
         self.release.open_and_merge_prep.assert_not_called()
@@ -853,6 +883,79 @@ class ReleaseToolPreflightTest(unittest.TestCase):
         calls = self.calls.read_text().splitlines()
         self.assertEqual([call for call in calls if call.startswith("wrangler ")],
                          ["wrangler pages deployment list --help"] * 2)
+
+    def test_global_cli_cannot_replace_checkout_playwright(self):
+        shutil.rmtree(self.root / "node_modules/playwright")
+        self.assert_blocked(r"web: .*Playwright.*package.json.*npm ci.*release checkout")
+
+    def test_npx_must_be_on_selected_path(self):
+        # The process PATH still has npx, but the selected one does not.
+        (self.tools / "npx").rename(self.root / "npx")
+        release_next.os.environ["PATH"] = f'{self.root}:{release_next.os.environ["PATH"]}'
+        env = {**release_next.os.environ, "PATH": str(self.tools)}
+        blockers = release_next.lane_blockers(env)
+        self.assertEqual(len(blockers), 1)
+        self.assertRegex(blockers[0], r"web: .*npx.*Node/npm.*PATH")
+        self.assert_no_package_calls()
+
+    def test_missing_npx_blocks_play_and_web(self):
+        (self.tools / "npx").unlink()
+        release_next.os.environ["PATH"] = str(self.tools)
+        self.assert_blocked(r"web: .*npx.*Node/npm.*PATH", "--play-and-web")
+
+    def test_unreadable_playwright_metadata(self):
+        metadata = self.root / "node_modules/playwright/package.json"
+        metadata.unlink()
+        metadata.mkdir()
+        self.assert_blocked(r"web: .*Playwright.*package.json.*npm ci.*release checkout")
+
+    def test_invalid_playwright_metadata(self):
+        metadata = self.root / "node_modules/playwright/package.json"
+        for data in (b"secret-canary", b"\xff", b"[]", b'{"version":"secret-canary"}'):
+            with self.subTest(data=data):
+                metadata.write_bytes(data)
+                blockers = release_next.lane_blockers(play_and_web=True)
+                self.assertEqual(len(blockers), 1)
+                self.assertRegex(blockers[0], r"web: .*Playwright.*npm ci.*release checkout")
+                self.assertNotIn("secret-canary", blockers[0])
+        self.assert_no_package_calls()
+
+    def test_invalid_project_pin_does_not_expose_metadata(self):
+        (self.root / "package.json").write_text('{"devDependencies":{"playwright":"^1.59.2"},"token":"secret-canary"}')
+        self.assert_blocked(r"web: .*Playwright.*package.json.*npm ci.*release checkout")
+
+    def test_playwright_must_match_exact_project_pin(self):
+        (self.root / "package.json").write_text('{"devDependencies":{"playwright":"1.59.1"}}')
+        self.assert_blocked(r"web: .*Playwright.*version.*npm ci.*release checkout", "--play-and-web")
+
+    def test_broken_playwright_launcher(self):
+        (self.root / "node_modules/playwright/cli.js").unlink()
+        self.assert_blocked(r"web: .*node_modules/\.bin/playwright.*npm ci.*release checkout", "--play-and-web")
+
+    def test_launcher_link_to_global_cli_is_not_local(self):
+        launcher = self.root / "node_modules/.bin/playwright"
+        launcher.unlink()
+        launcher.symlink_to(self.tools / "playwright")
+        self.assert_blocked(r"web: .*node_modules/\.bin/playwright.*npm ci.*release checkout")
+
+    def test_missing_playwright_launcher(self):
+        (self.root / "node_modules/.bin/playwright").unlink()
+        self.assert_blocked(r"web: .*node_modules/\.bin/playwright.*npm ci.*release checkout")
+
+    def test_non_executable_playwright_launcher(self):
+        (self.root / "node_modules/playwright/cli.js").chmod(0o644)
+        self.assert_blocked(r"web: .*node_modules/\.bin/playwright.*npm ci.*release checkout")
+
+    def test_checkout_playwright_allows_planning_from_elsewhere(self):
+        self.release.plan.side_effect = RuntimeError("reached planning")
+        with chdir(self.tools):
+            for flags in ([], ["--play-and-web"]):
+                with self.assertRaisesRegex(RuntimeError, "reached planning"):
+                    release_next.main(flags)
+                self.release.plan.assert_called_once()
+                self.release.plan.reset_mock()
+                self.assertNotIn("would be skipped", self.output.getvalue())
+        self.assert_no_package_calls()
 
     def test_broken_wrangler_shim(self):
         self.tool("wrangler", "echo 'MODULE_NOT_FOUND secret-canary' >&2; exit 1")
@@ -871,7 +974,9 @@ class ReleaseToolPreflightTest(unittest.TestCase):
 
     def test_repository_scanner_needs_rustup_even_with_healthy_builder(self):
         adapter = self.tools / "scanner"
-        adapter.symlink_to(ROOT / "scripts/ci/fdroid-container.sh")
+        scanner = self.root / "scripts/ci/fdroid-container.sh"
+        shutil.copy2(ROOT / "scripts/ci/fdroid-container.sh", scanner)
+        adapter.symlink_to(scanner)
         release_next.os.environ["FDROID_BIN"] = "scanner"
         self.tool("podman", 'case "$*" in *" info "*) echo true;; *--entrypoint=rustup*) exit 127;; esac')
         self.assert_blocked(r"fdroid: .*rustup.*FDROID_BIN")
@@ -893,7 +998,8 @@ class ReleaseToolPreflightTest(unittest.TestCase):
 
     def test_healthy_external_scanner_only_receives_version(self):
         # A project-local bin directory must still resolve from the release checkout.
-        relative = release_next.os.path.relpath(self.tools, ROOT / "scripts")
+        self.enterContext(chdir(self.root))
+        relative = release_next.os.path.relpath(self.tools, self.root / "scripts")
         release_next.os.environ["PATH"] = f"scripts/{relative}:/usr/bin"
         self.assertEqual(release_next.main(["--dry-run"]), 0)
         self.release.plan.assert_called_once()
@@ -913,11 +1019,14 @@ class ReleaseToolPreflightTest(unittest.TestCase):
         self.assertNotIn("podman", calls)
 
     def test_explicit_skip_still_allows_planning(self):
+        (self.root / "node_modules/.bin/playwright").unlink()
         self.tool("wrangler", "exit 1")
         self.release.plan.side_effect = RuntimeError("reached planning")
         with self.assertRaisesRegex(RuntimeError, "reached planning"):
             release_next.main(["--allow-skipped-lanes"])
         self.assertIn("would be skipped: web:", self.output.getvalue())
+        self.assertIn("npm ci", self.output.getvalue())
+        self.assertIn("Wrangler", self.output.getvalue())
 
 
 class TmpdirPreflightTest(unittest.TestCase):

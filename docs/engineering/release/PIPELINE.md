@@ -197,6 +197,19 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 | `GH_TOKEN` or authenticated `gh` | `gh auth status` | GitHub release lane |
 | Node 24 + `wrangler`, `java`, `curl`, `openssl`, `/usr/bin/python3` | Wrangler must support `pages deployment list --json` for production readback | publishers, gates |
 
+For both full and `--play-and-web` releases, put Node 24 and npm (including
+`npx`) on the release `PATH`. During setup, run `npm ci` with dev dependencies
+enabled **in the release checkout**, not in another worktree. A global
+Playwright CLI or an npm cache is not a substitute.
+
+Before preparation, preflight looks for `npx` on the selected `PATH`, compares
+`node_modules/playwright/package.json` against the exact Playwright pin in
+[`package.json`](../../../package.json), and checks that
+`node_modules/.bin/playwright` is executable with a valid target. These checks
+only inspect files and `PATH`; they do not run npm, npx or Playwright. The
+later `browser_journey` and `saved_data` checks still have to launch Chromium
+and verify image creation and saved sessions against the served release bundle.
+
 Before preparation, the launcher checks `wrangler pages deployment list --help`
 on the selected `PATH`, including any Node 24 preference. Help must exit successfully
 and list `--json`. If the shim is stale or the option is absent, put a working

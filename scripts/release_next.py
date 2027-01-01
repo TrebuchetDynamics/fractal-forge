@@ -531,10 +531,35 @@ def _tool_probe(command: list[str], env: dict, *, option: bytes | None = None) -
     return None
 
 
-def _wrangler_blocker(environ: dict) -> str | None:
+def _playwright_blocker() -> str | None:
+    remedy = "provision locked dev dependencies with npm ci in the release checkout"
+    try:
+        project = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        pin = project["devDependencies"]["playwright"]
+        if not isinstance(pin, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", pin):
+            raise ValueError
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        return f"web: restore the exact Playwright pin in package.json, then {remedy}"
+
+    package = ROOT / "node_modules/playwright"
+    try:
+        version = json.loads((package / "package.json").read_text(encoding="utf-8"))["version"]
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        return f"web: missing or invalid local Playwright package.json; {remedy}"
+    if version != pin:
+        return f"web: local Playwright version does not match package.json; {remedy}"
+    launcher = ROOT / "node_modules/.bin/playwright"
+    try:
+        if launcher.is_file() and os.access(launcher, os.X_OK):
+            if not launcher.is_symlink() or launcher.samefile(package / "cli.js"):
+                return None
+    except OSError:
+        pass
+    return f"web: missing or broken executable node_modules/.bin/playwright; {remedy}"
+
+
+def _wrangler_blocker(environ: dict, path: str) -> str | None:
     # Even --help can read .env and write Wrangler logs and metrics in HOME.
-    # Anchor relative PATH entries to the publisher's cwd before leaving it.
-    path = os.pathsep.join(str(ROOT / entry) for entry in environ.get("PATH", "").split(os.pathsep))
     env = {"PATH": path, "TMPDIR": environ["TMPDIR"], "WRANGLER_SEND_METRICS": "false"}
     reason = _tool_probe(["wrangler", "pages", "deployment", "list", "--help"], env, option=b"--json")
     if reason:
@@ -583,7 +608,13 @@ def lane_blockers(environ: dict = os.environ, *, play_and_web: bool = False) -> 
     for tool in ("rustup", "wasm-bindgen"):
         if not shutil.which(tool, path=environ.get("PATH", "")):
             blockers.append(f"web: {tool} is missing from PATH; required by scripts/build-rust-web.sh")
-    if problem := _wrangler_blocker(environ):
+    # Both the browser checks and publisher resolve relative PATH entries from the release checkout.
+    web_path = os.pathsep.join(str(ROOT / entry) for entry in environ.get("PATH", "").split(os.pathsep))
+    if not shutil.which("npx", path=web_path):
+        blockers.append("web: npx is missing; restore Node/npm on PATH")
+    if problem := _playwright_blocker():
+        blockers.append(problem)
+    if problem := _wrangler_blocker(environ, web_path):
         blockers.append(problem)
     if play_and_web:
         return blockers
