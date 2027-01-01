@@ -51,6 +51,16 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
   };
 }
 
+// #1196 changes only the spelling of these five labels. Restore the captured
+// text; the pinned hash still covers every other character.
+const _capturedSpelling = {
+  'Color Cycle': 'Colour Cycle',
+  'Color contours': 'Colour contours',
+  'Nonzero color': 'Nonzero colour',
+  'Zero color': 'Zero colour',
+  'Background color': 'Background colour',
+};
+
 // Modules added after the capture below. They are not part of the refactor
 // this test protects, so leave them out of the pinned dump.
 const _addedAfterCapture = {
@@ -472,7 +482,8 @@ void main() {
                 !(lyapunov && const {'sequence', 'rateC'}.contains(parameter.id)))
             {
               'id': parameter.id,
-              'label': parameter.label(l10n),
+              'label': _capturedSpelling[parameter.label(l10n)] ??
+                  parameter.label(l10n),
               'type': parameter.type.name,
               'min': lattice && parameter.id == 'iterations' ? 20.0 : parameter.min,
               'max': flame && parameter.id == 'variation' ? 4.0
