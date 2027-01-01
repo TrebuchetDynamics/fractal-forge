@@ -6,6 +6,12 @@ Fractal Forge is a Flutter application for exploring mathematical systems, tunin
 
 Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) and Orbi as the sole [execution queue and delivery path](../README.md#queues-and-history). [Task items](../../tasks/items/), [goals](../../tasks/goals/), the [task archive](../../tasks/todo.archive.md), and the [historical readiness snapshot](PRD.md) preserve dated evidence, not current eligibility. Older `TODO.md` / `goals.json` mentions below name former queue files, not instructions to recreate them.
 
+### Physical Android testing deferred (2026-12-30)
+
+The owner deferred all testing on physical Android devices until explicit resumption. This applies to every feature, review and release preparation step. Do not schedule runs, request hardware retests or block a PR solely because no phone is available. Keep the [first-launch timing](https://github.com/TrebuchetDynamics/fractal-forge/issues/558) and [deep zoom measurements](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176) open and deferred.
+
+Continue automated checks and the [designated WayDroid procedure](../engineering/testing/waydroid-headless.md). Record the actual target and backend. Keep hardware-specific results unverified and preserve any outstanding external acceptance requirements. [Issue #1177](https://github.com/TrebuchetDynamics/fractal-forge/issues/1177) tracks the guidance changes.
+
 ### Mission and roadmap limits (2026-12-25)
 
 Status: Accepted as planner calls. The owner delegated these roadmap decisions on 2026-12-25 ("decide for me"). They are not the owner's own words. A later owner decision can change each one. The [roadmap issue #941](https://github.com/TrebuchetDynamics/fractal-forge/issues/941) gives the reasons.

@@ -222,6 +222,16 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 - **Risk:** Tilt feels "slippery" on real devices if the 0.0009 rad/px multiplier is too high or too low. No human has tested this since the perturbation refactor.
 
 ### 5.4 Deep Zoom Behavior
+**Planned extension (DEEP-ZOOM-002).** Target 1e60 first for Mandelbrot, Julia and quadratic Burning Ship. Use scaled GPU perturbation around the existing fixed-point reference orbit. Extend the same anchored navigation, save, share and export behavior to each remaining supported escape-time formula and Julia variant after it passes native pixel checks. Keep the current limits below until each formula qualifies. Record the reason for any lower limit across the catalog.
+
+At the target depth, compare a 128 × 128 boundary view against an independent reference. Require at least 32 distinct columns in each frame, more than eight GPU colours and at least 95% of pixels within two levels per RGBA channel. Verify a one-pixel pan and exact centre recovery after reopening. Preserve CPU fallback and tighter limits for finite geometry.
+
+**Additional coverage planned.** Qualify 25 more quadratic Julia presets, including Mink and YinFinite, and 15 Multibrot entries with integer powers 6 through 20. Check the active seed or power when rendering. Preserve safe navigation limits for unsupported parameter values.
+
+**Android verification.** A GPU-backed WayDroid run can satisfy the native rendering checks for DEEP-ZOOM-002 when the candidate, backend, pixel comparisons and timings are recorded. Track physical Android qualification separately in [#1176](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176). Keep physical-device claims pending until those measurements are available.
+
+**Catalog discovery planned.** Add a persistent Deep zoom filter beside Explore. Use the same opening-preset eligibility as the existing label and localized search. A label means the opening preset supports deep navigation on a healthy GPU. Show the matching count within the current collection, search, category and dimension. Clearing the query keeps the filter active. Resetting all refinements turns it off.
+
 - **Policy:** `PrecisionLadderPolicy`
   - Anchored GPU perturbation above 1e12 through 1e60 inclusive: Mandelbrot, quadratic Burning Ship and Tricorn, Multibrot 3/4/5 at the matching degree, Buffalo, Celtic, Phoenix, core Julia and the [explicitly registered Julia variants](../../lib/core/modules/escape_time_perturb_module.dart). Fixed seeds stay fixed; editable Julia and Phoenix constants travel with the camera. Clamp before focal pan and announce overshoots. Auto-explore can reach the same endpoint.
   - **Deep zoom** search and labels also cover 25 shared quadratic Julia openings: the 24 catalog entries from Mink Julia to Lacework Julia, plus YinFinite (`c = 0.252235 + 0.000169836i`). Each uses the same 1e60 anchored GPU ceiling, with pixel offsets applied to the initial point and the editable binary64 seed held fixed. The opening palette carries across the switch, including YinFinite relief. Cosine Julia is not quadratic and stays excluded.
