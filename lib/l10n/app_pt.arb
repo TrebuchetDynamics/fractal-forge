@@ -2861,7 +2861,7 @@
   "exportOptionsLinkDescription": "Copie um link para reproduzir exatamente esta vista.",
   "exportOptionsImageDescription": "Renderize uma imagem e envie para os apps instalados.",
   "exportOptionsWallpaperDescription": "Use esta vista como papel de parede da tela inicial ou de bloqueio.",
-  "kaleidoscopeOptionsTitle": "Seções do caleidoscópio",
+  "kaleidoscopeOptionsTitle": "Setores do caleidoscópio",
   "kaleidoscopeOptionsSubtitle": "Escolha a quantidade de simetrias e o tipo de espelhamento desta vista.",
   "kaleidoscopeWedgeCount": "Número de setores",
   "kaleidoscopeMirrorWedges": "Espelhar setores",

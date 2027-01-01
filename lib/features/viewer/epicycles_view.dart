@@ -20,6 +20,7 @@ class EpicyclesView extends StatefulWidget {
     this.suppressCanvasTaps = false,
     required this.boundaryKey,
     this.showControls = true,
+    this.overlayTop,
     required this.params,
     required this.pathOptions,
     required this.onCustomPath,
@@ -35,6 +36,10 @@ class EpicyclesView extends StatefulWidget {
 
   /// Hide module chrome without changing the underlying canvas or playback.
   final bool showControls;
+
+  /// Screen-relative top of the action bar, including the safe inset.
+  final double? overlayTop;
+
   final Map<String, Object> params;
   final List<FractalParamOption> pathOptions;
   final VoidCallback onCustomPath;
@@ -324,10 +329,16 @@ class _EpicyclesViewState extends State<EpicyclesView>
         ),
         if (widget.showControls)
           SafeArea(
+            top: widget.overlayTop == null,
             child: Align(
               alignment: Alignment.topCenter,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 62, 16, 0),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  widget.overlayTop ?? 62,
+                  16,
+                  0,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

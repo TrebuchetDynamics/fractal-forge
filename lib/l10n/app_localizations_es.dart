@@ -7100,7 +7100,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Establece esta vista como fondo de la pantalla de inicio o de bloqueo.';
 
   @override
-  String get kaleidoscopeOptionsTitle => 'Secciones del kaleidoscopio';
+  String get kaleidoscopeOptionsTitle => 'Sectores del kaleidoscopio';
 
   @override
   String get kaleidoscopeOptionsSubtitle =>

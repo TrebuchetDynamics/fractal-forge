@@ -7,6 +7,86 @@ import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/services/rendering/deep_reference_orbit.dart';
 
 part 'julia_boundaries.dart';
+part 'multibrot_boundaries.dart';
+
+/// Independent analytic reference: the critical orbit is stationary after
+/// step two. No worker samples, shader packing or GPU pair products are used.
+final class MultibrotBoundary {
+  final int degree;
+  final String x, y;
+  final double fixedX, fixedY;
+  const MultibrotBoundary(
+    this.degree,
+    this.x,
+    this.y,
+    this.fixedX,
+    this.fixedY,
+  );
+
+  DeepPoint get center => DeepPoint.parse(x, y, bits: 320);
+
+  /// Evaluate the divided difference by successive products in binary64.
+  ({int? escape, double t, double gain}) pixel(
+    int col,
+    int row,
+    double zoom,
+    int limit,
+  ) {
+    final dx = (col - 63.5) / 128 / zoom, dy = (row - 63.5) / 128 / zoom;
+    final cx = double.parse(x), cy = double.parse(y);
+    var rx = cx, ry = cy;
+    var a = dx, b = dy;
+    var trap = 1e9, glow = 0.0;
+    for (var n = 1; n <= limit; n++) {
+      final u = rx + a, v = ry + b;
+      final mag2 = u * u + v * v;
+      if (mag2 > 16) {
+        final smooth = n - math.log(0.5 * math.log(mag2)) / math.log(degree);
+        return (escape: n, t: smooth / 64 % 1, gain: 1.0);
+      }
+      trap = math.min(trap, (math.sqrt(mag2) - 0.75).abs());
+      glow += math.exp(-4 * mag2);
+      // Inside the unit disk, measure the next point from c instead of
+      // the fixed point. Adding z^p to a unit-sized offset first can lose
+      // the entire return near zero, then amplify that error on escape.
+      if (mag2 < 1) {
+        var real = u, imag = v;
+        for (var k = 1; k < degree; k++) {
+          (real, imag) = (real * u - imag * v, real * v + imag * u);
+        }
+        (a, b) = (real + dx, imag + dy);
+        (rx, ry) = (cx, cy);
+        continue;
+      }
+      // S(k+1) = (Z+d) S(k) + Z^k, so d*S(p) is the power difference.
+      var sx = 1.0, sy = 0.0, px = rx, py = ry;
+      for (var k = 1; k < degree; k++) {
+        (sx, sy) = (u * sx - v * sy + px, u * sy + v * sx + py);
+        (px, py) = (px * rx - py * ry, px * ry + py * rx);
+      }
+      (a, b) = (a * sx - b * sy + dx, a * sy + b * sx + dy);
+      (rx, ry) = (fixedX, fixedY);
+    }
+    final t =
+        (-math.log(math.max(1e-8, trap)) * 0.18 +
+            glow * 0.07 +
+            degree * 0.013) %
+        1;
+    return (escape: null, t: t, gain: 0.35 + 0.45 * t);
+  }
+
+  /// Render the opening procedural scheme, including interior traps.
+  Uint8List render(double zoom, int iterations) {
+    final rgba = Uint8List(128 * 128 * 4);
+    const palette = DeepOraclePalette.scheme0();
+    for (var i = 0; i < 128 * 128; i++) {
+      final p = pixel(i % 128, i ~/ 128, zoom, iterations);
+      palette._writePhase(rgba, 4 * i, p.t, p.gain);
+      rgba[4 * i + 3] = 255;
+    }
+    return rgba;
+  }
+}
 
 /// Qualification depths, in the same order as the generated budgets.
 const juliaPresetZooms = [1e20, 1e30, 1e60];
@@ -288,14 +368,17 @@ final class DeepOraclePalette {
   void _write(Uint8List out, int offset, int iteration, double mag2) {
     final smooth =
         iteration - 1 - math.log(math.log(mag2) / math.ln2) / math.ln2 + 4;
-    final t = (smooth / 64 + _phase) % 1;
+    _writePhase(out, offset, (smooth / 64 + _phase) % 1, 1);
+  }
+
+  void _writePhase(Uint8List out, int offset, double t, double gain) {
     final rgba = _rgba;
     final width = (rgba?.length ?? 0) ~/ 4;
     final texel = math.min((t * width).floor(), width - 1) * 4;
     const phase = [0.0, 0.4, 0.7];
     for (var channel = 0; channel < 3; channel++) {
       final linear = rgba == null
-          ? 0.5 + 0.5 * math.cos(6.28318 * (t + phase[channel]))
+          ? gain * (0.5 + 0.5 * math.cos(6.28318 * (t + phase[channel])))
           : rgba[texel + channel] / 255;
       final srgb = linear < 0.0031308
           ? 12.92 * linear

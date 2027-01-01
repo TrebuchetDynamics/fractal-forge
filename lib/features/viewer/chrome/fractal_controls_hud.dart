@@ -362,6 +362,13 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
         ]),
       );
     }
+    final controlsFirst = media.size.height < 480;
+    late final mathSummary = FractalMathSummary(
+      key: const ValueKey('controlsHudMathSummary'),
+      module: controller.module,
+      params: viewerFormulaParams(controller),
+      collapsible: true,
+    );
     Widget content = widget.content ??
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
@@ -382,11 +389,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                             : l10n.numberWallRetainedInvalid,
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.onSurface))),
-              FractalMathSummary(
-                module: controller.module,
-                params: viewerFormulaParams(controller),
-                collapsible: true,
-              ),
+              if (!controlsFirst) mathSummary,
               ...hudParameters.map((param) {
                 final value = controller.params[param.id] ?? param.defaultValue;
                 return _buildExtraParamControl(
@@ -420,8 +423,16 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                   value: panel?.isolateSlider,
                   child: Builder(builder: build),
                 ),
+              if (controlsFirst) mathSummary,
               if (widget.onPresets != null)
                 TextButton.icon(
+                  style: TextButton.styleFrom(
+                    minimumSize: Size.square(metrics.touchTarget),
+                    // Compact desktop density would shrink the 48 dp target.
+                    visualDensity: VisualDensity.standard,
+                    padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 16, 12),
+                    alignment: AlignmentDirectional.centerStart,
+                  ),
                   onPressed: widget.onPresets,
                   icon: const Icon(Icons.bookmarks_outlined),
                   label: Text(l10n.presetsTitle),
@@ -640,21 +651,17 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 ),
               ),
               const SizedBox(height: 4),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: param.options
-                      .map((option) => Padding(
-                            padding: const EdgeInsetsDirectional.only(end: 4),
-                            child: _HudChip(
-                              label: option.label(l10n),
-                              selected: option.value == value,
-                              onTap: () => controller.updateParam(
-                                  param.id, option.value),
-                            ),
-                          ))
-                      .toList(),
-                ),
+              Wrap(
+                spacing: 4,
+                runSpacing: 0,
+                children: [
+                  for (final option in param.options)
+                    _HudChip(
+                      label: option.label(l10n),
+                      selected: option.value == value,
+                      onTap: () => controller.updateParam(param.id, option.value),
+                    ),
+                ],
               ),
             ],
           ),
@@ -731,14 +738,6 @@ class _CompactHudSliderRow extends StatelessWidget {
             trackHeight: 3,
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
             overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
-            activeTrackColor: colors.secondary,
-            inactiveTrackColor: colors.onSurface.withValues(alpha: 0.15),
-            thumbColor: colors.onSurface,
-            valueIndicatorColor: colors.secondary,
-            valueIndicatorTextStyle: TextStyle(
-              color: colors.onSecondary,
-              fontSize: 12,
-            ),
           ),
           // The compact theme (3px track, radius-12 overlay) sizes the
           // Slider's box to 24, so the draggable strip was half the
@@ -810,17 +809,20 @@ class _CompactHudSliderRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      valueLabel,
-                      textDirection: TextDirection.ltr,
-                      textAlign: TextAlign.end,
-                      style: TextStyle(
-                        color: colors.secondary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        valueLabel,
+                        textDirection: TextDirection.ltr,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          color: colors.onSurface,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
                       ),
                     ),
                   ),
@@ -859,11 +861,6 @@ void showKaleidoscopePanel(
         ];
         final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
         final target = ControlsHudMetrics.of(context).touchTarget;
-        final colors = Theme.of(context).colorScheme;
-        final selectedLabel = AppTypography.labelMedium.copyWith(
-          color: colors.onSecondaryContainer,
-          fontWeight: FontWeight.bold,
-        );
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
@@ -897,14 +894,16 @@ void showKaleidoscopePanel(
                     ChoiceChip(
                       label: SizedBox(
                         width: double.infinity,
-                        child: Text('$sectors', textAlign: TextAlign.center),
+                        child: Text(
+                          '$sectors',
+                          textAlign: TextAlign.center,
+                          style: controller.kaleidoscopeSectors == sectors
+                              ? const TextStyle(fontWeight: FontWeight.bold)
+                              : null,
+                        ),
                       ),
                       showCheckmark: false,
                       selected: controller.kaleidoscopeSectors == sectors,
-                      selectedColor: colors.secondaryContainer,
-                      labelStyle: controller.kaleidoscopeSectors == sectors
-                          ? selectedLabel
-                          : null,
                       onSelected: (_) {
                         if (panel.isCurrent) {
                           controller.setKaleidoscopeSectors(sectors);
@@ -933,12 +932,6 @@ void showKaleidoscopePanel(
                       label: Text(name),
                       selected: controller.kaleidoscopeMirrorMode == mode,
                       materialTapTargetSize: MaterialTapTargetSize.padded,
-                      selectedColor: colors.secondaryContainer,
-                      checkmarkColor: colors.onSecondaryContainer,
-                      labelStyle: controller.kaleidoscopeMirrorMode == mode &&
-                              controller.kaleidoscopeMirror
-                          ? selectedLabel
-                          : null,
                       onSelected: !controller.kaleidoscopeMirror
                           ? null
                           : (_) {
@@ -1116,29 +1109,22 @@ class _HudChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return ChoiceChip(
       visualDensity:
           context.watch<AccessibilityService?>()?.largeTargetsEnabled == true
               ? const VisualDensity(vertical: 4)
               : VisualDensity.standard,
-      label: Text(label),
+      label: Text(
+        label,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+        ),
+      ),
       selected: selected,
       onSelected: (_) => onTap(),
       materialTapTargetSize: MaterialTapTargetSize.padded,
       showCheckmark: true,
-      checkmarkColor: colors.secondary,
-      backgroundColor: colors.onSurface.withValues(alpha: 0.08),
-      selectedColor: colors.secondary.withValues(alpha: 0.25),
-      side: BorderSide(
-          color: selected
-              ? colors.secondary.withValues(alpha: 0.6)
-              : colors.onSurface.withValues(alpha: 0.15)),
-      labelStyle: TextStyle(
-        color: selected ? colors.secondary : AppColors.textSecondary,
-        fontSize: 12,
-        fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-      ),
     );
   }
 }
@@ -1172,8 +1158,6 @@ class _HudToggleRow extends StatelessWidget {
               fontWeight: FontWeight.w500,
             )),
         value: value,
-        activeThumbColor: colors.secondary,
-        activeTrackColor: colors.secondary.withValues(alpha: 0.28),
         inactiveThumbColor: AppColors.textSecondary,
         inactiveTrackColor: AppColors.surfaceVariant,
         onChanged: onChanged == null ? null : (next) {

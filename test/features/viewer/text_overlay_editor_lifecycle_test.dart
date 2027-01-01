@@ -6,9 +6,107 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/main.dart';
 
+import '../../helpers/viewer_test_app.dart';
+
+Future<void> _openPhoneEditor(
+  WidgetTester tester, {
+  String language = 'en',
+  double scale = 1,
+}) async {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = const Size(390, 844);
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({});
+  await tester.pumpWidget(
+    await viewerTestApp(
+      locale: Locale(language),
+      textScale: scale,
+      theme: await viewerPhoneTheme(tester),
+      home: const FractalViewerScreen(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final trigger = find.byKey(const Key('viewerTextOverlayFab'));
+  await tester.ensureVisible(trigger);
+  await tester.pumpAndSettle();
+  await tester.longPress(trigger);
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  for (final language in ['en', 'ar']) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('phone Text insets and chip gap ($language, ${scale}x)', (
+        tester,
+      ) async {
+        await _openPhoneEditor(tester, language: language, scale: scale);
+        final panel = find.byKey(const Key('viewerPanel'));
+        final bounds = tester.getRect(panel);
+        final l10n = AppLocalizations.of(tester.element(panel))!;
+        final field = find.byKey(const Key('viewerTextOverlayField'));
+        final chips = find.byType(ChoiceChip);
+        expect(chips, findsNWidgets(3));
+        for (final control in [
+          for (var i = 0; i < 3; i++) chips.at(i),
+          field,
+          find.widgetWithText(OutlinedButton, l10n.actionCancel),
+          find.widgetWithText(FilledButton, l10n.buttonSave),
+          find.text(l10n.textOverlaySubtitle),
+        ]) {
+          final rect = tester.getRect(control);
+          expect(
+            rect.left - bounds.left,
+            greaterThanOrEqualTo(11),
+            reason: '$control',
+          );
+          expect(
+            bounds.right - rect.right,
+            greaterThanOrEqualTo(11),
+            reason: '$control',
+          );
+        }
+        expect(
+          tester.getRect(field).top - tester.getRect(chips.last).bottom,
+          greaterThanOrEqualTo(8),
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  testWidgets(
+    'phone Text fits the caption and keeps the draft above the keyboard',
+    (tester) async {
+      await _openPhoneEditor(tester);
+      final panel = find.byKey(const Key('viewerPanel'));
+      final subtitle = find.text(
+        'Add a short caption over the rendered image.',
+      );
+      expect(
+        tester.getRect(panel).bottom - tester.getRect(subtitle).bottom,
+        inInclusiveRange(0, 24),
+      );
+      final field = find.byKey(const Key('viewerTextOverlayField'));
+      await tester.enterText(field, 'Draft');
+      await tester.pumpAndSettle();
+      final focus = FocusManager.instance.primaryFocus;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await tester.pumpAndSettle();
+      expect(FocusManager.instance.primaryFocus, same(focus));
+      expect(tester.testTextInput.isVisible, isTrue);
+      expect(tester.widget<TextField>(field).controller!.text, 'Draft');
+      for (final control in [field, find.text('Cancel'), find.text('Save')]) {
+        expect(control.hitTestable(), findsOneWidget);
+        expect(tester.getRect(control).bottom, lessThanOrEqualTo(544));
+      }
+    },
+  );
+
   testWidgets(
     'text overlay editor owns its controller through route dismissal',
     (tester) async {

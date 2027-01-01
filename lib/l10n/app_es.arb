@@ -2417,7 +2417,7 @@
   "exportOptionsLinkDescription": "Copia un enlace que reproduce esta vista exacta.",
   "exportOptionsImageDescription": "Genera una imagen y envíala a las apps instaladas.",
   "exportOptionsWallpaperDescription": "Establece esta vista como fondo de la pantalla de inicio o de bloqueo.",
-  "kaleidoscopeOptionsTitle": "Secciones del kaleidoscopio",
+  "kaleidoscopeOptionsTitle": "Sectores del kaleidoscopio",
   "kaleidoscopeOptionsSubtitle": "Elige el número de simetrías y el comportamiento del espejo para esta vista.",
   "kaleidoscopeWedgeCount": "Número de sectores",
   "kaleidoscopeMirrorWedges": "Reflejar sectores",

@@ -1,6 +1,7 @@
 import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -11,14 +12,114 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
+import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/toolbar_panel_harness.dart';
+import '../helpers/viewer_test_app.dart';
 
 void main() {
+  for (final (size, scale, language) in const [
+    (Size(390, 844), 1.0, 'en'),
+    (Size(360, 640), 1.0, 'en'),
+    (Size(390, 844), 2.0, 'en'),
+    (Size(390, 844), 1.0, 'ar'),
+    (Size(390, 844), 2.0, 'ar'),
+  ]) {
+    testWidgets('Random actions fit or scroll: $size ${scale}x $language', (
+      tester,
+    ) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = size;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        await viewerTestApp(
+          locale: Locale(language),
+          theme: await viewerPhoneTheme(tester),
+          home: const FractalViewerScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _revealTool(tester, 'viewerRandomFractalFab');
+      await tester.longPress(find.byKey(const Key('viewerRandomFractalFab')));
+      await tester.pumpAndSettle();
+      final panel = find.byKey(const Key('viewerPanel'));
+      final body = find.descendant(
+        of: panel,
+        matching: find.byType(SingleChildScrollView),
+      );
+      final l10n = AppLocalizations.of(tester.element(panel))!;
+      void checkIntro(String subtitle, Finder firstRow) {
+        final bounds = tester.getRect(panel);
+        final text = find.text(subtitle);
+        final paragraph = tester.renderObject<RenderParagraph>(text);
+        expect(paragraph.textAlign, TextAlign.start);
+        expect(
+          paragraph.textDirection,
+          language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        );
+        final intro = tester.getRect(text);
+        expect(intro.left - bounds.left, closeTo(12, 1));
+        expect(bounds.right - intro.right, closeTo(12, 1));
+        expect(
+          tester.getRect(firstRow).top - intro.bottom,
+          greaterThanOrEqualTo(8),
+        );
+      }
+
+      checkIntro(
+        l10n.randomOptionsSubtitle,
+        find.byKey(const Key('randomOption_fractal')),
+      );
+      final fits = size.height == 844 && scale == 1 && language == 'en';
+      expect(
+        tester.getSize(panel).height,
+        lessThanOrEqualTo((size.height - 16) / 2),
+      );
+      for (final name in ['fractal', 'params', 'colors', 'categories']) {
+        final action = find.byKey(ValueKey('randomOption_$name'));
+        if (!fits) {
+          await tester.ensureVisible(action);
+          await tester.pumpAndSettle();
+        }
+        final bounds = tester.getRect(action);
+        expect(tester.getRect(body).intersect(bounds), bounds, reason: name);
+        expect(action.hitTestable(), findsOneWidget);
+      }
+      final last = find.byKey(const Key('randomOption_categories'));
+      if (fits) {
+        await tester.tap(find.byTooltip('Expand'));
+        await tester.pumpAndSettle();
+        expect(
+          tester.getRect(panel).bottom - tester.getRect(last).bottom,
+          inInclusiveRange(0, 24),
+        );
+      }
+      await tester.tap(last);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.randomCategoriesTitle), findsOneWidget);
+      checkIntro(
+        l10n.randomCategoriesSubtitle,
+        find.byType(CheckboxListTile).first,
+      );
+      if (fits) {
+        expect(tester.getSize(panel).height, (size.height - 16) / 2);
+        final category = find.byType(CheckboxListTile).last;
+        await tester.ensureVisible(category);
+        await tester.pumpAndSettle();
+        expect(category.hitTestable(), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('long-pressing Mix offers category selection', (tester) async {
     var categories = 0;
     await _pumpHarness(tester, onRandomCategories: () => categories++);
@@ -131,7 +232,7 @@ void main() {
     await tester.longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Kaleidoscope sections'), findsOneWidget);
+    expect(find.text('Kaleidoscope wedges'), findsOneWidget);
     expect(find.text('Wedge count'), findsOneWidget);
     expect(
       find.text('Reflect each wedge for sharper radial symmetry.'),
@@ -144,6 +245,37 @@ void main() {
 
     expect(selectedSectors, 12);
   });
+
+  for (final (locale, title) in const [
+    (Locale('en'), 'Kaleidoscope wedges'),
+    (Locale('es'), 'Sectores del kaleidoscopio'),
+    (Locale('pt', 'BR'), 'Setores do caleidoscópio'),
+    (Locale('de'), 'Kaleidoskopsektoren'),
+  ]) {
+    testWidgets('kaleidoscope title fits at 360×800 in $locale', (
+      tester,
+    ) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+      await _pumpHarness(
+        tester,
+        locale: locale,
+        theme: await viewerPhoneTheme(tester),
+      );
+      await _revealTool(tester, 'viewerKaleidoscopeFab');
+      await tester.longPress(find.byKey(const Key('viewerKaleidoscopeFab')));
+      await tester.pumpAndSettle();
+
+      final header = find.text(title);
+      expect(header, findsOneWidget);
+      expect(
+        tester.renderObject<RenderParagraph>(header).didExceedMaxLines,
+        isFalse,
+      );
+    });
+  }
 
   testWidgets('kaleidoscope panel offers every reachable sector count', (
     tester,
@@ -185,6 +317,41 @@ void main() {
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
     }
+  });
+
+  testWidgets('Kaleidoscope uses primary and keeps selected wedges bold', (
+    tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+    await _pumpHarness(tester, kaleidoscopeEnabled: true, theme: AppTheme.dark);
+    await _revealTool(tester, 'viewerKaleidoscopeFab');
+    await tester.longPress(find.byKey(const Key('viewerKaleidoscopeFab')));
+    await tester.pumpAndSettle();
+    final selected = tester
+        .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+        .where((chip) => chip.selected);
+    expect(selected, hasLength(2));
+    for (final chip in selected) {
+      final context = tester.element(find.byWidget(chip));
+      expect(
+        chip.selectedColor ?? ChipTheme.of(context).selectedColor,
+        AppColors.primary.withValues(alpha: 0.2),
+      );
+      expect(
+        chip.labelStyle?.color ??
+            ChipTheme.of(context).secondaryLabelStyle!.color,
+        AppColors.primaryLight,
+      );
+    }
+    final wedge = tester.renderObject<RenderParagraph>(find.text('8'));
+    expect(wedge.text.style!.fontWeight, FontWeight.bold);
+    expect(
+      SliderTheme.of(tester.element(find.byType(Slider))).activeTrackColor,
+      AppColors.primary,
+    );
   });
 
   const insets = FakeViewPadding(top: 49, bottom: 48);
@@ -422,12 +589,12 @@ void main() {
     await tester.longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Secciones del kaleidoscopio'), findsOneWidget);
+    expect(find.text('Sectores del kaleidoscopio'), findsOneWidget);
     expect(find.text('Número de sectores'), findsOneWidget);
     expect(find.text('Reflejar sectores'), findsOneWidget);
     expect(find.text('Alternado'), findsOneWidget);
     expect(find.text('Ninguno'), findsOneWidget);
-    expect(find.text('Kaleidoscope sections'), findsNothing);
+    expect(find.text('Kaleidoscope wedges'), findsNothing);
     expect(find.text('Wedge count'), findsNothing);
   });
 }

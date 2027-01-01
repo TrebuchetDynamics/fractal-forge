@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 
 import '../helpers/fractal_controller_widget_harness.dart';
@@ -20,6 +21,84 @@ void main() {
 
     Widget buildTestWidget() =>
         harness.wrapScaffold(const FractalControlsHud());
+
+    testWidgets('phone Controls use primary for chips and switches', (
+      tester,
+    ) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(390, 844);
+      addTearDown(tester.view.reset);
+      harness.controller.selectModule(harness.registry.byId('ulam_spiral'));
+      await tester.pumpWidget(
+        harness.wrapScaffold(const FractalControlsHud(), theme: AppTheme.dark),
+      );
+      await tester.pumpAndSettle();
+      final label = tester.element(find.text('Primes'));
+      final chip = label.findAncestorWidgetOfExactType<ChoiceChip>()!;
+      expect(chip.selected, isTrue);
+      expect(
+        chip.selectedColor ?? ChipTheme.of(label).selectedColor,
+        AppColors.primary.withValues(alpha: 0.2),
+      );
+      expect(DefaultTextStyle.of(label).style.color, AppColors.primaryLight);
+      expect(
+        chip.checkmarkColor ?? ChipTheme.of(label).checkmarkColor,
+        AppColors.primaryLight,
+      );
+      await tester.tap(find.text('Kaleidoscope'));
+      await tester.pumpAndSettle();
+      final toggle = tester.widget<Switch>(find.byType(Switch));
+      expect(toggle.value, isTrue);
+      expect(
+        toggle.activeThumbColor ??
+            AppTheme.dark.switchTheme.thumbColor!.resolve({
+              WidgetState.selected,
+            }),
+        AppColors.primary,
+      );
+      expect(
+        toggle.activeTrackColor ??
+            AppTheme.dark.switchTheme.trackColor!.resolve({
+              WidgetState.selected,
+            }),
+        AppColors.primary.withValues(alpha: 0.4),
+      );
+    });
+
+    testWidgets(
+      'Lorenz parameter and rotation sliders share the primary track',
+      (tester) async {
+        tester.view
+          ..devicePixelRatio = 1
+          ..physicalSize = const Size(390, 844);
+        addTearDown(tester.view.reset);
+        harness.controller.selectModule(harness.registry.byId('lorenz_3d'));
+        await tester.pumpWidget(
+          harness.wrapScaffold(
+            const FractalControlsHud(),
+            theme: AppTheme.dark,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final sliders = find.byType(Slider);
+        expect(sliders, findsNWidgets(3));
+        for (final rotation in sliders.evaluate()) {
+          expect(SliderTheme.of(rotation).activeTrackColor, AppColors.primary);
+        }
+        await tester.tap(find.text('Trace length'));
+        await tester.pumpAndSettle();
+        expect(sliders, findsOneWidget);
+        expect(
+          SliderTheme.of(tester.element(sliders)).activeTrackColor,
+          AppColors.primary,
+        );
+        expect(
+          tester.widget<Text>(find.text('64')).style!.color,
+          AppColors.textPrimary,
+        );
+      },
+    );
 
     testWidgets('phone selection leaves one slider and reopens current values',
         (tester) async {
@@ -228,7 +307,7 @@ void main() {
       // Toggle on - sectors and rotation sliders should appear
       await tester.tap(find.text('Kaleidoscope'));
       await tester.pumpAndSettle();
-      expect(find.text('Sectors'), findsOneWidget);
+      expect(find.text('Wedges'), findsOneWidget);
       expect(find.text('Rotation'), findsOneWidget);
     });
 
@@ -258,7 +337,7 @@ void main() {
             await tester.ensureVisible(find.text('Kaleidoscope'));
             await tester.tap(find.text('Kaleidoscope'));
             await tester.pumpAndSettle();
-            expect(find.text('Sectors'), findsOneWidget);
+            expect(find.text('Wedges'), findsOneWidget);
           },
           reason: 'expanded at $scale x',
         );
@@ -374,7 +453,7 @@ void main() {
       );
       for (final label in const [
         'Iterations',
-        'Kaleidoscope sectors',
+        'Kaleidoscope wedges',
         'Kaleidoscope rotation',
       ]) {
         expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);
@@ -392,7 +471,7 @@ void main() {
 
       final sectorsSlider = find.descendant(
         of: find.byWidgetPredicate(
-          (w) => w is Semantics && w.properties.label == 'Kaleidoscope sectors',
+          (w) => w is Semantics && w.properties.label == 'Kaleidoscope wedges',
         ),
         matching: find.byType(Slider),
       );

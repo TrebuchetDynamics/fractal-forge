@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/fourier/widgets/fourier_settings_sheet.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,12 +76,17 @@ void main() {
 
   testWidgets('settings expose finite-analysis controls and lab disclaimer',
       (tester) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
     var display = FourierDisplayMode.split;
     var resolution = FourierResolution.auto;
     var openedLab = false;
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: AppTheme.dark,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -116,6 +122,15 @@ void main() {
     await tester.tap(find.text('256'));
     await tester.pump();
     expect(resolution, FourierResolution.pixels256);
+    await tester.pumpAndSettle();
+    for (final name in ['Spectrum', '256']) {
+      final label = tester.element(find.text(name));
+      expect(
+        label.findAncestorWidgetOfExactType<Material>()!.color,
+        AppColors.primary.withValues(alpha: 0.2),
+      );
+      expect(DefaultTextStyle.of(label).style.color, AppColors.primaryLight);
+    }
 
     final openLab = find.text('Open Fractal Uncertainty Lab');
     await tester.ensureVisible(openLab);

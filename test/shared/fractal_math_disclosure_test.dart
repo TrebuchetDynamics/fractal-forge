@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 
@@ -24,6 +25,34 @@ void main() {
       );
 
   final formulaFinder = find.byKey(const Key('currentMathematicalFormula'));
+
+  testWidgets(
+    'formula meets AA on the glass Controls panel over black and white',
+    (tester) async {
+      await tester.pumpWidget(
+        harness.wrapScaffold(const FractalControlsHud(), theme: AppTheme.dark),
+      );
+      await tester.pumpAndSettle();
+      final panel = tester
+          .widget<Material>(find.byKey(const ValueKey('controlsHudSurface')))
+          .color!;
+      final ink = tester.widget<Text>(formulaFinder).style!.color!;
+      expect(panel.a, lessThan(1));
+      for (final canvas in [Colors.white, Colors.black]) {
+        final background = Color.alphaBlend(panel, canvas);
+        final fg = Color.alphaBlend(ink, background).computeLuminance();
+        final bg = background.computeLuminance();
+        expect((fg + .05) / (bg + .05), greaterThanOrEqualTo(4.5));
+      }
+      final material = tester
+          .element(formulaFinder)
+          .findAncestorWidgetOfExactType<Material>()!;
+      expect(material.color, Colors.transparent);
+      final tile = tester.widget<ExpansionTile>(find.byType(ExpansionTile));
+      expect(tile.backgroundColor, Colors.transparent);
+      expect(tile.collapsedBackgroundColor, Colors.transparent);
+    },
+  );
 
   for (final language in ['en', 'es']) {
     final spanish = language == 'es';

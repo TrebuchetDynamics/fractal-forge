@@ -138,7 +138,7 @@ class GpuHealthProbe {
         _precisionAnchored == (controller.view.deepAnchor != null) &&
         _precisionVariationCache == controller.params['variation'] &&
         _precisionPowerCache ==
-            ((controller.params['power'] as num?)?.toDouble() ?? 2)) {
+            (controller.params['power'] as num?)?.toDouble()) {
       return cached;
     }
     return _precisionLadderPolicy.decide(
@@ -147,7 +147,7 @@ class GpuHealthProbe {
       zoom: controller.view.zoom,
       anchored: controller.view.deepAnchor != null,
       shortSidePixels: _shortSidePixels,
-      power: (controller.params['power'] as num?)?.toDouble() ?? 2,
+      power: (controller.params['power'] as num?)?.toDouble(),
       variation: controller.params['variation'],
     );
   }
@@ -173,11 +173,10 @@ class GpuHealthProbe {
       zoom: controller.view.zoom,
       anchored: controller.view.deepAnchor != null,
       shortSidePixels: _shortSidePixels,
-      power: (controller.params['power'] as num?)?.toDouble() ?? 2,
+      power: (controller.params['power'] as num?)?.toDouble(),
       variation: controller.params['variation'],
     );
-    _precisionPowerCache =
-        (controller.params['power'] as num?)?.toDouble() ?? 2;
+    _precisionPowerCache = (controller.params['power'] as num?)?.toDouble();
     _precisionAnchored = controller.view.deepAnchor != null;
     _precisionVariationCache = controller.params['variation'];
     _precisionDecisionCache = decision;

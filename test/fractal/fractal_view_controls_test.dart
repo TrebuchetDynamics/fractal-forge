@@ -622,7 +622,7 @@ void main() {
   testWidgets('kaleidoscope options use the anchored panel', (tester) async {
     await _pumpControls(tester, isExporting: false);
     await _tapTool(tester, 'viewerKaleidoscopeFab', secondary: true);
-    expect(find.text('Kaleidoscope sections'), findsOneWidget);
+    expect(find.text('Kaleidoscope wedges'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsNothing);
@@ -901,7 +901,7 @@ void main() {
                   'Randomize parameters. Long press for controls',
               'viewerPaletteButton':
                   'Randomize palette. Long press for palette settings',
-              'viewerRandomFractalFab': 'Random Fractal',
+              'viewerRandomFractalFab': 'Random fractal',
             }
           : const {
               'viewerPreviousFractalButton': 'Deshacer',

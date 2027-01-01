@@ -6,10 +6,12 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/overflow_guard.dart';
@@ -52,6 +54,59 @@ void main() {
       );
     }
 
+    testWidgets('desktop header Tab order and favorite focus ring', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        await viewerTestApp(
+          controller: controller,
+          theme: AppTheme.dark,
+          extraProviders: [
+            ChangeNotifierProvider(create: (_) => CatalogFavoritesStore()),
+          ],
+          home: const Scaffold(),
+        ),
+      );
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  const FractalViewerScreen(restoreViewerSession: false),
+            ),
+          );
+      await tester.pumpAndSettle();
+      final menu = find.byKey(const Key('viewerBackToCatalogButton'));
+      tester.widget<AppToolButton>(menu).focusNode!.requestFocus();
+      await tester.pumpAndSettle();
+      for (final key in [
+        'viewerTitleChip',
+        'viewerFavoriteButton',
+        'viewerEditParametersAction',
+        'viewerReportFractalFab',
+        'viewerSaveShareButton',
+      ]) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        final button = find.byKey(Key(key));
+        final icon = find.descendant(of: button, matching: find.byType(Icon));
+        expect(Focus.of(tester.element(icon)).hasFocus, isTrue, reason: key);
+        if (key == 'viewerFavoriteButton') {
+          final surface = tester.widget<Material>(
+            find.descendant(of: button, matching: find.byType(Material)),
+          );
+          expect(
+            (surface.shape! as CircleBorder).side.color,
+            HighContrastColors.focusIndicator,
+          );
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          await tester.pumpAndSettle();
+          expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+        }
+      }
+      await disposeAccessibilityTestWidget(tester);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
     testWidgets('meets Android tap target guideline', (tester) async {
       await tester.pumpWidget(await buildApp());
       await expectMeetsAccessibilityGuideline(
@@ -84,7 +139,7 @@ void main() {
         'viewerControlsButton': 'Randomize parameters. Long press for controls',
         'viewerPaletteButton':
             'Randomize palette. Long press for palette settings',
-        'viewerRandomFractalFab': 'Random Fractal',
+        'viewerRandomFractalFab': 'Random fractal',
         'viewerSaveShareButton': 'Share. Long press to save image',
         'viewerFullscreenButton': 'Fullscreen view',
         'viewerKaleidoscopeFab': 'Kaleidoscope',

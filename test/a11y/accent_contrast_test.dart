@@ -3,7 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/fractal_controller_widget_harness.dart';
 
 /// WCAG relative luminance.
 double _luminance(Color c) {
@@ -124,6 +127,119 @@ void main() {
       expect(ratio, greaterThanOrEqualTo(3.0));
       expect(ratio, lessThan(aa));
     });
+  });
+
+  for (final (name, theme, accent) in [
+    ('dark', AppTheme.dark, AppColors.primaryLight),
+    ('OLED', AppTheme.oled, OledColors.primaryLight),
+    ('High Contrast', AppTheme.highContrast, null),
+  ]) {
+    final surface = theme.colorScheme.surface;
+    void check(Color foreground, Color? fill) {
+      final background = Color.alphaBlend(fill ?? Colors.transparent, surface);
+      expect(
+        contrastRatio(foreground, background),
+        greaterThanOrEqualTo(4.5),
+        reason: '$foreground on $background',
+      );
+    }
+
+    testWidgets('$name choice chip labels and check clear AA', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          home: Material(
+            color: surface,
+            child: Row(
+              children: [
+                for (final selected in [true, false])
+                  ChoiceChip(
+                    label: Text('$selected'),
+                    selected: selected,
+                    onSelected: (_) {},
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+      for (final selected in [true, false]) {
+        final label = tester.element(find.text('$selected'));
+        final ink = label.findAncestorWidgetOfExactType<Ink>()!;
+        final fill = (ink.decoration! as ShapeDecoration).color;
+        final text = DefaultTextStyle.of(label).style.color!;
+        check(text, fill);
+        if (selected) {
+          final chip = label.findAncestorWidgetOfExactType<RawChip>()!;
+          final mark =
+              chip.checkmarkColor ??
+              ChipTheme.of(label).checkmarkColor ??
+              chip.defaultProperties!.checkmarkColor!;
+          check(mark, fill);
+          if (accent != null) {
+            expect(text, accent);
+            expect(mark, accent);
+          }
+        }
+      }
+    });
+
+    testWidgets('$name segment labels and check clear AA', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          home: Material(
+            color: surface,
+            child: Center(
+              child: SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(value: 1, label: Text('One')),
+                  ButtonSegment(value: 2, label: Text('Two')),
+                ],
+                selected: const {1},
+                onSelectionChanged: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      for (final name in ['One', 'Two']) {
+        final label = tester.element(find.text(name));
+        final fill = label.findAncestorWidgetOfExactType<Material>()!.color;
+        final text = DefaultTextStyle.of(label).style.color!;
+        check(text, fill);
+        if (name == 'One') {
+          final mark = IconTheme.of(
+            tester.element(find.byIcon(Icons.check)),
+          ).color!;
+          check(mark, fill);
+          if (accent != null) {
+            expect(fill, theme.colorScheme.primary.withValues(alpha: 0.2));
+            expect(text, accent);
+            expect(mark, accent);
+          }
+        } else {
+          expect(text, theme.colorScheme.onSurface);
+          expect(fill?.a ?? 0, 0);
+        }
+      }
+    });
+  }
+
+  testWidgets('High Contrast Controls slider value clears AA', (tester) async {
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    harness.controller.updateParam('iterations', 420);
+    final theme = AppTheme.highContrast;
+    await tester.pumpWidget(
+      harness.wrapScaffold(const FractalControlsHud(), theme: theme),
+    );
+    final value = tester.widget<Text>(find.text('420')).style!.color!;
+    expect(value, theme.colorScheme.onSurface);
+    expect(
+      contrastRatio(value, theme.colorScheme.surface),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 
   // The status colours are light enough that the theme's snack bar text is

@@ -180,6 +180,47 @@ void main() {
     }
   });
 
+  testWidgets('Tab follows wrapped path choices and Space selects', (
+    tester,
+  ) async {
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    harness.controller.selectModule(harness.registry.byId('epicycles'));
+    await tester.binding.setSurfaceSize(phone);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      harness.wrapScaffold(const FractalControlsHud(), theme: AppTheme.dark),
+    );
+    await tester.pumpAndSettle();
+
+    final chips = find.byType(ChoiceChip);
+    expect(
+      tester.getTopLeft(chips.last).dy,
+      greaterThan(tester.getTopLeft(chips.first).dy),
+    );
+    final labels = <String?>[];
+    for (var i = 0; i < 20 && labels.length < 5; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      final focus = FocusManager.instance.primaryFocus!.context!;
+      final chip = focus.findAncestorWidgetOfExactType<ChoiceChip>();
+      // Skip header and formula actions only before the first chip.
+      if (labels.isEmpty && chip == null) continue;
+      labels.add((chip!.label as Text).data);
+    }
+    expect(labels, [
+      'Star',
+      'Square',
+      'Koch snowflake',
+      'Hilbert loop',
+      'Custom path',
+    ]);
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pumpAndSettle();
+    expect(harness.controller.params['path'], 4);
+    expect(tester.widget<ChoiceChip>(chips.last).selected, isTrue);
+  });
+
   testWidgets('live HUD preserves extra-enum option subsets', (tester) async {
     final harness = FractalControllerWidgetHarness();
     addTearDown(harness.dispose);

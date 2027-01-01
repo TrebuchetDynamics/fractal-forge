@@ -88,7 +88,7 @@ class LooperPoint {
         moduleId: module.id,
         dimension: module.dimension,
         zoom: view.zoom,
-        power: (params['power'] as num?)?.toDouble() ?? 2,
+        power: (params['power'] as num?)?.toDouble(),
         variation: params['variation'],
       );
 

@@ -25,13 +25,47 @@ const _kFormulaMultibrot4 = 7;
 const _kFormulaMultibrot5 = 8;
 const _kFormulaPhoenix = 9; // p = uExtra0
 const _kFormulaMandelbrotProcedural = 10;
+const _kFormulaMultibrot = 11; // degree = uExtra0
 
 /// GPU and reference iteration limit (matches MAX_ITERS in the shader).
 const kPerturbationMaxIterations = 10000;
 const kMandelbrotPerturbationLowerZoom = 1e10;
 
+/// Opening powers in the signed-power builder (6–12) and locked shared
+/// catalog (13–20). Never infer eligibility from a module name or shader.
+const multibrotOpeningDegrees = {
+  'multibrot6': 6,
+  'multibrot7': 7,
+  'multibrot8': 8,
+  'multibrot9': 9,
+  'multibrot10': 10,
+  'multibrot11': 11,
+  'multibrot12': 12,
+  'f0088_multibrot_z_13': 13,
+  'f0089_multibrot_z_14': 14,
+  'f0090_multibrot_z_15': 15,
+  'f0091_multibrot_z_16': 16,
+  'f0092_multibrot_z_17': 17,
+  'f0093_multibrot_z_18': 18,
+  'f0094_multibrot_z_19': 19,
+  'f0095_multibrot_z_20': 20,
+};
+
+/// The actual integer recurrence, or null for an unsupported ID or power.
+int? multibrotDegree(String id, Object? power) {
+  final opening = multibrotOpeningDegrees[id];
+  if (opening == null || opening >= 13 || power == null) return opening;
+  if (power is! num ||
+      !power.isFinite ||
+      power < 6 ||
+      power > 20 ||
+      power != power.truncate())
+    return null;
+  return power.toInt();
+}
+
 /// Supported fractal IDs for generic escape-time perturbation.
-const Set<String> kPerturbableEscapeTimeIds = {
+final kPerturbableEscapeTimeIds = Set<String>.unmodifiable({
   'mandelbrot',
   'burning_ship',
   'buffalo',
@@ -41,7 +75,8 @@ const Set<String> kPerturbableEscapeTimeIds = {
   'multibrot3',
   'multibrot4',
   'multibrot5',
-};
+  ...multibrotOpeningDegrees.keys,
+});
 
 /// Deep-zoom perturbation spec for a Julia-variant catalog ID.
 ///
@@ -130,6 +165,7 @@ const Map<String, JuliaVariantSpec> kJuliaVariantSpecs = {
 
 /// Maps a fractal module ID to its perturbation formula integer.
 int formulaForId(String id) {
+  if (multibrotOpeningDegrees.containsKey(id)) return _kFormulaMultibrot;
   switch (id) {
     case 'mandelbrot':
       return _kFormulaMandelbrot;
@@ -168,12 +204,13 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
     throw ArgumentError.value(id, 'id', 'Unsupported perturbation formula');
   }
   final orbits = _PerturbOrbits(
-    id,
+    standardModule.id,
     variant,
     standardModule.defaultPreset.params,
   );
   final parameters = standardModule.parameters;
-  if (standardModule.id == 'mandelbrot') {
+  if (standardModule.id == 'mandelbrot' ||
+      multibrotOpeningDegrees.containsKey(id)) {
     return EscapeTimePerturbModule._(standardModule, orbits, parameters);
   }
   return EscapeTimePerturbModule._(standardModule, orbits, [
@@ -187,6 +224,10 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
 
 /// A perturbation module owns its reference independently of other viewers.
 final class EscapeTimePerturbModule extends FractalModule {
+  /// Shared program for the perturbation rung of the precision ladder.
+  static const shaderPath =
+      'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
+
   final _PerturbOrbits _orbits;
 
   EscapeTimePerturbModule._(
@@ -198,8 +239,7 @@ final class EscapeTimePerturbModule extends FractalModule {
         displayName: standard.displayName,
         dimension: standard.dimension,
         animationCapability: standard.animationCapability,
-        shaderAsset:
-            'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
+        shaderAsset: shaderPath,
         parameters: parameters,
         defaultPreset: standard.defaultPreset,
         builtInPresets: standard.builtInPresets,
@@ -219,6 +259,7 @@ typedef _OrbitParams = ({
   int iterations,
   double bailout,
   double p,
+  int? degree,
   double? cr,
   double? ci,
 });
@@ -273,8 +314,9 @@ final class _OrbitReference {
 }
 
 final class _PerturbOrbits extends ChangeNotifier {
-  final String id;
+  final String moduleId;
   final JuliaVariantSpec? variant;
+  String get id => variant?.baseId ?? moduleId;
   _OrbitReference? _reference;
   _OrbitReference? _provisional;
   Future<void>? _pending;
@@ -282,11 +324,21 @@ final class _PerturbOrbits extends ChangeNotifier {
   _OrbitRequest? _latest;
 
   final Map<String, Object> defaults;
-  _PerturbOrbits(this.id, this.variant, this.defaults);
+  _PerturbOrbits(this.moduleId, this.variant, this.defaults);
 
   _OrbitRequest request(FractalRenderState state) {
     final variant = this.variant;
     final zoom = state.view.zoom;
+    final opening = multibrotOpeningDegrees[id];
+    final locked = opening != null && opening >= 13;
+    final degree = multibrotDegree(id, state.params['power']);
+    if (opening != null && degree == null) {
+      throw ArgumentError.value(
+        state.params['power'],
+        'power',
+        'Expected an integer from 6 to 20',
+      );
+    }
     // Start at the DF2 shader's actual 500-iteration limit, then grow with
     // magnification. Otherwise an orbit that escapes just after 500 steps
     // changes from interior to exterior at the shader switch alone.
@@ -306,11 +358,18 @@ final class _PerturbOrbits extends ChangeNotifier {
       center: uprightShip ? center.conjugate : center,
       zoom: zoom,
       params: (
-        iterations: readDouble(
-          state.params,
-          'iterations',
-          160,
-        ).clamp(4, maxIterations).toInt(),
+        degree: degree,
+        iterations: degree == null
+            ? readDouble(
+                state.params,
+                'iterations',
+                160,
+              ).clamp(4, maxIterations).toInt()
+            : readDouble(
+                state.params,
+                'iterations',
+                locked ? 180 : readDouble(defaults, 'iterations', 200),
+              ).clamp(locked ? 20 : 4, 320).toInt(),
         bailout: readDouble(state.params, 'bailout', 4.0),
         p: phoenix ? control('phoenixP') : 0,
         cr: phoenix
@@ -362,6 +421,7 @@ final class _PerturbOrbits extends ChangeNotifier {
         'multibrot5' => DeepOrbitFormula.multibrot5,
         'phoenix' => DeepOrbitFormula.phoenix,
         'mandelbrot' => DeepOrbitFormula.mandelbrot,
+        _ when params.degree != null => DeepOrbitFormula.multibrot,
         _ => throw ArgumentError.value(id, 'id'),
       };
       final julia = params.cr != null; // Phoenix also starts at the pixel.
@@ -380,6 +440,7 @@ final class _PerturbOrbits extends ChangeNotifier {
             formula: formula,
             bailout: params.bailout,
             phoenixP: params.p,
+            degree: params.degree,
           );
       final samples = await Future.wait([
         sample(julia ? center : null),
@@ -500,13 +561,19 @@ final class _PerturbOrbits extends ChangeNotifier {
       (procedural ? _kFormulaMandelbrotProcedural : formulaForId(id))
           .toDouble(),
     );
-    shader.setFloat(10, params.p); // uExtra0
+    shader.setFloat(10, params.degree?.toDouble() ?? params.p); // uExtra0
     shader.setFloat(
       11,
       readDouble(state.params, 'colorCycleSpeed', 0),
     ); // uExtra1
-    // uExtra2: parameter plane, fixed c with LUT, fixed c with Julia palette.
-    shader.setFloat(12, binary64Opening ? 2 : (params.cr != null ? 1 : 0));
+    // uExtra2: distinguish core Julia from other fixed-c modules sharing
+    // the same quadratic recurrence. This does not change the seed grid.
+    shader.setFloat(12, switch (moduleId) {
+      'julia' => 3,
+      _ when binary64Opening => 2,
+      _ when params.cr != null => 1,
+      _ => 0,
+    });
     shader.setFloat(13, current.length.toDouble()); // uOrbitLength
     shader.setFloat(
       14,
@@ -551,6 +618,7 @@ Float32List _provisionalOrbit(
       cx: cx,
       cy: cy,
       phoenixP: params.p,
+      degree: params.degree,
     );
     (prevX, prevY) = (x, y);
     (x, y) = next;
@@ -694,7 +762,16 @@ PerturbOrbitResult computeEscapeTimePerturbOrbitBytes({
   required double cx,
   required double cy,
   double phoenixP = 0.0,
+  int? degree,
 }) {
+  final power = degree ?? multibrotOpeningDegrees[moduleId];
+  if (power != null) {
+    var x = zr, y = zi;
+    for (var n = 1; n < power; n++) {
+      (x, y) = (x * zr - y * zi, x * zi + y * zr);
+    }
+    return (x + cx, y + cy);
+  }
   switch (moduleId) {
     case 'burning_ship':
       // Z(n+1) = (|Re(z)| + i|Im(z)|)^2 + c

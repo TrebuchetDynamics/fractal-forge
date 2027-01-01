@@ -8,6 +8,33 @@ const _formula = DeepOrbitFormula.mandelbrot;
 
 void main() {
   test(
+    'high Multibrot degrees floor the complete complex polynomial once',
+    () async {
+      final c = DeepPoint.parse('0.75', '-0.625', bits: 3);
+      final points = <(double, double)>{};
+      var x = c.mx, y = c.my;
+      for (var degree = 2; degree <= 20; degree++) {
+        (x, y) = (x * c.mx - y * c.my, x * c.my + y * c.mx);
+        if (degree < 6) continue;
+        final orbit = await computeDeepReferenceOrbit(
+          c: c,
+          maxIterations: 2,
+          formula: DeepOrbitFormula.multibrot,
+          degree: degree,
+        );
+        final shift = (degree - 1) * c.bits;
+        final z2 = (orbit.zs[4], orbit.zs[5]);
+        expect(z2, (
+          (c.mx + (x >> shift)).toDouble() / 8,
+          (c.my + (y >> shift)).toDouble() / 8,
+        ));
+        if ([6, 12, 13, 19, 20].contains(degree)) points.add(z2);
+      }
+      expect(points, hasLength(5));
+    },
+  );
+
+  test(
     'fold inputs keep a signed subpixel distance from the diagonal',
     () async {
       for (final formula in [

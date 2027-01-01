@@ -7,6 +7,34 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const policy = PrecisionLadderPolicy();
 
+  test('Julia switches GPU paths at the physical pixel cutoff, not CPU', () {
+    for (final (side, cutoff) in [(1280.0, 6553.6), (1024.0, 8192.0)]) {
+      final ladder = PrecisionLadderHysteresis();
+      for (final zoom in [
+        6670.600121549806,
+        cutoff - 1,
+        cutoff,
+        cutoff + 1,
+        cutoff,
+        cutoff - 1,
+      ]) {
+        final decision = ladder.update(
+          moduleId: 'julia',
+          dimension: FractalDimension.twoD,
+          shortSidePixels: side,
+          zoom: zoom,
+        );
+        expect(
+          decision.renderPath,
+          zoom < cutoff
+              ? PrecisionLadderRenderPath.gpuFloat
+              : PrecisionLadderRenderPath.gpuPerturbation,
+          reason: 'short side $side, zoom $zoom',
+        );
+      }
+    }
+  });
+
   test(
     'anchored navigation stays on perturbation at the inclusive ceiling',
     () {
@@ -40,13 +68,48 @@ void main() {
     },
   );
 
+  test('positive integer Multibrot powers only, without rounding', () {
+    bool uses(String id, [double? power]) => policy
+        .decide(
+          moduleId: id,
+          dimension: FractalDimension.twoD,
+          zoom: 1e60,
+          anchored: true,
+          power: power,
+        )
+        .usesPerturbationGpu;
+    expect(uses('multibrot8'), isTrue);
+    for (final degree in [6.0, 7.0, 12.0, 13.0, 19.0, 20.0]) {
+      expect(uses('multibrot6', degree), isTrue);
+    }
+    for (final invalid in [
+      -6.0,
+      5.0,
+      6.999999999999999,
+      7.000000000000001,
+      7.05,
+      21.0,
+    ]) {
+      expect(uses('multibrot6', invalid), isFalse);
+      expect(uses('f0094_multibrot_z_19', invalid), isTrue);
+    }
+    for (final id in [
+      'multibrot_15',
+      'multibrot_25',
+      'f0105_inverse_multibrot_d_5',
+    ]) {
+      expect(uses(id, 6), isFalse);
+    }
+  });
+
   test('registered presets route anchored frames to the inclusive ceiling', () {
     final registry = ModuleRegistry();
     for (final id in [
       ...kPerturbableEscapeTimeIds,
       ...kJuliaVariantSpecs.keys,
     ]) {
-      final params = registry.byId(id).defaultPreset.params;
+      final module = registry.byId(id);
+      final params = module.defaultPreset.params;
       final power = (params['power'] as num?)?.toDouble() ?? 2;
       expect(
         policy.gpuRenderableCeilingZoom(id, anchored: true, power: power),
@@ -68,17 +131,18 @@ void main() {
           reason: id,
         );
         if (params.containsKey('power')) {
+          final control = module.parameters.singleWhere((p) => p.id == 'power');
           expect(
             policy
                 .decide(
                   moduleId: id,
                   dimension: FractalDimension.twoD,
                   zoom: zoom,
-                  power: 6,
+                  power: 7.05,
                   anchored: true,
                 )
                 .usesPerturbationGpu,
-            isFalse,
+            control.min == control.max,
             reason: id,
           );
         }

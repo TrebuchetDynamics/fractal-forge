@@ -284,6 +284,36 @@ void main() {
     },
   );
 
+  test('sharing a clamped Multibrot view preserves noninteger powers', () {
+    final view = FractalViewState(
+      pan: Vector2.zero(),
+      zoom: 1e12,
+      rotation: Vector3.zero(),
+    );
+    for (final power in [
+      5.999999999999999,
+      6.000000000000001,
+      7.000000000000001,
+    ]) {
+      final params = {'power': power};
+      for (final uri in [
+        legacy.DeepLinkService.buildUri(
+          moduleId: 'multibrot6',
+          params: params,
+          view: view,
+        ),
+        legacy.DeepLinkService.buildWebUri(
+          moduleId: 'multibrot6',
+          params: params,
+          view: view,
+        ),
+      ]) {
+        final link = legacy.DeepLinkService.parseIncomingLink(uri.toString())!;
+        expect(link.toParams()['power'], power, reason: '$uri');
+      }
+    }
+  });
+
   test('new deep payloads require a valid grid and eligible camera', () {
     const base = 'fractalforge://view?type=mandelbrot&zoom=1e15&dz=1e60'
         '&db=320&dx=-75e-2&dy=0e0';
@@ -303,6 +333,8 @@ void main() {
       base.replaceFirst('mandelbrot', 'tricorn&power=3'),
       base.replaceFirst('mandelbrot', 'multibrot5&power=4'),
       base.replaceFirst('mandelbrot', 'multibrot4&power=bad'),
+      base.replaceFirst('mandelbrot', 'multibrot6&power=7.05'),
+      base.replaceFirst('mandelbrot', 'multibrot6&power=20.000000000000004'),
       base.replaceFirst('mandelbrot', 'burning_ship&power=3'),
       '$base&dx=0e0',
     ]) {

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
@@ -80,6 +81,78 @@ Future<void> expectFamilyFrame(DeepBoundary fixture, double zoom) =>
       juliaConstant: fixture.seed,
       phoenixP: fixture.memory,
     );
+
+/// Check the opening controls against independent deep frames, and compare
+/// the shallow opening and relief palettes with the standalone renderer.
+Future<void> expectMultibrotFrames(String id) async {
+  final fixture = multibrotBoundaries[id]!;
+  final standard = ModuleRegistry().byId(id);
+  final preset = standard.defaultPreset;
+  expect(preset.params['power'], fixture.degree);
+  expect(preset.params['colorScheme'], 0);
+  final module = buildEscapeTimePerturbModule(standard);
+  debugPrint(
+    '$id power=${fixture.degree} center=(${fixture.x},${fixture.y}) bits=${fixture.center.bits}',
+  );
+  for (final zoom in familyZooms) {
+    final state = FractalRenderState(
+      view: preset.view.copyWith(
+        deepAnchor: fixture.center,
+        pan: Vector2.zero(),
+        zoom: zoom,
+      ),
+      params: preset.params,
+      transparentBackground: false,
+    );
+    final actual = await _draw(module, state, _deepFrameSize);
+    _expectOracleMatch(
+      actual,
+      fixture.render(zoom, (preset.params['iterations'] as num).toInt()),
+      _deepFrameSize,
+      '$id $zoom',
+    );
+  }
+  await _expectMultibrotOverlap(standard, module, fixture.degree, id);
+}
+
+/// A live power edit must change the recurrence, not just the orbit cache key.
+Future<void> expectMultibrotPowerEdit() async {
+  final standard = ModuleRegistry().byId('multibrot6');
+  final module = buildEscapeTimePerturbModule(standard);
+  for (final degree in [6, 7]) {
+    await _expectMultibrotOverlap(standard, module, degree, 'edit to $degree');
+  }
+}
+
+Future<void> _expectMultibrotOverlap(
+  FractalModule standard,
+  EscapeTimePerturbModule module,
+  int degree,
+  String label,
+) async {
+  final preset = standard.defaultPreset;
+  // Exercise all four normal-map base palettes before switching on relief.
+  for (final scheme in [0, 1, 2, 3, 53]) {
+    final shallow = FractalRenderState(
+      view: preset.view.copyWith(pan: Vector2(0.8, 0.125), zoom: 1),
+      params: {
+        ...preset.params,
+        'power': degree.toDouble(),
+        'colorScheme': scheme,
+        'iterations': 24,
+      },
+      transparentBackground: false,
+    );
+    final actual = await _draw(module, shallow, _deepFrameSize);
+    final plain = await _draw(standard, shallow, _deepFrameSize);
+    _expectOracleMatch(
+      actual,
+      plain,
+      _deepFrameSize,
+      '$label shallow scheme=$scheme',
+    );
+  }
+}
 
 /// Qualify the actual opening seed, orientation and palette, not core Julia.
 Future<void> expectJuliaPresetFrames(String id) async {
@@ -400,6 +473,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   final boundary = GlobalKey();
   final sink = FractalRenderSnapshotSink();
   final fixture = juliaBoundaries[id];
+  final multibrot = multibrotBoundaries[id];
   // Buffalo Julia's fixed point needs ~172 steps to resolve 1e60; exercise
   // the endpoint camera first, then export at 1e30 within Android's 160 cap.
   final zoom = id == 'buffalo_julia' ? 1e30 : 1e60;
@@ -408,6 +482,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
       kJuliaVariantSpecs[id]?.cReal == null &&
       kJuliaVariantSpecs.containsKey(id);
   final anchor =
+      multibrot?.center ??
       fixture?.center ??
       switch (id) {
         'mandelbrot' => DeepPoint.parse('-2', '0', bits: _bits),
@@ -453,7 +528,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   if (zoom != 1e60) controller.updateZoom(zoom);
   final pixel = 1 / (zoom * _deepFrameSize);
   controller.updatePan(Vector2(pixel, 0));
-  if (fixture != null) {
+  if (fixture != null || multibrot != null) {
     final uri = DeepLinkService.buildWebUri(
       moduleId: id,
       params: controller.params,
@@ -470,8 +545,12 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
       view: link.toViewState(),
       animateModule: false,
     );
-    expect(controller.params['juliaCReal'], fixture.real);
-    expect(controller.params['juliaCImag'], fixture.imaginary);
+    if (multibrot != null) {
+      expect(controller.params['power'], multibrot.degree);
+    } else {
+      expect(controller.params['juliaCReal'], fixture!.real);
+      expect(controller.params['juliaCImag'], fixture.imaginary);
+    }
     expect(controller.view.effectiveCenter(0), anchor.translate(pixel, 0));
   }
   final stopwatch = Stopwatch()..start();
@@ -540,6 +619,182 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
     await tester.pumpWidget(const SizedBox.shrink());
     harness.dispose();
   }
+}
+
+const _oceanLink =
+    'https://fractal.trebuchetdynamics.com/?type=julia&zoom=6670.600121549806'
+    '&x=0.3877554684951384&y=0.16891082893891937&rotX=0&rotY=0&rotZ=0'
+    '&transparent=false&rotationLocked=false&glowEnabled=false&glowSigma=1'
+    '&glowIntensity=0.35&fluidModeEnabled=false&fluidStrength=1'
+    '&kaleidoscopeEnabled=false&kaleidoscopeSectors=8&kaleidoscopeMirror=true'
+    '&kaleidoscopeRotation=0&kaleidoscopeMirrorMode=0&param.bailout=5'
+    '&param.colorScheme=1&param.iterations=804&param.juliaCImag=0.01'
+    '&param.juliaCReal=0.285';
+
+// Independent double orbit, zero-based escape index and ordinary Julia Ocean.
+List<int> _oceanExterior(
+  double x,
+  double y,
+  double cr,
+  double ci,
+  int escape,
+  double time,
+) {
+  for (var n = 0; n <= escape; n++) {
+    (x, y) = (x * x - y * y + cr, 2 * x * y + ci);
+    final r2 = x * x + y * y;
+    if (r2 <= 25) continue;
+    expect(n, escape);
+    double log2(double v) => math.log(v) / math.ln2;
+    final t = ((n - log2(log2(r2)) + 4) / 64 + time * 0.0001) % 1;
+    return [
+      for (final phase in [0.5, 0.3, 0.0])
+        _oceanByte(0.5 + 0.5 * math.cos(2 * math.pi * (t + phase))),
+      255,
+    ];
+  }
+  fail('Expected escape at $escape');
+}
+
+int _oceanByte(double linear) =>
+    (255 *
+            (linear <= 0.0031308
+                ? 12.92 * linear
+                : 1.055 * math.pow(linear, 1 / 2.4) - 0.055))
+        .round();
+
+void _checkOcean(Uint8List rgba, double zoom, double time, String label) {
+  // 64² pixel centres on broad bands that escape even at the web budget.
+  for (final (x, y, n) in [
+    (63, 15, 153),
+    (60, 18, 154),
+    (58, 19, 155),
+    (56, 21, 156),
+  ]) {
+    final expected = _oceanExterior(
+      0.3877554684951384 + (x - 31.5) / (64 * zoom),
+      0.16891082893891937 + (y - 31.5) / (64 * zoom),
+      0.285,
+      0.01,
+      zoom > 8000 ? n + 3 : n,
+      time,
+    );
+    final offset = 4 * (64 * y + x);
+    final actual = rgba.sublist(offset, offset + 4);
+    debugPrint('$label zoom=$zoom t=$time ($x,$y) $actual expected $expected');
+    expect(
+      actual,
+      orderedEquals([...expected.take(3).map((v) => closeTo(v, 2)), 255]),
+      reason: '$label at $zoom ($x,$y), time=$time',
+    );
+  }
+}
+
+Future<void> _oceanViewer(
+  WidgetTester tester,
+  double side,
+  double cutoff,
+) async {
+  expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+  FractalRenderer.clearShaderCacheForMemoryPressure();
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = Size(side * 1.25, side);
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({});
+  final palettes = await tester.runAsync(PaletteService.create);
+  addTearDown(palettes!.dispose);
+  final harness = FractalControllerWidgetHarness();
+  addTearDown(harness.dispose);
+  final controller = harness.controller;
+  final link = DeepLinkService.parseBrowserUri(Uri.parse(_oceanLink))!;
+  await controller.loadState(
+    moduleId: link.type,
+    params: link.toParams(),
+    view: link.toViewState(),
+    transparentBackground: link.transparentBackground!,
+  );
+  expect(controller.module.id, 'julia');
+  expect(controller.view.zoom, 6670.600121549806);
+  final sink = FractalRenderSnapshotSink();
+  final boundary = GlobalKey();
+  await tester.pumpWidget(
+    harness.wrapScaffold(
+      Center(
+        child: SizedBox.square(
+          dimension: 64,
+          child: RepaintBoundary(
+            key: boundary,
+            child: FractalRenderer(
+              animationEnabled: false,
+              showRendererIndicator: false,
+              renderSnapshotSink: sink,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  for (final zoom in [
+    controller.view.zoom,
+    cutoff - 1,
+    cutoff,
+    cutoff + 1,
+    cutoff,
+    cutoff - 1,
+  ]) {
+    if (controller.view.zoom != zoom) {
+      controller.updateView(controller.view.copyWith(zoom: zoom));
+      await tester.pump();
+      expect(sink.snapshot, isNotNull, reason: 'no loading flash at $zoom');
+    }
+    await pumpUntil(
+      tester,
+      () => sink.snapshot?.state.view.zoom == zoom,
+      'Julia Ocean at $zoom',
+    );
+    final frame = sink.snapshot!;
+    final module = frame.module;
+    final state = frame.state;
+    expect(
+      module.shaderAsset,
+      'shaders/escape_time_family/core/${zoom < cutoff ? 'julia_gpu' : 'escape_time_perturb_gpu'}.frag',
+    );
+    expect(module is EscapeTimePerturbModule, zoom >= cutoff);
+    expect(state.view.pan, Vector2(0.3877554684951384, 0.16891082893891937));
+    expect(controller.params['iterations'], 804);
+    expect(state.params['iterations'], 160);
+    expect(state.params['colorScheme'], 1);
+    expect(state.params['bailout'], 5);
+    expect(state.params['juliaCReal'], 0.285);
+    expect(state.params['juliaCImag'], 0.01);
+    expect(state.transparentBackground, isFalse);
+    expect(frame.time, 0);
+    Future<void> checkPaint() async {
+      final exact = module is EscapeTimePerturbModule
+          ? module.hasExactOrbit(state)
+          : null;
+      final label =
+          '${module.shaderAsset} iterations=${state.params['iterations']} exact=$exact';
+      // Capture the outer layer: the export boundary itself waits for exact.
+      final layer =
+          boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final image = layer.toImageSync();
+      final bytes = await tester.runAsync(() => image.toByteData());
+      image.dispose();
+      _checkOcean(bytes!.buffer.asUint8List(), zoom, frame.time, label);
+    }
+
+    await checkPaint();
+    if (module is EscapeTimePerturbModule && !module.hasExactOrbit(state)) {
+      await pumpUntil(
+        tester,
+        () => module.hasExactOrbit(state),
+        'settled Julia at $zoom',
+      );
+      await checkPaint();
+    }
+  }
+  await tester.pumpWidget(const SizedBox.shrink());
 }
 
 void main() {
@@ -744,6 +999,64 @@ void main() {
       );
     }
   }
+
+  for (final (side, cutoff) in [(1280.0, 6553.6), (1024.0, 8192.0)]) {
+    testWidgets(
+      'Julia Ocean viewer crosses $cutoff both ways',
+      (tester) => _oceanViewer(tester, side, cutoff),
+    );
+  }
+
+  test(
+    'Julia Ocean forced shaders agree at fixed phases and keep deep iterations',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final palettes = await PaletteService.create();
+      addTearDown(palettes.dispose);
+      final link = DeepLinkService.parseBrowserUri(Uri.parse(_oceanLink))!;
+      final ordinary = ModuleRegistry().byId(link.type);
+      final deep = buildEscapeTimePerturbModule(ordinary);
+      final params = link.toParams();
+      for (final zoom in [6553.6, 8192.0]) {
+        final state = FractalRenderState(
+          view: link.toViewState().copyWith(zoom: zoom),
+          params: params,
+          transparentBackground: false,
+        );
+        for (final time in [0.0, 750.0]) {
+          for (final module in [ordinary, deep]) {
+            final pixels = await _draw(module, state, 64, time: time);
+            _checkOcean(pixels, zoom, time, module.shaderAsset);
+          }
+        }
+      }
+      // Nonzero bounded z avoids atan(0,0); the slow exterior only escapes
+      // beyond the ordinary shader's 320 iterations.
+      FractalRenderState control(double x, double cr, int iterations) =>
+          FractalRenderState(
+            view: link.toViewState().copyWith(pan: Vector2(x, 0)),
+            params: {
+              ...params,
+              'juliaCReal': cr,
+              'juliaCImag': 0.0,
+              'iterations': iterations,
+            },
+            transparentBackground: false,
+          );
+      final bounded = control(0.98, 0, 6);
+      final trap = await _draw(ordinary, bounded, 1);
+      expect(trap.take(3).any((v) => v > 0), isTrue);
+      expect(
+        await _draw(deep, bounded, 1),
+        orderedEquals(trap.map((v) => closeTo(v, 2))),
+      );
+      final late = _oceanExterior(0.1, 0, 0.25005, 0, 442, 0);
+      expect(
+        await _draw(deep, control(0.1, 0.25005, 804), 1),
+        orderedEquals(late.map((v) => closeTo(v, 2))),
+      );
+    },
+  );
 
   testWidgets('Mandelbrot viewer keeps color at the 1e10 shader switch', (
     tester,

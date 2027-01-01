@@ -1,0 +1,65 @@
+{
+  "base_revision": "edda35abefd58ae875609f35eb01b477649cf8a1",
+  "binding_changes": [
+    {
+      "after": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
+      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "62630600d6deb4a59f5e101921e57ce7dde5a278b482929b6c4f3a8243e5fdfd",
+      "before": "bdfab615f414f0999afaea96c34355cb22621363860c7b89c86a8efcdc3b09a0",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_view_controls.dart"
+    },
+    {
+      "after": "bc3caffda0e012145b1d0979cc664dc6c0fc85c4bcb4cc4ddcd67c88267bf409",
+      "before": "764509987e23f7b76f718219ff3dcb876dd117e5c48f0df2e5976cbc3e155f5c",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/viewer_panel.dart"
+    },
+    {
+      "after": "aa5b7b253fef26429c01340e3775fff8b7f753eec7a2011bcb394824e67b7e9b",
+      "before": "c20bc6d931835b13a2e37c2721311f90e6bca26df4340626ae830b7ecec931d8",
+      "map": "physical-events",
+      "path": "lib/features/viewer/fractal_viewer_screen.dart"
+    },
+    {
+      "after": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
+      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
+      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
+      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
+      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "26e778bedf5f35e4e387897274668c9a58df7d7775e7ad5f5e5d3749506ae7fa",
+      "before": "e06b8ddbf1173778d3ef90f44fa09256e751910e67c24325a61489dbfa6bda61",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "f9918a9b2e9b87beef47715cc955f2e1707c896fb797d200b39278d0996bda28",
+  "compiled_artifacts": [],
+  "parent_identity": "64a4c05388aadfe41a485d55c0d91dfe1100f5b29f5dbc7838d273010652993b",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "VIEWER-PANEL-HEIGHT-1188"
+}

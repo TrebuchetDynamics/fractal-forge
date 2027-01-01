@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -8,12 +11,16 @@ import 'package:flutter_fractals/core/services/storage/history_store.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.dart';
 import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/viewer_module_bar.dart';
 
 const _requiredTools = [
   Key('viewerFullscreenButton'),
@@ -53,6 +60,7 @@ void main() {
     Size size = const Size(320, 200),
     double scale = 1,
     bool toolbarOnly = false,
+    bool favorites = false,
     bool large = false,
     Locale locale = const Locale('en'),
     EdgeInsets gestures = EdgeInsets.zero,
@@ -67,6 +75,8 @@ void main() {
     await tester.pumpWidget(MultiProvider(
       providers: [
         Provider.value(value: registry),
+        if (favorites)
+          ChangeNotifierProvider(create: (_) => CatalogFavoritesStore()),
         ChangeNotifierProvider.value(value: controller),
         Provider.value(value: presets),
         ChangeNotifierProvider.value(value: settings),
@@ -114,6 +124,251 @@ void main() {
     await tester.pumpAndSettle();
     return toolbar;
   }
+
+  const headerButtons = [
+    'viewerBackToCatalogButton',
+    'viewerFavoriteButton',
+    'viewerEditParametersAction',
+    'viewerSaveShareButton',
+  ];
+  final linux = TargetPlatformVariant.only(TargetPlatform.linux);
+
+  testWidgets('header keeps Mandelbrot on one line with desktop Report', (
+    tester,
+  ) async {
+    // Below 1x there is no zoom readout to force the actions onto a new row.
+    controller.updateZoom(0.5);
+    await open(
+      tester,
+      size: const Size(390, 844),
+      toolbarOnly: true,
+      favorites: true,
+    );
+    expect(find.byKey(const Key('viewerReportFractalFab')), findsOneWidget);
+    expect(find.byKey(const Key('viewerZoomScale')), findsNothing);
+    final title = tester.renderObject<RenderParagraph>(
+      find.byKey(const Key('viewerTitleChipText')),
+    );
+    expect(title.text.toPlainText(), 'Mandelbrot');
+    final painter = TextPainter(
+      text: title.text,
+      textDirection: title.textDirection,
+      textScaler: title.textScaler,
+    )..layout(maxWidth: title.size.width);
+    addTearDown(painter.dispose);
+    expect(painter.computeLineMetrics(), hasLength(1));
+    expect(title.didExceedMaxLines, isFalse);
+  }, variant: linux);
+
+  for (final large in [false, true]) {
+    testWidgets(
+      'header circles match the toolbar large=$large',
+      (tester) async {
+        // On Android, Report is only available in debug mode, on the toolbar.
+        final android = defaultTargetPlatform == TargetPlatform.android;
+        await settings.setDebugModeEnabled(android);
+        await open(
+          tester,
+          size: const Size(390, 844),
+          toolbarOnly: true,
+          favorites: true,
+          large: large,
+        );
+        BoxDecoration? menu;
+        for (final key in [
+          ...headerButtons,
+          android ? 'viewerDebugReportButton' : 'viewerReportFractalFab',
+        ]) {
+          final button = find.byKey(Key(key));
+          expect(button.hitTestable(), findsOneWidget);
+          expect(
+            tester.getSize(button),
+            Size.square(large ? 56 : 48),
+            reason: key,
+          );
+          final circle = find.descendant(
+            of: button,
+            matching: find.byWidgetPredicate(
+              (widget) => switch (widget) {
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: != null,
+                  ),
+                ) =>
+                  true,
+                _ => false,
+              },
+            ),
+          );
+          expect(circle, findsOneWidget, reason: key);
+          expect(
+            tester.getSize(circle),
+            Size.square(large ? 44 : 36),
+            reason: key,
+          );
+          final paint =
+              tester.widget<DecoratedBox>(circle).decoration as BoxDecoration;
+          // Share keeps its own accent; the other four use the menu surface.
+          if (key != 'viewerSaveShareButton') {
+            menu ??= paint;
+            expect(paint.color, menu.color, reason: key);
+            expect(paint.border, menu.border, reason: key);
+          }
+        }
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.linux,
+      }),
+    );
+  }
+
+  for (final (size, scale, locale) in const [
+    (Size(320, 640), 1.0, 'en'),
+    (Size(360, 800), 1.0, 'en'),
+    (Size(390, 844), 1.0, 'en'),
+    (Size(390, 844), 2.0, 'en'),
+    (Size(844, 390), 1.0, 'en'),
+    (Size(1280, 800), 1.0, 'en'),
+    (Size(360, 800), 1.0, 'de'),
+    (Size(390, 844), 1.0, 'ja'),
+  ]) {
+    testWidgets('header rows and zoom at $size ${scale}x $locale', (
+      tester,
+    ) async {
+      if (locale != 'en') {
+        controller.selectModule(
+          registry.byId('sierpinski_curve_julia'),
+          animate: false,
+        );
+      }
+      controller.updateZoom(10);
+      await open(
+        tester,
+        size: size,
+        scale: scale,
+        locale: Locale(locale),
+        toolbarOnly: true,
+        favorites: true,
+      );
+      final rects = {
+        for (final key in [
+          ...headerButtons,
+          'viewerReportFractalFab',
+          'viewerTitleChip',
+          'viewerZoomScale',
+        ])
+          key: tester.getRect(find.byKey(Key(key))),
+      };
+      for (final entry in rects.entries) {
+        final rect = entry.value;
+        expect(rect.intersect(Offset.zero & size), rect, reason: entry.key);
+        for (final other in rects.entries) {
+          if (other.key == entry.key) break;
+          expect(
+            rect.overlaps(other.value),
+            isFalse,
+            reason: '${entry.key} vs ${other.key}',
+          );
+        }
+      }
+      final controls = rects['viewerEditParametersAction']!;
+      expect(
+        rects['viewerZoomScale']!.center.dy,
+        closeTo(controls.center.dy, 1),
+      );
+      expect(rects['viewerFavoriteButton']!.top, controls.top);
+      expect(rects['viewerReportFractalFab']!.top, controls.top);
+      expect(
+        controls.top == rects['viewerSaveShareButton']!.top,
+        size.width >= 844,
+      );
+      expect(tester.takeException(), isNull);
+    }, variant: linux);
+  }
+
+  for (final (size, large) in moduleBarSizes) {
+    testWidgets('Langton Ant bar clears header $size large=$large', (
+      tester,
+    ) async {
+      controller.selectModule(registry.byId('langton_ant'), animate: false);
+      await open(
+        tester,
+        size: size,
+        large: large,
+        toolbarOnly: true,
+        favorites: true,
+      );
+      final step = find.textContaining('Current step:');
+      // The ant prepares its frame in a real isolate.
+      for (var i = 0; i < 300 && step.evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      final bar = find
+          .ancestor(of: step, matching: find.byType(Material))
+          .first;
+      expectBarBelowHeader(tester, bar, size);
+      expect(
+        find.descendant(of: bar, matching: find.text('Play')).hitTestable(),
+        findsOneWidget,
+      );
+    });
+  }
+
+  testWidgets('Feedback Loop bar clears header in debug mode', (tester) async {
+    const size = Size(360, 800);
+    await settings.setDebugModeEnabled(true);
+    controller.selectModule(registry.byId('feedback_loop'), animate: false);
+    await open(tester, size: size, toolbarOnly: true, favorites: true);
+    final bar = find
+        .ancestor(of: find.text('Reset feedback'), matching: find.byType(Wrap))
+        .first;
+    expectBarBelowHeader(
+      tester,
+      find.ancestor(of: bar, matching: find.byType(Material)).first,
+      size,
+      feedback: true,
+    );
+  });
+
+  testWidgets('stacked landscape header leaves zoom beside the rail', (
+    tester,
+  ) async {
+    await accessibility.setZoomButtons(true);
+    await open(
+      tester,
+      size: const Size(320, 240),
+      padding: EdgeInsets.zero,
+      viewPadding: EdgeInsets.zero,
+      scale: 2,
+      favorites: true,
+      large: true,
+      toolbarOnly: true,
+    );
+
+    await settings.setBackendMode(RendererBackendMode.cpuOnly);
+    await tester.pump();
+    final rail = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+    final zoomIn = find.byKey(const Key('viewerZoomInButton'));
+    final zoomOut = find.byKey(const Key('viewerZoomOutButton'));
+    expect(zoomIn.hitTestable(), findsOneWidget);
+    expect(zoomOut.hitTestable(), findsOneWidget);
+    expect(tester.getRect(zoomIn).left, greaterThanOrEqualTo(rail.right));
+    final zoom = controller.view.zoom;
+    await tester.tap(zoomOut);
+    await tester.pump();
+    expect(controller.view.zoom, closeTo(zoom / 1.2, 1e-9));
+
+    final retry = find.text('Try GPU');
+    await tester.ensureVisible(retry);
+    await tester.pump();
+    expect(retry.hitTestable(), findsOneWidget);
+    expect(zoomOut.hitTestable(), findsOneWidget);
+  });
 
   for (final size in const [Size(375, 667), Size(320, 568), Size(667, 320)]) {
     for (final zoom in [false, true]) {
@@ -514,6 +769,121 @@ void main() {
     expect(find.byKey(const Key('viewerPanel')), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Mandelbrot slider label and value fit at 390px and 2x text', (
+    tester,
+  ) async {
+    await open(tester, size: const Size(390, 844), scale: 2);
+    final hud = find.byType(FractalControlsHud);
+    final l10n = AppLocalizations.of(tester.element(hud))!;
+    await tester.tap(find.byTooltip(l10n.viewerAllControls));
+    await tester.pumpAndSettle();
+    final label = find.text(l10n.paramIterations);
+    final value = find.text('${controller.params['iterations']}');
+    await reveal(tester, label);
+    expect(value.hitTestable(), findsOneWidget);
+    expect(tester.getTopRight(label).dx, lessThan(tester.getTopLeft(value).dx));
+    expect(tester.getRect(label).height, greaterThanOrEqualTo(26));
+    expect(tester.getRect(value).height, greaterThanOrEqualTo(28));
+    expect(tester.takeException(), isNull);
+  });
+
+  const landscape = Size(844, 390);
+  final summary = find.byType(FractalMathSummary);
+  final details = find.text('Formula details');
+  final qualification = find.text(
+    'Source-reviewed recurrence; numerical regularization may apply',
+  );
+
+  Future<void> openMandelbrotControls(WidgetTester tester, Size size) async {
+    await open(
+      tester,
+      size: size,
+      toolbarOnly: true,
+      padding: EdgeInsets.zero,
+      viewPadding: EdgeInsets.zero,
+    );
+    await tester.tap(find.byKey(const Key('viewerEditParametersAction')));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Mandelbrot Controls show the full slider in short landscape', (
+    tester,
+  ) async {
+    await openMandelbrotControls(tester, landscape);
+    final body = find.descendant(
+      of: find.byType(FractalControlsHud),
+      matching: find.byType(SingleChildScrollView),
+    );
+    final viewport = tester.getRect(body);
+    final slider = find.byType(Slider).first;
+    expect(tester.getSize(slider).height, 48);
+    for (final target in [find.text('Iterations'), slider]) {
+      final bounds = tester.getRect(target);
+      expect(viewport.intersect(bounds), bounds);
+      expect(target.hitTestable(), findsOneWidget);
+    }
+
+    await reveal(tester, details);
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    final formula = find.text('z(n+1) = z(n)^2 + c; z(0) = 0');
+    for (final text in [formula, qualification]) {
+      await reveal(tester, text);
+      expect(tester.widget<Text>(text).maxLines, isNull);
+    }
+    final presets = find.widgetWithText(TextButton, 'Presets');
+    await reveal(tester, presets);
+    expect(
+      tester.getRect(find.text('Kaleidoscope')).bottom,
+      lessThanOrEqualTo(tester.getRect(summary).top),
+    );
+    expect(tester.getRect(summary).bottom, tester.getRect(presets).top);
+  });
+
+  testWidgets('Mandelbrot Controls keep formula details open across rotation', (
+    tester,
+  ) async {
+    await openMandelbrotControls(tester, const Size(390, 844));
+    final iterations = find.text('Iterations');
+    expect(
+      tester.getRect(summary).bottom,
+      lessThanOrEqualTo(tester.getRect(iterations).top),
+    );
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    expect(qualification, findsOneWidget);
+
+    tester.view.physicalSize = landscape;
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(qualification, findsOneWidget);
+    expect(
+      tester.getRect(iterations).bottom,
+      lessThanOrEqualTo(tester.getRect(summary).top),
+    );
+  });
+
+  testWidgets(
+    'Mandelbrot Controls tab to the slider first in short landscape',
+    (tester) async {
+      await openMandelbrotControls(tester, landscape);
+      expect(
+        Focus.of(tester.element(find.byIcon(Icons.close_rounded))).hasFocus,
+        isTrue,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      final focused = FocusManager.instance.primaryFocus!.context!.widget;
+      expect(
+        find.descendant(
+          of: find.byType(Slider).first,
+          matching: find.byWidget(focused),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('Mandelbrot preserves a preset bailout through Controls',
       (tester) async {

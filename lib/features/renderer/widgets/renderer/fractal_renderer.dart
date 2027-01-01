@@ -223,6 +223,9 @@ class FractalRenderer extends StatefulWidget {
   /// Top-start position of the status indicator, outside the capture boundary.
   final Offset? indicatorOffset;
 
+  /// Screen-relative top of module action bars, including the safe inset.
+  final double? overlayTop;
+
   /// Extra inset for an exact renderer's cell readout, outside the plot.
   ///
   /// The viewer supplies its safe area and tool geometry so the readout clears
@@ -262,6 +265,7 @@ class FractalRenderer extends StatefulWidget {
     this.renderPlan,
     this.showRendererIndicator = true,
     this.indicatorOffset,
+    this.overlayTop,
     this.readoutClearance = EdgeInsets.zero,
     this.renderSnapshotSink,
     this.gestureClock = DateTime.now,
@@ -306,6 +310,24 @@ class _FractalRendererState extends State<FractalRenderer>
       duration: const Duration(days: 1),
       vsync: this,
     );
+  }
+
+  Future<void> _warmJuliaProgram(String asset) async {
+    if (_ShaderLoaderMixin._programCache.containsKey(asset)) return;
+    final epoch = _ShaderLoaderMixin._programLoadEpoch;
+    final generation = epoch.capture();
+    try {
+      final program = await _loadProgramFromAsset(asset);
+      if (epoch.isCurrent(generation)) {
+        _storeProgramInCache(asset, program);
+      }
+    } catch (error) {
+      // The normal loader owns retry and error UI if this asset is needed.
+      AppLogger.instance.debug('gpu', 'Shader warmup failed', data: {
+        'asset': asset,
+        'error': error.toString(),
+      });
+    }
   }
 
   void _syncAnimationTicker({
@@ -694,6 +716,7 @@ class _FractalRendererState extends State<FractalRenderer>
         animationEnabled: widget.animationEnabled,
         interactive: widget.gesturesEnabled,
         showControls: showControls,
+        overlayTop: widget.overlayTop,
         wrapCanvas: (child) => !widget.gesturesEnabled
             ? child
             : GestureDetector(
@@ -727,6 +750,7 @@ class _FractalRendererState extends State<FractalRenderer>
         animationEnabled: widget.animationEnabled,
         interactive: widget.gesturesEnabled,
         showControls: showControls,
+        overlayTop: widget.overlayTop,
         transparent: controller.transparentBackground,
       );
     }
@@ -739,6 +763,7 @@ class _FractalRendererState extends State<FractalRenderer>
         animationEnabled: widget.animationEnabled,
         controlsEnabled: widget.gesturesEnabled,
         showControls: showControls,
+        overlayTop: widget.overlayTop,
         wrapCanvas: _wrapWithGestures,
       );
     }
@@ -859,7 +884,7 @@ class _FractalRendererState extends State<FractalRenderer>
             anchored: controller.view.deepAnchor != null,
             shortSidePixels: MediaQuery.sizeOf(context).shortestSide *
                 MediaQuery.devicePixelRatioOf(context),
-            power: (controller.params['power'] as num?)?.toDouble() ?? 2,
+            power: (controller.params['power'] as num?)?.toDouble(),
             variation: controller.params['variation'],
           ),
         );
@@ -915,7 +940,16 @@ class _FractalRendererState extends State<FractalRenderer>
     if (_shaderAsset != effectiveModule.shaderAsset) {
       widget.renderSnapshotSink?.snapshot = null;
       _firstFrameLogged = false;
-      if (!_loading) _loadShader(effectiveModule.shaderAsset);
+      if (!_loading) {
+        _loadShader(effectiveModule.shaderAsset);
+        // A cold precision switch otherwise replaces Ocean with a loading
+        // screen for a frame. Warm the other program, not a second renderer.
+        if (module.id == 'julia' && controller.params['colorScheme'] == 1) {
+          unawaited(_warmJuliaProgram(effectiveModule is EscapeTimePerturbModule
+              ? module.shaderAsset
+              : EscapeTimePerturbModule.shaderPath));
+        }
+      }
     }
 
     // Show error if shader failed to load

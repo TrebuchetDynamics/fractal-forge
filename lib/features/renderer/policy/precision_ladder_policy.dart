@@ -214,7 +214,7 @@ class PrecisionLadderPolicy {
     bool cpuFallbackActive = true,
     bool anchored = false,
     double shortSidePixels = 0,
-    double power = 2,
+    double? power,
     Object? variation,
   }) {
     if (dimension != FractalDimension.twoD) {
@@ -291,12 +291,12 @@ class PrecisionLadderPolicy {
 
   bool _shouldUsePerturbationGpu({
     required bool anchored,
-    required double power,
+    required double? power,
     required double shortSidePixels,
     required String moduleId,
     required double zoom,
   }) {
-    if (!FractalViewInputBounds.supportsDeepZoom(moduleId, power)) return false;
+    if (!_supportsPower(moduleId, power)) return false;
     // At |coordinate| in [1, 2), adjacent float32 values are 2^-23
     // apart. Switch before a viewer pixel (1 / shortSide / zoom) is
     // smaller. Without a render size, retain the module's zoom-only band.
@@ -314,6 +314,12 @@ class PrecisionLadderPolicy {
             (anchored && zoom <= FractalViewInputBounds.anchoredMaxZoom));
   }
 
+  bool _supportsPower(String id, Object? power) =>
+      FractalViewInputBounds.supportsDeepZoom(
+        id,
+        power ?? multibrotOpeningDegrees[id] ?? 2,
+      );
+
   bool _supportsPerturbationGpu(String moduleId) =>
       kJuliaVariantSpecs.containsKey(moduleId) ||
       kPerturbableEscapeTimeIds.contains(moduleId);
@@ -329,9 +335,9 @@ class PrecisionLadderPolicy {
   double gpuRenderableCeilingZoom(
     String moduleId, {
     bool anchored = false,
-    Object? power = 2,
+    Object? power,
   }) {
-    if (anchored && FractalViewInputBounds.supportsDeepZoom(moduleId, power)) {
+    if (anchored && _supportsPower(moduleId, power)) {
       return FractalViewInputBounds.anchoredMaxZoom;
     }
     if (moduleId == 'mandelbrot_log_polar_tessellation') {
@@ -432,7 +438,7 @@ class PrecisionLadderHysteresis {
     required double zoom,
     bool anchored = false,
     double shortSidePixels = 0,
-    double power = 2,
+    double? power,
     Object? variation,
   }) {
     final candidate = policy.decide(

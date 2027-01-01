@@ -15,6 +15,7 @@ enum DeepOrbitFormula {
   multibrot3,
   multibrot4,
   multibrot5,
+  multibrot,
   phoenix,
 }
 
@@ -53,13 +54,21 @@ Future<DeepReferenceOrbit> computeDeepReferenceOrbit({
   required DeepOrbitFormula formula,
   double bailout = 4,
   double phoenixP = 0,
-}) =>
-    compute(_computeOrbit, (c, z0, maxIterations, formula, bailout, phoenixP));
+  int? degree,
+}) => compute(_computeOrbit, (
+  c,
+  z0,
+  maxIterations,
+  formula,
+  bailout,
+  phoenixP,
+  degree,
+));
 
 DeepReferenceOrbit _computeOrbit(
-  (DeepPoint, DeepPoint?, int, DeepOrbitFormula, double, double) request,
+  (DeepPoint, DeepPoint?, int, DeepOrbitFormula, double, double, int?) request,
 ) {
-  final (c, z0, maxIterations, formula, bailout, phoenixP) = request;
+  final (c, z0, maxIterations, formula, bailout, phoenixP, degree) = request;
   final samples = <double>[];
   // Keep the ordinary binary32 stream intact. For tiny components, round
   // directly from the integer on a shifted grid, before binary32 underflow.
@@ -113,6 +122,7 @@ DeepReferenceOrbit _computeOrbit(
     formula,
     bailout,
     phoenixP: phoenixP,
+    degree: degree,
   )) {
     append(x);
     append(y);
@@ -136,6 +146,7 @@ Float64List sampleDeepReferenceOrbit({
   required int maxIterations,
   required DeepOrbitFormula formula,
   double phoenixP = 0,
+  int? degree,
   bool includeSquares = false,
 }) {
   final samples = <double>[];
@@ -146,6 +157,7 @@ Float64List sampleDeepReferenceOrbit({
     formula,
     4,
     phoenixP: phoenixP,
+    degree: degree,
   )) {
     samples.add(roundDeepOrbitComponent(x, c.bits, binary32: false));
     samples.add(roundDeepOrbitComponent(y, c.bits, binary32: false));
@@ -168,7 +180,11 @@ Iterable<(BigInt, BigInt, bool)> _fixedOrbit(
   DeepOrbitFormula formula,
   double bailout, {
   double phoenixP = 0,
+  int? degree,
 }) sync* {
+  if (formula == DeepOrbitFormula.multibrot) {
+    RangeError.checkValueInInterval(degree ?? 0, 6, 20, 'degree');
+  }
   RangeError.checkNotNegative(maxIterations, 'maxIterations');
   if (!bailout.isFinite || bailout <= 0) {
     throw ArgumentError.value(
@@ -219,11 +235,22 @@ Iterable<(BigInt, BigInt, bool)> _fixedOrbit(
         (re * re - im * im) * y + ((re * im * x) << 1),
         4 * c.bits,
       ),
+      DeepOrbitFormula.multibrot => _power(x, y, degree!, c.bits),
       DeepOrbitFormula.phoenix => (re + p * prevX, im + p * prevY, c.bits),
     };
     (prevX, prevY) = (x, y);
     (x, y) = (c.mx + (nx >> shift), c.my + (ny >> shift));
   }
+}
+
+// Keep every product on its full grid until the single shift in _fixedOrbit.
+(BigInt, BigInt, int) _power(BigInt x, BigInt y, int degree, int bits) {
+  var a = BigInt.one, b = BigInt.zero;
+  for (var n = degree; n > 0; n >>= 1) {
+    if (n.isOdd) (a, b) = (a * x - b * y, a * y + b * x);
+    if (n > 1) (x, y) = (x * x - y * y, (x * y) << 1);
+  }
+  return (a, b, (degree - 1) * bits);
 }
 
 /// Rounds a fixed-point orbit component or reference delta directly to the

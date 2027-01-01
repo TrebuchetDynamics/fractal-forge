@@ -1,0 +1,53 @@
+{
+  "base_revision": "60e6a96e1484d20a8da6eb943fd8492ca7cd70d9",
+  "binding_changes": [
+    {
+      "after": "c65cfcdc2ece832f1f79e34d9b53aa469db0eb488bae75333e22d3845f4a879f",
+      "before": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "b9ba81cb800c252cc811a23bc445e3b93f4adaea564d49573d0c50ff1c482783",
+      "before": "dc9476c50ff73bb7d6668169f78470f3d0245c55817e11e31eb5c0a7ad280beb",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_controls_hud.dart"
+    },
+    {
+      "after": "c65cfcdc2ece832f1f79e34d9b53aa469db0eb488bae75333e22d3845f4a879f",
+      "before": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "c65cfcdc2ece832f1f79e34d9b53aa469db0eb488bae75333e22d3845f4a879f",
+      "before": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "c65cfcdc2ece832f1f79e34d9b53aa469db0eb488bae75333e22d3845f4a879f",
+      "before": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "c65cfcdc2ece832f1f79e34d9b53aa469db0eb488bae75333e22d3845f4a879f",
+      "before": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "c65cfcdc2ece832f1f79e34d9b53aa469db0eb488bae75333e22d3845f4a879f",
+      "before": "ff90385f82421bb86f3673c6f4ec264830b55d65f57e0a1d669e5283ef1693b5",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "5c2c067c36141510301132c9940339e4b5640a65eb3952017e917e5545b18627",
+  "compiled_artifacts": [],
+  "parent_identity": "3c1c0009f7f962cbcb90498c1cef369b74826163d6dccd7d7c21fba3b516aad9",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "CONTROLS-CHOICE-VISIBILITY-1193"
+}

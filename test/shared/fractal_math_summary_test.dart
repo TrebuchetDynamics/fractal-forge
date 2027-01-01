@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/modules/builders/escape_time_builder.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
@@ -14,6 +15,51 @@ void main() {
     harness = FractalControllerWidgetHarness();
   });
   tearDown(() => harness.dispose());
+
+  for (final id in [
+    'sle_trace',
+    'fk_random_cluster',
+    'self_similar_measure',
+    'poisson_voronoi_crossing',
+    'uniform_spanning_tree',
+    'double_dimer',
+  ]) {
+    testWidgets(
+      '$id uses readable Controls text and keeps its catalog caption',
+      (tester) async {
+        final module = harness.registry.byId(id);
+        harness.controller.selectModule(module, animate: false);
+        final description = find.descendant(
+          of: find.byType(FractalMathSummary),
+          matching: find.byType(Text),
+        );
+        await tester.pumpWidget(
+          harness.wrapScaffold(
+            const FractalControlsHud(),
+            theme: AppTheme.dark,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final full = tester.widget<Text>(description);
+        expect(full.style!.fontSize, 12);
+        expect(full.style!.height, 1.25);
+        expect(full.style!.color, AppTheme.dark.colorScheme.onSurface);
+        expect(full.maxLines, isNull);
+
+        await tester.pumpWidget(
+          harness.wrapScaffold(
+            FractalMathSummary(module: module, compact: true),
+            theme: AppTheme.dark,
+          ),
+        );
+        final caption = tester.widget<Text>(description);
+        expect(caption.data, full.data);
+        expect(caption.style, AppTypography.labelSmall);
+        expect(caption.maxLines, 2);
+        expect(caption.overflow, TextOverflow.ellipsis);
+      },
+    );
+  }
 
   testWidgets('gallery geometry HUD follows the zoomed and capped GPU budget',
       (tester) async {
@@ -322,7 +368,7 @@ void main() {
       expect(
         find.text(spanish
             ? 'Gira según LRRL[k], cambia el color a (k + 1) mod la longitud de la regla y avanza una celda'
-            : 'Turn by LRRL[k], set colour to (k + 1) mod rule length, then move one cell'),
+            : 'Turn by LRRL[k], set color to (k + 1) mod rule length, then move one cell'),
         findsOneWidget,
       );
     });

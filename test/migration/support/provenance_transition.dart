@@ -327,6 +327,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == mandelbrotPerturbationTask ||
           s['task'] == deepZoomPerturbationTask ||
           s['task'] == scaledPerturbationTask ||
+          s['task'] == integerPowersTask ||
           s['task'] == extraJuliaTask ||
           s['task'] == juliaDeDeepZoomTask ||
           s['task'] == newtonZ5DeepZoomTask ||
@@ -376,6 +377,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == mandelbulbFramingTask ||
           s['task'] == sierpinskiTriangleFramingTask ||
           s['task'] == reliefPaletteNamesTask ||
+          s['task'] == optionCopyTask ||
           isCatalogAdditionTask(s['task']))
       .toList();
   final pending = selected.where((s) => !visual.contains(s)).toList();

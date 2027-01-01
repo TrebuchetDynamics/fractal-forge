@@ -39,8 +39,11 @@ class FractalViewControls extends StatelessWidget {
   /// Whether the viewer is showing the discovery save chip.
   final bool saveOffered;
 
-  /// An optional row below the toolbar that shares its entrance transition.
+  /// An optional zoom row that shares the toolbar's entrance transition.
   final Widget? bottomRow;
+
+  /// Whether the zoom row fits beside the fixed rail instead of below it.
+  final bool zoomBesideRail;
 
   /// The short-screen shared scroll surface owns spacing, not OS safe insets.
   final bool compactViewport;
@@ -66,6 +69,7 @@ class FractalViewControls extends StatelessWidget {
     required this.panels,
     this.saveOffered = false,
     this.bottomRow,
+    this.zoomBesideRail = false,
   });
 
   @override
@@ -187,7 +191,7 @@ class FractalViewControls extends StatelessWidget {
       ),
       child: row == null
           ? toolbar
-          : sideRail && debug && !compactViewport
+          : zoomBesideRail && !compactViewport
           ? Stack(alignment: Alignment.bottomRight, children: [toolbar, row])
           : compactViewport
           ? Column(mainAxisSize: MainAxisSize.min, children: [toolbar, row])
@@ -316,7 +320,7 @@ class FractalViewControls extends StatelessWidget {
     panels.show(
       tool: ViewerTool.randomFractal,
       trigger: panels.trigger(ViewerTool.randomFractal),
-      preferredSize: const Size(320, 420),
+      preferredSize: const Size.fromWidth(320),
       title: l10n.randomOptionsTitle,
       builder: (context, panel) {
         Widget option(
@@ -341,8 +345,17 @@ class FractalViewControls extends StatelessWidget {
           ),
         );
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.randomOptionsSubtitle),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                0,
+                AppSpacing.md,
+                AppSpacing.sm,
+              ),
+              child: Text(l10n.randomOptionsSubtitle),
+            ),
             option(
               'fractal',
               Icons.shuffle_rounded,

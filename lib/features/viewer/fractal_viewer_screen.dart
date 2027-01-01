@@ -2877,7 +2877,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       tool: ViewerTool.randomFractal,
       trigger: _panels.trigger(ViewerTool.randomFractal),
       title: l10n.randomCategoriesTitle,
-      preferredSize: const Size(320, 420),
+      preferredSize: const Size.fromWidth(320),
       builder: (context, panel) => StatefulBuilder(
         builder: (context, rebuild) {
           void update(VoidCallback change) {
@@ -2887,7 +2887,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l10n.randomCategoriesSubtitle),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  0,
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                ),
+                child: Text(l10n.randomCategoriesSubtitle),
+              ),
               for (final category in categories)
                 CheckboxListTile(
                   key: ValueKey('randomCategory:$category'),
@@ -2955,14 +2963,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       tool: ViewerTool.palette,
       title: AppLocalizations.of(context)!.paramColorScheme,
       trigger: _panels.trigger(ViewerTool.palette),
-      fitExpandedHeight: true,
-      preferredSize: Size(
-          320,
-          options.isEmpty
-              ? 128
-              : shift == null
-                  ? 152
-                  : 208),
+      preferredSize: const Size.fromWidth(320),
       builder: (context, panel) => _PaletteStrip(
         controller: controller,
         options: options,
@@ -3378,10 +3379,21 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final reserveScale = zoomReadout != null ||
                   (compactHeader &&
                       activeController.module.dimension == FractalDimension.twoD);
+              // One word per line measures the widest word in a single layout.
+              // The chip uses 48 px for padding, borders, gap and info icon.
+              final wordWidth = TextPainter.computeWidth(
+                text: TextSpan(
+                  text: activeController.module.displayName(l10n).replaceAll(' ', '\n'),
+                  style: _viewerTitleStyle,
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: media.textScaler,
+                locale: Localizations.localeOf(context),
+              );
               final stackedActions = showTools &&
                   headerWidth <
                       cornerWidth +
-                          minimumTitleWidth +
+                          (wordWidth + 48).clamp(minimumTitleWidth, 160.0) +
                           metrics.touchTarget +
                           (hasFavorite ? metrics.touchTarget + 8 : 0) +
                           (showFractalReport ? metrics.touchTarget + 8 : 0) +
@@ -3458,6 +3470,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final exploreStatusHeight = exploreStatus == null
                   ? 0.0
                   : explorePillHeight + (statusChip == null ? 0 : hudMetrics.touchTarget);
+              // A second header row can leave room for the rail or zoom, but
+              // not both vertically. Share the row only if all three targets fit.
+              final zoomBesideRail =
+                  sideRail &&
+                  headerWidth >= 3 * metrics.touchTarget &&
+                  (showDebugReportShortcut ||
+                      (compactHeader && stackedActions));
               final viewerChrome = ViewerChromeLayout.compute(
                 viewportHeight: constraints.maxHeight,
                 bottomInset: safeInsets.bottom,
@@ -3470,11 +3489,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 toolbarWidth: constraints.maxWidth -
                     safeInsets.horizontal -
                     2 * ViewerChromeLayout.toolbarMargin,
-                // In debug mode zoom sits beside the pinned rail.
                 railMinimumHeight: sideRail
                     ? toolbarExtent +
                         ViewerChromeLayout.toolbarMargin +
-                        (showDebugReportShortcut ? 0 : zoomHeight)
+                        (zoomBesideRail ? 0 : zoomHeight)
                     : null,
                 autoExplorePillHeight: exploreStatusHeight,
                 usesCoreChrome: _usesCoreViewerChrome,
@@ -3564,7 +3582,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   exploreStatusHeight;
               // On a fixed rail the optional zoom row still sits at the
               // trailing edge, directly below the CPU banner.
-              final bannerBottom = sideRail &&
+              var bannerBottom = sideRail &&
                       showZoomButtons &&
                       viewerChrome.tools == ViewerChromeSlot.fixed
                   ? math.min(
@@ -3575,6 +3593,17 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           zoomHeight,
                     )
                   : statusBannerBottom;
+              if (stackedActions) {
+                // Prefer to clear the canvas center, but leave one scrollable
+                // target when the header reaches it, without covering zoom.
+                bannerBottom = math.min(
+                  bannerBottom,
+                  math.max(
+                    constraints.maxHeight * .45,
+                    overlayTop + metrics.touchTarget,
+                  ),
+                );
+              }
               final share = ViewerShareCommands(
                 quickSave: () {
                   _dismissEditHint();
@@ -3626,10 +3655,16 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     : widget.catalogFamily
                         .catalogIdFor(activeController.module),
                 canFavorite: !_exporting,
-                trailing: showSizeComparison ? null : zoomReadout?.widget,
+                trailing: showSizeComparison || zoomReadout == null
+                    ? null
+                    : SizedBox(
+                        height: metrics.touchTarget,
+                        child: Center(widthFactor: 1, child: zoomReadout.widget),
+                      ),
                 controls: showTools
                     ? FloatingActionButtonWidget(
                         key: _controlsHeader,
+                        viewerToolbar: true,
                         focusNode: _panels.trigger(_controlsHeader),
                         icon: Icons.tune_rounded,
                         tooltip: l10n.controlsTitle,
@@ -3640,6 +3675,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     : null,
                 debugReport: reportInHeader
                     ? FloatingActionButtonWidget(
+                        viewerToolbar: true,
                         key: debugMode
                             ? ViewerToolLayout.debugReportKey
                             : ValueKey(
@@ -3739,6 +3775,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 compactViewport: viewerChrome.toolsScrolled,
                 fabController: _fabController,
                 bottomRow: zoomButtons,
+                zoomBesideRail: zoomBesideRail,
                 supportsAuxiliaryTools:
                     !activeController.module.hidesEffectControls,
                 isExporting: isNavigationBlocked,
@@ -3864,6 +3901,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 onCameraTap:
                                     _editingLoop ? panel?.canvasTap : null,
                                 indicatorOffset: indicatorOffset,
+                                overlayTop: overlayTop,
                                 readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
@@ -3902,6 +3940,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                     _editingLoop ? panel?.canvasTap : null,
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
+                                overlayTop: overlayTop,
                                 readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
@@ -4085,16 +4124,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       // the viewport but covered by the bottom toolbar.
                       chrome(ConstrainedBox(
                         constraints: BoxConstraints(
-                          // A second header row must not push the banner over
-                          // the center of the interactive canvas.
-                          maxHeight: math.max(
-                            0,
-                            (stackedActions
-                                    ? math.min(bannerBottom,
-                                        constraints.maxHeight * .45)
-                                    : bannerBottom) -
-                                overlayTop,
-                          ),
+                          maxHeight: math.max(0, bannerBottom - overlayTop),
                         ),
                         child: SingleChildScrollView(
                           child: CpuFallbackBanner(
@@ -4396,28 +4426,29 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final target = ControlsHudMetrics.of(context).touchTarget;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Wrap(
-          spacing: AppSpacing.xs,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final size in QuoteSize.values)
-              ChoiceChip(
-                label: Text(switch (size) {
-                  QuoteSize.small => l10n.textOverlaySmall,
-                  QuoteSize.standard => l10n.textOverlayStandard,
-                  QuoteSize.large => l10n.textOverlayLarge,
-                }),
-                selected: widget.size == size,
-                onSelected: (_) => widget.onChanged(_controller.text, size),
-              ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          child: TextField(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Wrap(
+            spacing: AppSpacing.xs,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final size in QuoteSize.values)
+                ChoiceChip(
+                  label: Text(switch (size) {
+                    QuoteSize.small => l10n.textOverlaySmall,
+                    QuoteSize.standard => l10n.textOverlayStandard,
+                    QuoteSize.large => l10n.textOverlayLarge,
+                  }),
+                  selected: widget.size == size,
+                  onSelected: (_) => widget.onChanged(_controller.text, size),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextField(
             key: const ValueKey('viewerTextOverlayField'),
             controller: _controller,
             onChanged: (text) => widget.onChanged(text, widget.size),
@@ -4443,14 +4474,13 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
               ),
             ),
           ),
-        ),
-        Theme(
-          data:
-              Theme.of(context).copyWith(visualDensity: VisualDensity.standard),
-          child: AppSheetActions(
+          Theme(
+            data: Theme.of(
+              context,
+            ).copyWith(visualDensity: VisualDensity.standard),
+            child: AppSheetActions(
               stackBelow: 260,
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
               actions: [
                 AppActionButton(
                   minHeight: target,
@@ -4465,13 +4495,16 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
                   label: l10n.buttonSave,
                   onPressed: widget.onSave,
                 ),
-              ]),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          child: Text(l10n.textOverlaySubtitle),
-        ),
-      ],
+              ],
+            ),
+          ),
+          // Keep the caption visible when the size chips wrap to two rows.
+          DefaultTextStyle.merge(
+            style: const TextStyle(height: 1.2),
+            child: Text(l10n.textOverlaySubtitle),
+          ),
+        ],
+      ),
     );
   }
 }
