@@ -24,6 +24,7 @@ import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/models/history/history_entry.dart';
 import 'package:flutter_fractals/core/models/wallpaper/wallpaper_options.dart';
 import 'package:flutter_fractals/core/modules/common_params.dart';
+import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
@@ -41,6 +42,7 @@ import 'package:flutter_fractals/core/services/export/export_worker.dart';
 import 'package:flutter_fractals/core/services/export/wallpaper_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
+import 'package:flutter_fractals/core/services/rendering/palette/shader_palette.dart';
 import 'package:flutter_fractals/core/services/platform/haptic_service.dart';
 import 'package:flutter_fractals/core/services/storage/exploration_stats_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
@@ -2966,6 +2968,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       preferredSize: const Size.fromWidth(320),
       builder: (context, panel) => _PaletteStrip(
         controller: controller,
+        shaderAsset: _currentRendererPlan(controller).precision.usesPerturbationGpu
+            ? EscapeTimePerturbModule.shaderPath
+            : controller.module.shaderAsset,
         options: options,
         shift: shift,
         panel: panel,
@@ -4510,8 +4515,11 @@ class _TextOverlayEditorState extends State<_TextOverlayEditor> {
 }
 
 class _PaletteStrip extends StatefulWidget {
+  final String shaderAsset;
+
   const _PaletteStrip({
     required this.controller,
+    required this.shaderAsset,
     required this.options,
     required this.shift,
     required this.onNext,
@@ -4550,6 +4558,27 @@ class _PaletteStripState extends State<_PaletteStrip> {
     }
     final controller = widget.controller;
     final moduleId = controller.module.id;
+    final asset = widget.shaderAsset;
+    final formula = shaderPaletteFormulas[asset];
+    final legacy = moduleId == 'mandelbox' || moduleId == 'mandelbulb';
+    // The perturbation program samples the app texture except on its
+    // Mandelbrot, integer Multibrot, shared Julia and core Julia Ocean paths.
+    final sampler = paletteSamplerAssets.contains(asset) &&
+        !(asset == EscapeTimePerturbModule.shaderPath &&
+            (moduleId == 'mandelbrot' ||
+                multibrotOpeningDegrees.containsKey(moduleId) ||
+                kJuliaVariantSpecs[moduleId]?.binary64Opening == true));
+    bool readsStops(Object value) =>
+        sampler && !(moduleId == 'julia' && value == 1);
+    String label(FractalParamOption option) {
+      final value = option.value;
+      if (legacy || readsStops(value) || value is! num ||
+          (formula != null && value < 4)) {
+        return option.label(l10n);
+      }
+      return '${l10n.hudPalette} ${value.round() + 1}';
+    }
+
     final shift = widget.shift;
     final target = ControlsHudMetrics.of(context).touchTarget;
     final scaler = MediaQuery.textScalerOf(context);
@@ -4563,7 +4592,7 @@ class _PaletteStripState extends State<_PaletteStrip> {
       var labelHeight = 0.0;
       for (final option in options) {
         final painter = TextPainter(
-          text: TextSpan(text: option.label(l10n), style: labelStyle),
+          text: TextSpan(text: label(option), style: labelStyle),
           textDirection: Directionality.of(context),
           textScaler: scaler,
         )..layout(maxWidth: math.max(1, tileWidth - 16));
@@ -4602,12 +4631,13 @@ class _PaletteStripState extends State<_PaletteStrip> {
                           padding: const EdgeInsetsDirectional.only(end: 8),
                           child: _PaletteChoiceTile(
                             key: ValueKey('paletteChoice${option.value}'),
-                            label: option.label(l10n),
+                            label: label(option),
                             labelStyle: labelStyle,
                             value: option.value,
-                            showPreview: moduleId != 'mandelbox' &&
-                                !(moduleId == 'mandelbulb' &&
-                                    option.value == 4),
+                            formula: legacy ? null : formula,
+                            readsStops: readsStops(option.value),
+                            legacyPreview: moduleId == 'mandelbulb' &&
+                                option.value != 4,
                             selected: option.value ==
                                 controller.params['colorScheme'],
                             onTap: () {
@@ -4699,7 +4729,9 @@ class _PaletteChoiceTile extends StatelessWidget {
   final String label;
   final TextStyle labelStyle;
   final Object value;
-  final bool showPreview;
+  final ShaderPalette? formula;
+  final bool readsStops;
+  final bool legacyPreview;
   final bool selected;
   final VoidCallback onTap;
 
@@ -4708,7 +4740,9 @@ class _PaletteChoiceTile extends StatelessWidget {
     required this.label,
     required this.labelStyle,
     required this.value,
-    required this.showPreview,
+    required this.formula,
+    required this.readsStops,
+    required this.legacyPreview,
     required this.selected,
     required this.onTap,
   });
@@ -4717,21 +4751,28 @@ class _PaletteChoiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final palette = showPreview ? _findPalette(value) : null;
+    final palette = readsStops || legacyPreview ? _findPalette(value) : null;
     final stops = palette?.stops;
-    final gradient = stops == null || stops.length < 2
+    final colors = switch (value) {
+      num index when !readsStops && formula != null => [
+          for (var i = 0; i < 12; i++)
+            shaderPaletteColor(formula!, index.round(), i / 11),
+        ],
+      _ => stops?.map((stop) => stop.color).toList(),
+    };
+    final gradient = colors == null || colors.length < 2
         ? null
         : LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: stops.map((stop) => stop.color).toList(),
-            stops: stops.map((stop) => stop.position).toList(),
+            colors: colors,
+            stops: stops?.map((stop) => stop.position).toList(),
           );
     return MergeSemantics(
       child: Semantics(
         selected: selected,
         button: true,
-        value: palette == null
+        value: !readsStops || palette == null
             ? null
             : palette.isCyclic
                 ? l10n.paletteCyclic

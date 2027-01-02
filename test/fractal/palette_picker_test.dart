@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
+import 'package:flutter_fractals/core/services/rendering/palette/shader_palette.dart';
 import 'package:flutter_fractals/core/services/storage/history_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
@@ -839,8 +840,82 @@ void main() {
       expect(selectedIcon.color, HighContrastColors.primary);
     });
 
+    testWidgets('Jarratt previews Palette 21 without a cyclic status', (
+      tester,
+    ) async {
+      setPhone(tester, const Size(384, 832));
+      controller.selectModule(registry.byId('jarratt'), animate: false);
+      controller.updateParam('colorScheme', 20);
+      await openPicker(tester);
+      final tile = choice(20);
+      expect(
+        find.descendant(of: tile, matching: find.text('Palette 21')),
+        findsOneWidget,
+      );
+      final data = tester.getSemantics(tile).getSemanticsData();
+      expect(data.value, isEmpty);
+      expect(data.flagsCollection.isSelected, Tristate.isTrue);
+      final box = tester.widget<DecoratedBox>(swatch(tile));
+      final preview =
+          (box.decoration as BoxDecoration).gradient! as LinearGradient;
+      expect(preview.colors, [
+        for (var i = 0; i < 12; i++)
+          shaderPaletteColor(ShaderPalette.palette, 20, i / 11),
+      ]);
+    });
+
+    testWidgets(
+      'unknown shader shows an unavailable but selectable Palette 21',
+      (tester) async {
+        controller.selectModule(registry.byId('buffalo_julia'), animate: false);
+        controller.updateParam('colorScheme', 21);
+        await openPicker(tester);
+        final tile = choice(20);
+        expect(swatch(tile), findsNothing);
+        expect(
+          find.descendant(
+            of: tile,
+            matching: find.byIcon(Icons.palette_outlined),
+          ),
+          findsOneWidget,
+        );
+        final data = tester.getSemantics(tile).getSemanticsData();
+        expect(data.label, 'Palette 21');
+        expect(data.hint, 'Palette preview unavailable');
+        expect(data.value, isEmpty);
+        await tester.tap(tile);
+        await tester.pumpAndSettle();
+        expect(controller.params['colorScheme'], 20);
+        expect(
+          tester
+              .getSemantics(tile)
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected,
+          Tristate.isTrue,
+        );
+      },
+    );
+
+    testWidgets('Julia switches to authored stops on its deep sampler path',
+        (tester) async {
+      controller.selectModule(registry.byId('julia'), animate: false);
+      controller.updateParam('colorScheme', 20);
+      await openPicker(tester);
+      expect(find.text('Palette 21'), findsOneWidget);
+      controller.updateView(controller.view.copyWith(zoom: 1e7));
+      await tester.pumpAndSettle();
+      expect(find.text('Blue / Magenta (21)'), findsOneWidget);
+      final box = tester.widget<DecoratedBox>(swatch(choice(20)));
+      final gradient = (box.decoration as BoxDecoration).gradient! as LinearGradient;
+      expect(gradient.colors, [
+        for (final stop in paletteService.paletteAtIndex(20).stops) stop.color,
+      ]);
+    });
+
     testWidgets('previews preserve authored palette stop positions',
         (tester) async {
+      controller.selectModule(registry.byId('mandelbrot_tex'), animate: false);
       controller.updateParam('colorScheme', 0);
       await openPicker(tester);
 
@@ -916,7 +991,9 @@ void main() {
       handle.dispose();
     });
 
-    for (final locale in const [Locale('en'), Locale('es')]) {
+    for (final locale in const [
+      Locale('en'), Locale('es'), Locale('de'), Locale('ar'),
+    ]) {
       for (final size in const [
         Size(320, 480),
         Size(320, 568),
@@ -969,6 +1046,14 @@ void main() {
                   reason: 'palette names must not be ellipsized');
               final paragraph = tester.renderObject<RenderParagraph>(label);
               final text = tester.widget<Text>(label).data!;
+              if (value >= 4) {
+                final prefix = switch (locale.languageCode) {
+                  'ar' => 'لوحة الألوان',
+                  'es' => 'Paleta',
+                  _ => 'Palette',
+                };
+                expect(text, '$prefix ${value + 1}');
+              }
               for (final word in RegExp(r'\S+').allMatches(text)) {
                 final boxes = paragraph.getBoxesForSelection(TextSelection(
                     baseOffset: word.start, extentOffset: word.end));
@@ -993,6 +1078,7 @@ void main() {
 
     testWidgets('selecting a palette updates the controller and actual preview',
         (tester) async {
+      controller.selectModule(registry.byId('mandelbrot_tex'), animate: false);
       controller.updateParam('colorScheme', 13);
       await openPicker(tester);
       final target = find.byKey(const ValueKey('paletteChoice14'));
@@ -1004,6 +1090,8 @@ void main() {
       await tester.tap(target);
       await tester.pumpAndSettle();
       expect(controller.params['colorScheme'], 14);
+      expect(find.descendant(of: target, matching: find.text('Magenta / Red (15)')),
+          findsOneWidget);
       final palette = paletteService.paletteAtIndex(14);
       final preview = tester
           .widgetList<DecoratedBox>(
@@ -1025,6 +1113,7 @@ void main() {
     testWidgets(
         'every indexed preview uses actual stops and final palette is selectable',
         (tester) async {
+      controller.selectModule(registry.byId('mandelbrot_tex'), animate: false);
       await tester.binding.setSurfaceSize(const Size(320, 720));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await openPicker(tester, textScale: 3, locale: const Locale('es'));
@@ -1186,6 +1275,7 @@ void main() {
 
     testWidgets('missing palette service does not invent a gradient',
         (tester) async {
+      controller.selectModule(registry.byId('mandelbrot_tex'), animate: false);
       paletteService.dispose();
       paletteDisposed = true;
       await openPicker(tester);
