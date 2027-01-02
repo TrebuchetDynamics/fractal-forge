@@ -170,8 +170,9 @@ class _HistorySheetState extends State<HistorySheet>
                   ),
                 ),
                 IconButton(
-                  constraints:
-                      const BoxConstraints.tightFor(width: 48, height: 48),
+                  constraints: BoxConstraints.tight(
+                    Size.square(AccessibleSizing.themedTouchTarget(context)),
+                  ),
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(Icons.close_rounded),
@@ -213,6 +214,8 @@ class _HistorySheetState extends State<HistorySheet>
   }
 
   Widget _buildTabBar(AppLocalizations l10n) {
+    final target = AccessibleSizing.themedTouchTarget(context);
+    final tabHeight = target > AccessibleSizing.minTouchTarget ? target : null;
     return Consumer<HistoryProvider>(
       builder: (context, history, _) {
         return Padding(
@@ -242,6 +245,7 @@ class _HistorySheetState extends State<HistorySheet>
               padding: const EdgeInsets.all(4),
               tabs: [
                 Tab(
+                  height: tabHeight,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -267,6 +271,7 @@ class _HistorySheetState extends State<HistorySheet>
                   ),
                 ),
                 Tab(
+                  height: tabHeight,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -660,12 +665,8 @@ class _SheetIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final targetSize = AccessibleSizing.minTouchTarget +
-        Theme.of(context).visualDensity.baseSizeAdjustment.dx.clamp(0, 8);
-    // The tappable area is 48 while the coloured pill stays 40, so the chrome is
-    // unchanged. It was a flat 40x40 before, which failed the minimum target —
-    // and went unnoticed because the earlier audit caught these buttons in their
-    // disabled state, where they carry no tap semantics for a guideline to check.
+    final targetSize = AccessibleSizing.themedTouchTarget(context);
+    // Only the hit area grows; the coloured pill stays 40 in both modes.
     return Tooltip(
       message: tooltip,
       child: Material(

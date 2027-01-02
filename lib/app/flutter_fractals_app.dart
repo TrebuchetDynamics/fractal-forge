@@ -186,19 +186,7 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
             AppThemeMode.highContrast => AppTheme.highContrast,
           };
           final theme = accessibility.largeTargetsEnabled
-              ? baseTheme.copyWith(
-                  visualDensity: const VisualDensity(
-                    horizontal: VisualDensity.maximumDensity,
-                    vertical: VisualDensity.maximumDensity,
-                  ),
-                  materialTapTargetSize: MaterialTapTargetSize.padded,
-                  iconButtonTheme: const IconButtonThemeData(
-                    style: ButtonStyle(
-                      minimumSize: WidgetStatePropertyAll(Size.square(56)),
-                      tapTargetSize: MaterialTapTargetSize.padded,
-                    ),
-                  ),
-                )
+              ? AppTheme.withLargeTargets(baseTheme)
               : baseTheme;
 
           return MaterialApp(

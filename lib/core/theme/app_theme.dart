@@ -452,6 +452,12 @@ class AccessibleSizing {
   /// Minimum focus indicator width.
   static const double focusIndicatorWidth = 3.0;
 
+  /// Square hit area for custom controls that don't get Material's padding.
+  static double themedTouchTarget(BuildContext context) {
+    final adjustment = Theme.of(context).visualDensity.baseSizeAdjustment.dy;
+    return (minTouchTarget + adjustment).clamp(minTouchTarget, largeTouchTarget);
+  }
+
   /// Returns the appropriate touch target size.
   ///
   /// When [largeTargets] is true, returns the larger size.
@@ -463,6 +469,23 @@ class AccessibleSizing {
 /// Premium app theme data.
 class AppTheme {
   AppTheme._();
+
+  /// Applies the Large Touch Targets setting to the selected theme.
+  static ThemeData withLargeTargets(ThemeData baseTheme) =>
+      baseTheme.copyWith(
+        // Two steps add 8 dp to the padded 48 dp target. Buttons also
+        // apply this adjustment to both edges of their vertical padding.
+        visualDensity: const VisualDensity(horizontal: 0, vertical: 2),
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+        iconButtonTheme: const IconButtonThemeData(
+          style: ButtonStyle(
+            minimumSize: WidgetStatePropertyAll(
+              Size.square(AccessibleSizing.largeTouchTarget),
+            ),
+            tapTargetSize: MaterialTapTargetSize.padded,
+          ),
+        ),
+      );
 
   static ThemeData get dark {
     return ThemeData.dark().copyWith(

@@ -2301,6 +2301,13 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('LARGE-TOUCH-TARGETS-1213', [
+    'lib/core/theme/app_theme.dart',
+    'lib/features/history/history_sheet.dart',
+    'lib/features/presets/preset_sheet.dart',
+    'lib/features/viewer/rendering/compare_renderer.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

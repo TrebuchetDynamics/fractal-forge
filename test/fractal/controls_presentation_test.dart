@@ -272,24 +272,30 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    const large = VisualDensity(
+    const maximum = VisualDensity(
       horizontal: VisualDensity.maximumDensity,
       vertical: VisualDensity.maximumDensity,
     );
-    for (final (id, density) in [
+    final themes = [
+      (AppTheme.dark.copyWith(visualDensity: VisualDensity.standard), 48),
+      (AppTheme.withLargeTargets(AppTheme.dark), 56),
+      // Independently stress the pre-fix vertical padding at maximum density.
+      (AppTheme.dark.copyWith(visualDensity: maximum), 76),
+    ];
+    for (final (id, theme, minimumHeight) in [
       for (final id in [
         'mandelbrot',
         'mandelbulb',
         'f1030_martin_hopalong_tight',
         'f1035_martin_hopalong_spider',
       ])
-        for (final density in [VisualDensity.standard, large]) (id, density),
+        for (final (theme, minimum) in themes) (id, theme, minimum),
     ]) {
       harness.controller.selectModule(harness.registry.byId(id));
       await tester.pumpWidget(
         harness.wrapScaffold(
           const FractalControlsHud(),
-          theme: AppTheme.dark.copyWith(visualDensity: density),
+          theme: theme,
         ),
       );
       await tester.pumpAndSettle();
@@ -311,14 +317,13 @@ void main() {
         expect(
           tester.getTopLeft(text).dx,
           closeTo(left, 1),
-          reason: '$id $density $label',
+          reason: '$id ${theme.visualDensity} $label',
         );
         if (label == 'Iterations' || label == 'Bailout') {
           final row = find.widgetWithText(TextButton, label);
           final size = tester.getSize(row);
           expect(size.width, 355); // Full width minus the two 10 dp insets.
-          // Preserve the pre-fix vertical padding at maximum density.
-          expect(size.height, greaterThanOrEqualTo(density == large ? 76 : 48));
+          expect(size.height, greaterThanOrEqualTo(minimumHeight));
         }
         final style = tester
             .widget<RichText>(

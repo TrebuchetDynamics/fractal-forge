@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/presets/preset_sheet.dart';
@@ -26,7 +27,11 @@ Future<void> _pumpSheet(
     await tester.binding.setSurfaceSize(size);
     addTearDown(() => tester.binding.setSurfaceSize(null));
   }
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({
+    'accessibility_large_targets': largeTargets,
+  });
+  final accessibility = await AccessibilityService.create();
+  addTearDown(accessibility.dispose);
   final controller = FractalController(ModuleRegistry());
   addTearDown(controller.dispose);
   final store = await PresetStore.create();
@@ -44,11 +49,11 @@ Future<void> _pumpSheet(
       providers: [
         ChangeNotifierProvider.value(value: controller),
         Provider.value(value: store),
+        ChangeNotifierProvider.value(value: accessibility),
       ],
       child: MaterialApp(
         theme: largeTargets
-            ? AppTheme.dark.copyWith(
-                visualDensity: const VisualDensity(horizontal: 4, vertical: 4))
+            ? AppTheme.withLargeTargets(AppTheme.dark)
             : AppTheme.dark,
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -69,6 +74,9 @@ void main() {
   testWidgets('preset rename keeps a 56px invisible target in large mode',
       (tester) async {
     await _pumpSheet(tester, largeTargets: true, size: const Size(320, 568));
+    await expectLater(tester, meetsGuideline(const MinimumTapTargetGuideline(
+      size: Size.square(56), link: 'docs/engineering/UI_GUIDELINES.md',
+    )));
     final rename = find.byTooltip('Rename preset').first;
     await tester.ensureVisible(rename);
     await tester.pumpAndSettle();
@@ -84,6 +92,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text(_longName), findsOneWidget);
+  });
+
+  testWidgets('large targets fit the narrow preset sheet at 2x text',
+      (tester) async {
+    await expectNoOverflow(
+      () => _pumpSheet(tester,
+          largeTargets: true, textScale: 2, size: const Size(320, 568)),
+      reason: 'Large Touch Targets on the preset sheet',
+    );
   });
 
   // A sheet's audit does not cover what the sheet opens. These dialogs were

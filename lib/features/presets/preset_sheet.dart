@@ -565,8 +565,8 @@ class _PresetChip extends StatelessWidget {
         // The apply surface defers hit testing to its child, so the chip itself
         // has to reach the minimum target — padding out empty space around a
         // 35px pill would not be tappable.
-        constraints: const BoxConstraints(
-          minHeight: AccessibleSizing.minTouchTarget,
+        constraints: BoxConstraints(
+          minHeight: AccessibleSizing.themedTouchTarget(context),
         ),
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
@@ -643,8 +643,8 @@ class _UserPresetChip extends StatelessWidget {
       onTap: onTap,
       builder: (isPressed) => AnimatedContainer(
         duration: AppAnimations.normal,
-        constraints: const BoxConstraints(
-          minHeight: AccessibleSizing.minTouchTarget,
+        constraints: BoxConstraints(
+          minHeight: AccessibleSizing.themedTouchTarget(context),
         ),
         padding: const EdgeInsets.only(
           left: AppSpacing.md,
@@ -807,8 +807,7 @@ class _ChipIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final targetSize = AccessibleSizing.minTouchTarget +
-        Theme.of(context).visualDensity.baseSizeAdjustment.dx.clamp(0, 8);
+    final targetSize = AccessibleSizing.themedTouchTarget(context);
     return Tooltip(
       message: tooltip,
       child: InkWell(

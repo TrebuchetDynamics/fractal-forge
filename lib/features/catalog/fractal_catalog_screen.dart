@@ -964,7 +964,8 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   static double _pinnedFilterBarHeight(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
     final searchHeight = math.max(48.0, scaler.scale(14) * 1.5 + 22);
-    final chipHeight = math.max(48.0, scaler.scale(12) * 1.4 + 18);
+    final chipHeight = math.max(
+        AccessibleSizing.themedTouchTarget(context), scaler.scale(12) * 1.4 + 18);
     // InputDecorator adds theme density on top of the search field metrics.
     final density =
         math.max(0.0, Theme.of(context).visualDensity.baseSizeAdjustment.dy);
@@ -1081,7 +1082,8 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       {required bool compact}) {
     final colors = Theme.of(context).colorScheme;
     // At phone widths the text menu crowds the three collection tabs. Keep the
-    // same menu and tooltip, but present it as a single 48-pixel icon there.
+    // same menu and tooltip, but present it as a single icon there.
+    final target = AccessibleSizing.themedTouchTarget(context);
     final compactMenu = compact;
     String label(CatalogDimensionFilter filter) => switch (filter) {
           CatalogDimensionFilter.all => l10n.catalogAllDimensions,
@@ -1099,7 +1101,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final filterName =
         l10n.catalogDimensionFilterLabel(label(_dimensionFilter));
     final menu = ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: compactMenu ? 48 : 128),
+      constraints: BoxConstraints(maxWidth: compactMenu ? target : 128),
       child: PopupMenuButton<CatalogDimensionFilter>(
         key: const Key('catalogDimensionMenu'),
         tooltip: filterName,
@@ -1118,6 +1120,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
             CatalogDimensionFilter.threeD,
           ])
             CheckedPopupMenuItem(
+              height: target,
               key: Key('catalogDimensionChip_${switch (filter) {
                 CatalogDimensionFilter.twoD => '2d',
                 CatalogDimensionFilter.threeD => '3d',
@@ -1137,7 +1140,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
         ],
         child: Container(
           constraints:
-              BoxConstraints(minHeight: 48, minWidth: compactMenu ? 48 : 72),
+              BoxConstraints(minHeight: target, minWidth: compactMenu ? target : 72),
           padding: EdgeInsets.symmetric(
               horizontal: compactMenu ? 12 : 8, vertical: 8),
           child: Semantics(
@@ -1395,7 +1398,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
           ? tileWidth
           : math.max(
                 tileWidth * 0.9,
-                _catalogGridControlSize +
+                AccessibleSizing.themedTouchTarget(context) +
                     _PreviewThumbnail.gridBadgeHeight(context, l10n, tileWidth),
               ) +
               _catalogCaptionHeight(context);

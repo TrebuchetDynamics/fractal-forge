@@ -1,11 +1,66 @@
 import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
+import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/viewer_test_app.dart';
 
 void main() {
+  for (final large in [false, true]) {
+    testWidgets('Mandelbrot Share shows Image settings without scrolling '
+        '(large targets: $large)', (tester) async {
+      const insets = FakeViewPadding(top: 49, bottom: 48);
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(384, 832)
+        ..viewPadding = insets
+        ..padding = insets;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({
+        'accessibility_large_targets': large,
+        'accessibility_reduced_motion': true,
+      });
+      final theme = await viewerPhoneTheme(tester);
+      await tester.pumpWidget(
+        await viewerTestApp(
+          theme: large ? AppTheme.withLargeTargets(theme) : theme,
+          textScale: 1,
+          home: const FractalViewerScreen(restoreViewerSession: false),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+      await tester.pumpAndSettle();
+      final sheet = tester.widget<ExportOptionsSheet>(
+        find.byType(ExportOptionsSheet),
+      );
+      expect(sheet.fractalType, 'mandelbrot');
+      for (final key in [
+        'exportSaveButton',
+        'exportShareButton',
+        'viewerShareLinkAction',
+      ]) {
+        final action = find.byKey(Key(key));
+        final size = tester.getSize(action);
+        expect(size.width, greaterThanOrEqualTo(large ? 56 : 48), reason: key);
+        expect(
+          size.height,
+          large ? inInclusiveRange(56, 64) : equals(48),
+          reason: key,
+        );
+        expect(action.hitTestable(), findsOneWidget);
+      }
+      final panel = tester.getRect(find.byKey(const Key('viewerPanel')));
+      final title = tester.getRect(find.text('Image settings'));
+      expect(panel.intersect(title), title);
+    });
+  }
+
   for (final label in ['Copy link', 'Share']) {
     testWidgets('$label retains medium-impact feedback', (tester) async {
       final calls = <MethodCall>[];
