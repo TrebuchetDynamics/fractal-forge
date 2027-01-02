@@ -506,6 +506,8 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         // for the status and label and the 8 dp gap before the grid.
         final wedges = panel.tool == ViewerTool.kaleidoscope;
         final random = panel.tool == ViewerTool.randomFractal;
+        final palette = panel.tool == ViewerTool.palette;
+        final largeTargets = accessibility?.largeTargetsEnabled == true;
         final compactMinimum = wedges ? 2 * target + 56 : 124.0;
         var width = math.min(safe.width, math.min(cap, panel._size.width));
         var height = safe.height;
@@ -516,7 +518,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                   math.max(compactMinimum, viewport.height * fraction),
                 )
               : panel._size.height * scale;
-          height = math.min(height, random ? viewport.height * .5 : preferred);
+          height = math.min(height, random ? viewport.height * .6 : preferred);
         }
         const gap = 10.0;
         var left = safe.center.dx - width / 2;
@@ -553,11 +555,12 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
               ? below < target + 56 && above > below
               : above >= target + 56 || above >= below;
           final edge = up ? anchor.top - gap : belowEdge;
-          // Random uses half the viewport. Other narrow menus keep 64%
-          // for artwork unless that would push them over the toolbar.
+          // Random uses 60% of the inset viewport. Other narrow menus keep
+          // 64% for artwork unless that would push them over the toolbar;
+          // Color gives up 4% when Large Touch Targets enlarge its controls.
           final artLimit = wedges
               ? math.min(size.height * .64, edge - compactMinimum)
-              : size.height * .64;
+              : size.height * (palette && largeTargets ? .60 : .64);
           final limit = up && compact && !random && cap == 320 &&
                   size.height > size.width &&
                   (widget.chromeClearance == EdgeInsets.zero ||
