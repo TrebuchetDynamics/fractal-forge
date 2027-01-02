@@ -2301,6 +2301,12 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('PALETTE-SWATCH-1212', [
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'physical-events': {'lib/core/services/rendering/palette/shader_palette.dart'},
+  }),
 ];
 
 const _languageBindings = {
