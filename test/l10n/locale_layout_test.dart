@@ -135,6 +135,23 @@ String? _scriptFont(String characters) {
   return files.contains(preferred) ? preferred : files.firstOrNull;
 }
 
+Future<void> _settleFormulaRender(WidgetTester tester) async {
+  await tester.pump();
+  await tester.runAsync(() async {
+    for (var attempt = 0;
+        attempt < 1500 &&
+            (find.byType(RawImage).evaluate().isEmpty ||
+                find.byType(CircularProgressIndicator).evaluate().isNotEmpty);
+        attempt++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await tester.pump();
+    }
+  });
+  await tester.pump();
+  expect(find.byType(RawImage), findsOneWidget);
+  expect(find.byType(CircularProgressIndicator), findsNothing);
+}
+
 bool _loaded = false;
 Future<void> _fonts(WidgetTester tester) async {
   final labels = {
@@ -416,7 +433,7 @@ void main() {
               ),
             ),
           );
-          await tester.pumpAndSettle();
+          await _settleFormulaRender(tester);
           final help = find.text(l.frmSyntaxHelp);
           final scroll = Scrollable.of(tester.element(help)).position;
           await tester.drag(

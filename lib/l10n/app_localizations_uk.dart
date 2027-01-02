@@ -7352,9 +7352,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get frmRender => 'Побудувати';
 
   @override
-  String get frmTapRenderToPreview => 'Натисніть «Побудувати» для перегляду';
-
-  @override
   String get frmSyntaxHelp =>
       'Доступні + - * / ^, функції (sqr, conj, exp, sin, …) і літерали (re, im) зі змінними pixel / z / c. Типова умова виходу: |z|² > 4. Щоб задати власну, додайте рядок на зразок cabs2(z) <= 4.';
 

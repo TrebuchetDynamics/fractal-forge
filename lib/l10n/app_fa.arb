@@ -2857,7 +2857,6 @@
   "settingsLicencesLoadFailed": "مجوزها و قدردانی‌ها بارگیری نشدند. دوباره تلاش کنید.",
   "frmFormulaFieldLabel": "فرمول FRM",
   "frmRender": "رسم",
-  "frmTapRenderToPreview": "برای پیش‌نمایش، «رسم» را بزنید",
   "frmSyntaxHelp": "عملگرها: \u2066+ - * / ^\u2069\nتابع‌ها: \u2066sqr, conj, exp, sin, …\u2069\nثابت‌های مختلط: \u2066(re, im)\u2069\nمتغیرها: \u2066pixel / z / c\u2069\nشرط پیش‌فرض گریز: \u2066|z|² > 4\u2069\nبرای تغییر شرط، سطری مانند \u2066cabs2(z) <= 4\u2069 اضافه کنید.",
   "debugReportTitle": "گزارش اشکال‌زدایی پردازندهٔ گرافیکی",
   "debugReportSavedReport": "گزارش ذخیره شد: \u2066{path}\u2069",

@@ -7273,9 +7273,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get frmRender => 'رسم';
 
   @override
-  String get frmTapRenderToPreview => 'اضغط على «رسم» للمعاينة';
-
-  @override
   String get frmSyntaxHelp =>
       'العمليات: ⁦+ - * / ^⁩\nمن الدوال المدعومة:\n⁦sqr, conj, exp, sin, …⁩\nالقيم الصريحة: ⁦(re, im)⁩\nالمتغيّرات: ⁦pixel / z / c⁩\nشرط الإفلات الافتراضي:\n⁦|z|² > 4⁩\nلتغييره، أضف سطرًا مثل:\n⁦cabs2(z) <= 4⁩';
 

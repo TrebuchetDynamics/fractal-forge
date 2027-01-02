@@ -2470,7 +2470,6 @@
   "settingsLicencesLoadFailed": "Impossible de charger les licences et les crédits. Réessayez.",
   "frmFormulaFieldLabel": "Formule FRM",
   "frmRender": "Générer",
-  "frmTapRenderToPreview": "Touchez « Générer » pour voir l’aperçu",
   "frmSyntaxHelp": "Utilisez + - * / ^, des fonctions (sqr, conj, exp, sin, …) et des valeurs littérales (re, im) avec les variables pixel / z / c. Par défaut, il y a échappement si |z|² > 4. Pour changer ce critère, ajoutez une ligne comme cabs2(z) <= 4.",
   "debugReportTitle": "Rapport de débogage GPU",
   "debugReportSavedReport": "Rapport enregistré : {path}",

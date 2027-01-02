@@ -7367,9 +7367,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get frmRender => 'Построить';
 
   @override
-  String get frmTapRenderToPreview => 'Для просмотра нажмите «Построить»';
-
-  @override
   String get frmSyntaxHelp =>
       'Поддерживаются операции + - * / ^, функции (sqr, conj, exp, sin, …), литералы (re, im) и переменные pixel / z / c. По умолчанию выход при |z|² > 4. Чтобы задать своё условие, добавьте строку вида cabs2(z) <= 4.';
 

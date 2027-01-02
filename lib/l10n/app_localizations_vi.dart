@@ -7231,9 +7231,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get frmRender => 'Kết xuất';
 
   @override
-  String get frmTapRenderToPreview => 'Chạm vào Kết xuất để xem trước';
-
-  @override
   String get frmSyntaxHelp =>
       'Hỗ trợ + - * / ^, các hàm (sqr, conj, exp, sin, …) và hằng dạng (re, im) với các biến pixel / z / c. Điều kiện thoát mặc định là |z|² > 4. Thêm một dòng như cabs2(z) <= 4 để tự đặt điều kiện.';
 

@@ -2445,7 +2445,6 @@
   "settingsLicencesLoadFailed": "اجازت نامے اور اعترافِ خدمات نہیں کھل سکے۔ دوبارہ کوشش کریں۔",
   "frmFormulaFieldLabel": "FRM فارمولا",
   "frmRender": "تصویر بنائیں",
-  "frmTapRenderToPreview": "جھلک کے لیے تصویر بنائیں دبائیں",
   "frmSyntaxHelp": "حسابی عمل: \u2066+ - * / ^\u2069\nتفاعل: \u2066(sqr, conj, exp, sin, …)\u2069\nعددی جوڑے: \u2066(re, im)\u2069\nمتغیرات: \u2066pixel / z / c\u2069\nفرار کی طے شدہ شرط:\n\u2066|z|² > 4\u2069\nاپنی شرط کے لیے ایسی سطر شامل کریں:\n\u2066cabs2(z) <= 4\u2069",
   "debugReportTitle": "GPU کی تشخیصی رپورٹ",
   "debugReportSavedReport": "رپورٹ محفوظ ہوئی: {path}",

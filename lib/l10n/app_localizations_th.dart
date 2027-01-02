@@ -7193,9 +7193,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get frmRender => 'สร้างภาพ';
 
   @override
-  String get frmTapRenderToPreview => 'แตะสร้างภาพเพื่อดูตัวอย่าง';
-
-  @override
   String get frmSyntaxHelp =>
       'รองรับ + - * / ^ ฟังก์ชัน (sqr, conj, exp, sin, …) และค่าคงที่รูป (re, im) ร่วมกับตัวแปร pixel / z / c เกณฑ์หลุดออกเริ่มต้นคือ |z|² > 4 หากต้องการกำหนดเอง ให้เพิ่มบรรทัดเช่น cabs2(z) <= 4';
 

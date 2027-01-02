@@ -7369,9 +7369,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get frmRender => 'Genera';
 
   @override
-  String get frmTapRenderToPreview => 'Tocca Genera per vedere l’anteprima';
-
-  @override
   String get frmSyntaxHelp =>
       'Sono supportati + - * / ^, funzioni (sqr, conj, exp, sin, …) e valori letterali (re, im) con le variabili pixel / z / c. La condizione di fuga predefinita è |z|² > 4. Per personalizzarla, aggiungi una riga come cabs2(z) <= 4.';
 

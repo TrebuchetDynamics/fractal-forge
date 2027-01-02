@@ -7370,10 +7370,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get frmRender => 'Renderuj';
 
   @override
-  String get frmTapRenderToPreview =>
-      'Dotknij „Renderuj”, aby zobaczyć podgląd';
-
-  @override
   String get frmSyntaxHelp =>
       'Możesz używać operatorów + - * / ^, funkcji (sqr, conj, exp, sin, …), literałów (re, im) i zmiennych pixel / z / c. Domyślny warunek ucieczki to |z|² > 4. Aby ustawić własny, dodaj wiersz, np. cabs2(z) <= 4.';
 

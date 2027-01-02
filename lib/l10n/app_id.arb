@@ -2461,7 +2461,6 @@
   "settingsLicencesLoadFailed": "Lisensi dan kredit tidak dapat dimuat. Coba lagi.",
   "frmFormulaFieldLabel": "Rumus FRM",
   "frmRender": "Render gambar",
-  "frmTapRenderToPreview": "Ketuk Render gambar untuk melihat pratinjau",
   "frmSyntaxHelp": "Mendukung + - * / ^, fungsi (sqr, conj, exp, sin, …), dan literal (re, im) dengan variabel pixel / z / c. Kondisi lepas bawaan adalah |z|² > 4. Tambahkan baris seperti cabs2(z) <= 4 untuk menentukan kondisi sendiri.",
   "debugReportTitle": "Laporan debug GPU",
   "debugReportSavedReport": "Laporan disimpan: {path}",

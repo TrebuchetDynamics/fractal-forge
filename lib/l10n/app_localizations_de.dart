@@ -7301,9 +7301,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get frmRender => 'Rendern';
 
   @override
-  String get frmTapRenderToPreview => 'Für die Vorschau auf „Rendern“ tippen';
-
-  @override
   String get frmSyntaxHelp =>
       'Unterstützt + - * / ^, Funktionen (sqr, conj, exp, sin, …) und (re, im)-Literale mit den Variablen pixel / z / c. Standardmäßig gilt als Fluchtbedingung |z|² > 4. Für eine eigene Bedingung füge eine Zeile wie cabs2(z) <= 4 hinzu.';
 

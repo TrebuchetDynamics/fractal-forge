@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/formulas/frm_formula_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -31,7 +32,43 @@ Future<void> _pumpLab(
       home: const FrmFormulaScreen(),
     ),
   );
+  await tester.pump();
+  await tester.runAsync(() async {
+    for (var attempt = 0;
+        attempt < 1500 &&
+            (find.byType(RawImage).evaluate().isEmpty ||
+                find.byType(CircularProgressIndicator).evaluate().isNotEmpty);
+        attempt++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await tester.pump();
+    }
+  });
+  expect(find.byType(RawImage), findsOneWidget);
+  expect(find.byType(CircularProgressIndicator), findsNothing);
   await tester.pumpAndSettle();
+}
+
+String? _focusedControl() {
+  final focused = FocusManager.instance.primaryFocus?.context;
+  if (focused == null) return null;
+  String? label;
+  (focused as Element).visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    if (widget is ActionChip && widget.label is Text) {
+      label = (widget.label as Text).data;
+      return false;
+    }
+    if (widget is FilledButton) {
+      label = 'Render';
+      return false;
+    }
+    if (widget is TextField) {
+      label = 'Field';
+      return false;
+    }
+    return true;
+  });
+  return label;
 }
 
 void main() {
@@ -72,19 +109,34 @@ void main() {
       }
     }
 
+    testWidgets('Tab goes from the last example to Render then the field',
+        (tester) async {
+      await _pumpLab(tester);
+      final order = <String?>[];
+      for (var step = 0; step < 10; step++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        final focused = _focusedControl();
+        order.add(focused);
+        if (focused == 'Field') break;
+      }
+      expect(order,
+          ['Mandelbrot', 'Julia', 'Cubic', 'Tricorn', 'Render', 'Field']);
+    });
+
     testWidgets('copy localizes', (tester) async {
       await _pumpLab(tester, locale: const Locale('es'));
 
       expect(find.text('Laboratorio de fórmulas'), findsOneWidget);
       expect(find.text('Renderizar'), findsOneWidget);
       expect(find.text('Fórmula FRM'), findsOneWidget);
-      expect(find.text('Toca Renderizar para previsualizar'), findsOneWidget);
+      expect(find.byType(RawImage), findsOneWidget);
+      expect(find.text('Toca Renderizar para previsualizar'), findsNothing);
 
       for (final english in const [
         'Formula Lab',
         'Render',
         'FRM formula',
-        'Tap Render to preview',
       ]) {
         expect(find.text(english), findsNothing, reason: english);
       }

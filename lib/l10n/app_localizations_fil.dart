@@ -7375,9 +7375,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get frmRender => 'Buuin';
 
   @override
-  String get frmTapRenderToPreview => 'I-tap ang Buuin para makita ang resulta';
-
-  @override
   String get frmSyntaxHelp =>
       'Puwede ang + - * / ^, mga punsiyon (sqr, conj, exp, sin, …) at mga literal na (re, im) na may mga baryabol na pixel / z / c. Ang paunang kondisyon ng pagtakas ay |z|² > 4. Magdagdag ng linyang gaya ng cabs2(z) <= 4 para magtakda ng sarili mong kondisyon.';
 

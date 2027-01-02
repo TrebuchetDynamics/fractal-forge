@@ -6976,9 +6976,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get frmRender => '算繪';
 
   @override
-  String get frmTapRenderToPreview => '輕點「算繪」即可預覽';
-
-  @override
   String get frmSyntaxHelp =>
       '支援 + - * / ^、函數（sqr、conj、exp、sin 等）及 (re, im) 形式的常值，可使用變數 pixel / z / c。預設逃逸條件為 |z|² > 4；如要自訂條件，可另起一行輸入 cabs2(z) <= 4 等判斷式。';
 

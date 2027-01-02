@@ -40,8 +40,16 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
 
   ui.Image? _image;
   Object? _error;
-  bool _rendering = false;
+  bool _rendering = true;
   int _renderSeq = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _render();
+    });
+  }
 
   @override
   void dispose() {
@@ -151,6 +159,12 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
                 ],
               ),
               const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: _rendering ? null : _render,
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text(l10n.frmRender),
+              ),
+              const SizedBox(height: 12),
               // Keep the editable source LTR for assistive technology too,
               // without changing the direction of the localized field label.
               Semantics(
@@ -166,12 +180,6 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
                     labelText: l10n.frmFormulaFieldLabel,
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: _rendering ? null : _render,
-                icon: const Icon(Icons.play_arrow_rounded),
-                label: Text(l10n.frmRender),
               ),
               const SizedBox(height: 12),
               Text(
@@ -208,15 +216,6 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
             ),
           );
     if (image == null && errorView != null) return errorView;
-    if (image == null && !_rendering) {
-      return Center(
-        child: Text(
-          l10n.frmTapRenderToPreview,
-          style: theme.textTheme.bodyMedium
-              ?.copyWith(color: Colors.white.withValues(alpha: 0.6)),
-        ),
-      );
-    }
     return Stack(
       fit: StackFit.expand,
       children: [

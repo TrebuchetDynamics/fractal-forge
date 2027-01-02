@@ -41,6 +41,23 @@ class _UnavailableFolder extends ExportService {
       throw UnsupportedError('private diagnostic');
 }
 
+Future<void> _settleFormulaRender(WidgetTester tester) async {
+  await tester.pump();
+  await tester.runAsync(() async {
+    for (var attempt = 0;
+        attempt < 1500 &&
+            (find.byType(RawImage).evaluate().isEmpty ||
+                find.byType(CircularProgressIndicator).evaluate().isNotEmpty);
+        attempt++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await tester.pump();
+    }
+  });
+  await tester.pump();
+  expect(find.byType(RawImage), findsOneWidget);
+  expect(find.byType(CircularProgressIndicator), findsNothing);
+}
+
 // Guidance and failure routes (#639), including the adjacent consumer suites:
 // • Launch: loading → recovery / Retry → Home; splash, safe mode, catalog
 //   previews, link / session recovery, Settings, reminders, FRM help and errors.
@@ -168,6 +185,7 @@ void main() {
       await tester.pumpWidget(app(const FrmFormulaScreen()));
       expect(find.text(l10n.settingsFormulaLab), findsOneWidget);
       expect(find.text(l10n.frmSyntaxHelp), findsOneWidget);
+      await _settleFormulaRender(tester);
       await tester.enterText(find.byType(TextField), '!');
       await tester.ensureVisible(find.text(l10n.frmRender));
       await tester.tap(find.text(l10n.frmRender));
