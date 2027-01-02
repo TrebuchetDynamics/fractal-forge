@@ -7025,9 +7025,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get frmRender => '렌더링';
 
   @override
-  String get frmTapRenderToPreview => '렌더링을 눌러 미리 보세요.';
-
-  @override
   String get frmSyntaxHelp =>
       '변수 pixel / z / c와 함께 연산자 + - * / ^, 함수(sqr, conj, exp, sin, …), (re, im) 형식의 리터럴을 사용할 수 있습니다. 기본 탈출 조건은 |z|² > 4입니다. 직접 설정하려면 cabs2(z) <= 4 같은 줄을 추가하세요.';
 

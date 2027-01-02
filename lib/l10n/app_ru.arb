@@ -3148,7 +3148,6 @@
   "settingsLicencesLoadFailed": "Не удалось загрузить лицензии и сведения об авторах. Повторите попытку.",
   "frmFormulaFieldLabel": "Формула FRM",
   "frmRender": "Построить",
-  "frmTapRenderToPreview": "Для просмотра нажмите «Построить»",
   "frmSyntaxHelp": "Поддерживаются операции + - * / ^, функции (sqr, conj, exp, sin, …), литералы (re, im) и переменные pixel / z / c. По умолчанию выход при |z|² > 4. Чтобы задать своё условие, добавьте строку вида cabs2(z) <= 4.",
   "debugReportTitle": "Отчёт об отладке GPU",
   "debugReportSavedReport": "Отчёт сохранён: {path}",

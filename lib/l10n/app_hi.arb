@@ -3289,7 +3289,6 @@
   "settingsLicencesLoadFailed": "लाइसेंस और श्रेय लोड नहीं हो सके। कृपया फिर कोशिश करें।",
   "frmFormulaFieldLabel": "FRM सूत्र",
   "frmRender": "चित्र बनाएँ",
-  "frmTapRenderToPreview": "झलक देखने के लिए ‘चित्र बनाएँ’ छुएँ",
   "frmSyntaxHelp": "+ - * / ^, फलन (sqr, conj, exp, sin, …) और (re, im) के सीधे मानों के साथ pixel / z / c चर इस्तेमाल कर सकते हैं। पलायन की मूल शर्त |z|² > 4 है। अपनी शर्त के लिए cabs2(z) <= 4 जैसी पंक्ति जोड़ें।",
   "debugReportTitle": "GPU डीबग रिपोर्ट",
   "debugReportSavedReport": "सहेजी गई रिपोर्ट: {path}",

@@ -7011,9 +7011,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get frmRender => '描画';
 
   @override
-  String get frmTapRenderToPreview => '「描画」をタップしてプレビュー';
-
-  @override
   String get frmSyntaxHelp =>
       '演算子 + - * / ^、関数（sqr、conj、exp、sin など）、(re, im) 形式の定数、変数 pixel / z / c が使えます。標準の発散条件は |z|² > 4 です。条件を変えるには cabs2(z) <= 4 のような行を追加してください。';
 

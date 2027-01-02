@@ -3163,7 +3163,6 @@
   "settingsLicencesLoadFailed": "Nie udało się wczytać licencji i listy twórców. Spróbuj ponownie.",
   "frmFormulaFieldLabel": "Wzór FRM",
   "frmRender": "Renderuj",
-  "frmTapRenderToPreview": "Dotknij „Renderuj”, aby zobaczyć podgląd",
   "frmSyntaxHelp": "Możesz używać operatorów + - * / ^, funkcji (sqr, conj, exp, sin, …), literałów (re, im) i zmiennych pixel / z / c. Domyślny warunek ucieczki to |z|² > 4. Aby ustawić własny, dodaj wiersz, np. cabs2(z) <= 4.",
   "debugReportTitle": "Raport diagnostyczny GPU",
   "debugReportSavedReport": "Zapisano raport: {path}",

@@ -3151,7 +3151,6 @@
   "settingsLicencesLoadFailed": "Не вдалося завантажити ліцензії та подяки. Спробуйте ще раз.",
   "frmFormulaFieldLabel": "Формула FRM",
   "frmRender": "Побудувати",
-  "frmTapRenderToPreview": "Натисніть «Побудувати» для перегляду",
   "frmSyntaxHelp": "Доступні + - * / ^, функції (sqr, conj, exp, sin, …) і літерали (re, im) зі змінними pixel / z / c. Типова умова виходу: |z|² > 4. Щоб задати власну, додайте рядок на зразок cabs2(z) <= 4.",
   "debugReportTitle": "Звіт налагодження ГП",
   "debugReportSavedReport": "Звіт збережено: {path}",

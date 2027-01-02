@@ -3336,7 +3336,6 @@
   "settingsLicencesLoadFailed": "Lizenzen und Mitwirkende konnten nicht geladen werden. Versuche es erneut.",
   "frmFormulaFieldLabel": "FRM-Formel",
   "frmRender": "Rendern",
-  "frmTapRenderToPreview": "Für die Vorschau auf „Rendern“ tippen",
   "frmSyntaxHelp": "Unterstützt + - * / ^, Funktionen (sqr, conj, exp, sin, …) und (re, im)-Literale mit den Variablen pixel / z / c. Standardmäßig gilt als Fluchtbedingung |z|² > 4. Für eine eigene Bedingung füge eine Zeile wie cabs2(z) <= 4 hinzu.",
   "debugReportTitle": "GPU-Diagnosebericht",
   "debugReportSavedReport": "Bericht gespeichert: {path}",

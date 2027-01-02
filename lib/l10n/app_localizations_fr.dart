@@ -7363,9 +7363,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get frmRender => 'Générer';
 
   @override
-  String get frmTapRenderToPreview => 'Touchez « Générer » pour voir l’aperçu';
-
-  @override
   String get frmSyntaxHelp =>
       'Utilisez + - * / ^, des fonctions (sqr, conj, exp, sin, …) et des valeurs littérales (re, im) avec les variables pixel / z / c. Par défaut, il y a échappement si |z|² > 4. Pour changer ce critère, ajoutez une ligne comme cabs2(z) <= 4.';
 

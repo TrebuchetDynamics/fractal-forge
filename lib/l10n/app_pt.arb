@@ -3001,7 +3001,6 @@
   "settingsLicencesLoadFailed": "Não foi possível carregar as licenças e os créditos. Tente novamente.",
   "frmFormulaFieldLabel": "Fórmula FRM",
   "frmRender": "Renderizar",
-  "frmTapRenderToPreview": "Toque em Renderizar para ver a prévia",
   "frmSyntaxHelp": "Aceita + - * / ^, funções (sqr, conj, exp, sin, …) e literais (re, im) com as variáveis pixel / z / c. O escape padrão é |z|² > 4. Adicione uma linha como cabs2(z) <= 4 para definir seu próprio limite.",
   "debugReportTitle": "Relatório de depuração da GPU",
   "debugReportSavedReport": "Relatório salvo: {path}",

@@ -7245,10 +7245,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get frmRender => 'Render gambar';
 
   @override
-  String get frmTapRenderToPreview =>
-      'Ketuk Render gambar untuk melihat pratinjau';
-
-  @override
   String get frmSyntaxHelp =>
       'Mendukung + - * / ^, fungsi (sqr, conj, exp, sin, …), dan literal (re, im) dengan variabel pixel / z / c. Kondisi lepas bawaan adalah |z|² > 4. Tambahkan baris seperti cabs2(z) <= 4 untuk menentukan kondisi sendiri.';
 

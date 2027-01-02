@@ -7234,9 +7234,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get frmRender => 'تصویر بنائیں';
 
   @override
-  String get frmTapRenderToPreview => 'جھلک کے لیے تصویر بنائیں دبائیں';
-
-  @override
   String get frmSyntaxHelp =>
       'حسابی عمل: ⁦+ - * / ^⁩\nتفاعل: ⁦(sqr, conj, exp, sin, …)⁩\nعددی جوڑے: ⁦(re, im)⁩\nمتغیرات: ⁦pixel / z / c⁩\nفرار کی طے شدہ شرط:\n⁦|z|² > 4⁩\nاپنی شرط کے لیے ایسی سطر شامل کریں:\n⁦cabs2(z) <= 4⁩';
 

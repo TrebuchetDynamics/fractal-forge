@@ -3148,7 +3148,6 @@
   "settingsLicencesLoadFailed": "無法載入授權條款與致謝，請重試。",
   "frmFormulaFieldLabel": "FRM 公式",
   "frmRender": "算繪",
-  "frmTapRenderToPreview": "輕點「算繪」即可預覽",
   "frmSyntaxHelp": "支援 + - * / ^、函數（sqr、conj、exp、sin 等）及 (re, im) 形式的常值，可使用變數 pixel / z / c。預設逃逸條件為 |z|² > 4；如要自訂條件，可另起一行輸入 cabs2(z) <= 4 等判斷式。",
   "debugReportTitle": "GPU 偵錯報告",
   "debugReportSavedReport": "報告已儲存至：{path}",

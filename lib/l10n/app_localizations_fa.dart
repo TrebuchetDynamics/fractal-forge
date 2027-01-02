@@ -7227,9 +7227,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get frmRender => 'رسم';
 
   @override
-  String get frmTapRenderToPreview => 'برای پیش‌نمایش، «رسم» را بزنید';
-
-  @override
   String get frmSyntaxHelp =>
       'عملگرها: ⁦+ - * / ^⁩\nتابع‌ها: ⁦sqr, conj, exp, sin, …⁩\nثابت‌های مختلط: ⁦(re, im)⁩\nمتغیرها: ⁦pixel / z / c⁩\nشرط پیش‌فرض گریز: ⁦|z|² > 4⁩\nبرای تغییر شرط، سطری مانند ⁦cabs2(z) <= 4⁩ اضافه کنید.';
 

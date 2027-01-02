@@ -7232,9 +7232,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get frmRender => 'चित्र बनाएँ';
 
   @override
-  String get frmTapRenderToPreview => 'झलक देखने के लिए ‘चित्र बनाएँ’ छुएँ';
-
-  @override
   String get frmSyntaxHelp =>
       '+ - * / ^, फलन (sqr, conj, exp, sin, …) और (re, im) के सीधे मानों के साथ pixel / z / c चर इस्तेमाल कर सकते हैं। पलायन की मूल शर्त |z|² > 4 है। अपनी शर्त के लिए cabs2(z) <= 4 जैसी पंक्ति जोड़ें।';
 

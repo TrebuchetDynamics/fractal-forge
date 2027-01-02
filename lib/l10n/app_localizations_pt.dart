@@ -7343,9 +7343,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get frmRender => 'Renderizar';
 
   @override
-  String get frmTapRenderToPreview => 'Toque em Renderizar para ver a prévia';
-
-  @override
   String get frmSyntaxHelp =>
       'Aceita + - * / ^, funções (sqr, conj, exp, sin, …) e literais (re, im) com as variáveis pixel / z / c. O escape padrão é |z|² > 4. Adicione uma linha como cabs2(z) <= 4 para definir seu próprio limite.';
 

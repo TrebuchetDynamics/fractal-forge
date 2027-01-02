@@ -7263,9 +7263,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get frmRender => 'Çiz';
 
   @override
-  String get frmTapRenderToPreview => 'Önizlemek için Çiz düğmesine dokunun';
-
-  @override
   String get frmSyntaxHelp =>
       '+ - * / ^ işleçleri, fonksiyonlar (sqr, conj, exp, sin, …), (re, im) biçiminde sabitler ve pixel / z / c değişkenleri desteklenir. Varsayılan kaçış koşulu |z|² > 4. Kendi koşulunuzu belirlemek için cabs2(z) <= 4 gibi bir satır ekleyin.';
 

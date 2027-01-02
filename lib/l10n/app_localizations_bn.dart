@@ -7249,9 +7249,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get frmRender => 'আঁকুন';
 
   @override
-  String get frmTapRenderToPreview => 'পূর্বরূপ দেখতে ‘আঁকুন’ চাপুন';
-
-  @override
   String get frmSyntaxHelp =>
       '+ - * / ^, ফাংশন (sqr, conj, exp, sin, …), (re, im) আকারের ধ্রুবক ও pixel / z / c চলক ব্যবহার করা যায়। মুক্তির প্রাথমিক শর্ত |z|² > 4। নিজের শর্ত দিতে cabs2(z) <= 4-এর মতো একটি লাইন যোগ করুন।';
 

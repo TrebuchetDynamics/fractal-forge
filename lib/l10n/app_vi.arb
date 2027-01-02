@@ -3172,7 +3172,6 @@
   "settingsLicencesLoadFailed": "Không tải được giấy phép và thông tin ghi công. Hãy thử lại.",
   "frmFormulaFieldLabel": "Công thức FRM",
   "frmRender": "Kết xuất",
-  "frmTapRenderToPreview": "Chạm vào Kết xuất để xem trước",
   "frmSyntaxHelp": "Hỗ trợ + - * / ^, các hàm (sqr, conj, exp, sin, …) và hằng dạng (re, im) với các biến pixel / z / c. Điều kiện thoát mặc định là |z|² > 4. Thêm một dòng như cabs2(z) <= 4 để tự đặt điều kiện.",
   "debugReportTitle": "Báo cáo gỡ lỗi GPU",
   "debugReportSavedReport": "Đã lưu báo cáo: {path}",

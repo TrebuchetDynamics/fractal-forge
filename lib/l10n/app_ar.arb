@@ -2314,7 +2314,6 @@
   "settingsLicencesLoadFailed": "تعذّر تحميل التراخيص والشكر والتقدير. يُرجى إعادة المحاولة.",
   "frmFormulaFieldLabel": "صيغة FRM",
   "frmRender": "رسم",
-  "frmTapRenderToPreview": "اضغط على «رسم» للمعاينة",
   "frmSyntaxHelp": "العمليات: \u2066+ - * / ^\u2069\nمن الدوال المدعومة:\n\u2066sqr, conj, exp, sin, …\u2069\nالقيم الصريحة: \u2066(re, im)\u2069\nالمتغيّرات: \u2066pixel / z / c\u2069\nشرط الإفلات الافتراضي:\n\u2066|z|² > 4\u2069\nلتغييره، أضف سطرًا مثل:\n\u2066cabs2(z) <= 4\u2069",
   "debugReportTitle": "تقرير تصحيح أخطاء معالج الرسوميات",
   "debugReportSavedReport": "حُفظ التقرير في: {path}",

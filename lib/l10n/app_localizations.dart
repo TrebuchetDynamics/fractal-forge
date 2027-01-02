@@ -13499,12 +13499,6 @@ abstract class AppLocalizations {
   /// **'Render'**
   String get frmRender;
 
-  /// No description provided for @frmTapRenderToPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap Render to preview'**
-  String get frmTapRenderToPreview;
-
   /// No description provided for @frmSyntaxHelp.
   ///
   /// In en, this message translates to:
