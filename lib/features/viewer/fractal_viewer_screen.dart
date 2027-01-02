@@ -4583,7 +4583,7 @@ class _PaletteStripState extends State<_PaletteStrip> {
             if (!panel.isCurrent) return const SizedBox.shrink();
             return Column(mainAxisSize: MainAxisSize.min, children: [
               SizedBox(
-                height: 56 + labelHeight.ceilToDouble(),
+                height: 44 + labelHeight.ceilToDouble(),
                 child: ScrollConfiguration(
                   behavior: behavior.copyWith(dragDevices: {
                     ...behavior.dragDevices,

@@ -427,53 +427,132 @@ void main() {
 
     final nextPalette = find.byKey(const Key('viewerColorCycleButton'));
 
-    for (final size in const [Size(390, 844), Size(360, 800)]) {
-      testWidgets('compact Color shows all of Next palette on $size', (
-        tester,
-      ) async {
-        tester.view.devicePixelRatio = 1;
-        tester.view.physicalSize = size;
-        addTearDown(tester.view.reset);
-        await openPicker(tester, theme: AppTheme.dark);
-        final bounds = tester.getRect(panel);
-        expect(bounds.top, greaterThanOrEqualTo(size.height * .64));
-        expectInside(tester.getRect(nextPalette), bounds);
-        expect(tester.getSize(nextPalette).height, 48);
-        expect(nextPalette.hitTestable(), findsOneWidget);
-      });
+    for (final (size, padding, large) in const [
+      (Size(390, 844), FakeViewPadding.zero, false),
+      (Size(360, 800), FakeViewPadding.zero, false),
+      (Size(384, 832), FakeViewPadding(top: 49, bottom: 48), false),
+      (Size(384, 832), FakeViewPadding(top: 49, bottom: 48), true),
+    ]) {
+      testWidgets(
+        'compact Color shows all of Next palette on $size '
+        '(top ${padding.top}, large $large)',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = size;
+          tester.view.viewPadding = padding;
+          tester.view.padding = padding;
+          addTearDown(tester.view.reset);
+          if (large) {
+            SharedPreferences.setMockInitialValues({
+              'accessibility_large_targets': true,
+            });
+          }
+          await openPicker(tester, theme: AppTheme.dark);
+          final bounds = tester.getRect(panel);
+          expect(
+            bounds.top,
+            greaterThanOrEqualTo(
+              size.height * (large ? .60 : .64) - 0.01,
+            ),
+          );
+          expect(
+            bounds.bottom,
+            lessThanOrEqualTo(size.height - padding.bottom - 8 + 0.01),
+          );
+          expectInside(tester.getRect(nextPalette), bounds);
+          expect(tester.getSize(nextPalette).height, large ? 56 : 48);
+          expect(nextPalette.hitTestable(), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
 
-    for (final (size, scale) in const [
-      (Size(360, 640), 1.0),
-      (Size(390, 844), 2.0),
+    for (final (size, padding, scale, locale, large) in const [
+      (Size(360, 640), FakeViewPadding.zero, 1.0, Locale('en'), false),
+      (Size(390, 844), FakeViewPadding.zero, 2.0, Locale('en'), false),
+      (
+        Size(360, 640),
+        FakeViewPadding(top: 24, bottom: 48),
+        1.0,
+        Locale('en'),
+        false,
+      ),
+      (
+        Size(360, 640),
+        FakeViewPadding(top: 24, bottom: 48),
+        1.0,
+        Locale('en'),
+        true,
+      ),
+      (
+        Size(384, 832),
+        FakeViewPadding(top: 49, bottom: 48),
+        2.0,
+        Locale('en'),
+        false,
+      ),
+      (
+        Size(384, 832),
+        FakeViewPadding(top: 49, bottom: 48),
+        1.0,
+        Locale('ar'),
+        false,
+      ),
+      (
+        Size(384, 832),
+        FakeViewPadding(top: 49, bottom: 48),
+        2.0,
+        Locale('ar'),
+        false,
+      ),
     ]) {
-      testWidgets('compact Color actions scroll on $size at ${scale}x', (
-        tester,
-      ) async {
-        tester.view.devicePixelRatio = 1;
-        tester.view.physicalSize = size;
-        addTearDown(tester.view.reset);
-        controller.selectModule(
-          registry.byId('chromatic_arachnid_lattice'),
-          animate: false,
-        );
-        await openPicker(tester, theme: AppTheme.dark, textScale: scale);
-        await tester.drag(row, const Offset(-20000, 0));
-        await tester.pumpAndSettle();
-        expect(choice(63).hitTestable(), findsOneWidget);
-        await tester.ensureVisible(nextPalette);
-        await tester.pumpAndSettle();
-        expectInside(tester.getRect(nextPalette), tester.getRect(panel));
-        final before = controller.params['colorScheme'];
-        await tester.tap(nextPalette);
-        await tester.pumpAndSettle();
-        expect(controller.params['colorScheme'], isNot(before));
-        final offset = find.byKey(const Key('paletteOffset'));
-        await tester.ensureVisible(offset);
-        await tester.pumpAndSettle();
-        expect(offset.hitTestable(), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      });
+      testWidgets(
+        'compact Color actions scroll on $size at ${scale}x '
+        '${locale.languageCode} (top ${padding.top}, large $large)',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = size;
+          tester.view.viewPadding = padding;
+          tester.view.padding = padding;
+          addTearDown(tester.view.reset);
+          if (large) {
+            SharedPreferences.setMockInitialValues({
+              'accessibility_large_targets': true,
+            });
+          }
+          controller.selectModule(
+            registry.byId('chromatic_arachnid_lattice'),
+            animate: false,
+          );
+          await expectNoOverflow(
+            () => openPicker(
+              tester,
+              theme: AppTheme.dark,
+              textScale: scale,
+              locale: locale,
+            ),
+            reason: '$size $scale x $locale',
+          );
+          expect(trigger.hitTestable(), findsOneWidget);
+          final position =
+              tester.state<ScrollableState>(scrollable).position;
+          position.jumpTo(position.maxScrollExtent);
+          await tester.pumpAndSettle();
+          expect(choice(63).hitTestable(), findsOneWidget);
+          await tester.ensureVisible(nextPalette);
+          await tester.pumpAndSettle();
+          expectInside(tester.getRect(nextPalette), tester.getRect(panel));
+          final before = controller.params['colorScheme'];
+          await tester.tap(nextPalette);
+          await tester.pumpAndSettle();
+          expect(controller.params['colorScheme'], isNot(before));
+          final offset = find.byKey(const Key('paletteOffset'));
+          await tester.ensureVisible(offset);
+          await tester.pumpAndSettle();
+          expect(offset.hitTestable(), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
 
     void setPhone(WidgetTester tester, Size size) {

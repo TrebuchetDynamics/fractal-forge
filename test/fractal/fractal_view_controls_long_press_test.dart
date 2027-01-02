@@ -22,102 +22,172 @@ import '../helpers/toolbar_panel_harness.dart';
 import '../helpers/viewer_test_app.dart';
 
 void main() {
-  for (final (size, scale, language) in const [
-    (Size(390, 844), 1.0, 'en'),
-    (Size(360, 640), 1.0, 'en'),
-    (Size(390, 844), 2.0, 'en'),
-    (Size(390, 844), 1.0, 'ar'),
-    (Size(390, 844), 2.0, 'ar'),
+  for (final (size, padding, scale, language, large) in const [
+    (Size(390, 844), FakeViewPadding.zero, 1.0, 'en', false),
+    (Size(360, 640), FakeViewPadding.zero, 1.0, 'en', false),
+    (Size(390, 844), FakeViewPadding.zero, 2.0, 'en', false),
+    (Size(390, 844), FakeViewPadding.zero, 1.0, 'ar', false),
+    (Size(390, 844), FakeViewPadding.zero, 2.0, 'ar', false),
+    (
+      Size(384, 832),
+      FakeViewPadding(top: 49, bottom: 48),
+      1.0,
+      'en',
+      false,
+    ),
+    (
+      Size(384, 832),
+      FakeViewPadding(top: 49, bottom: 48),
+      1.0,
+      'en',
+      true,
+    ),
+    (
+      Size(360, 640),
+      FakeViewPadding(top: 24, bottom: 48),
+      1.0,
+      'en',
+      false,
+    ),
+    (
+      Size(360, 640),
+      FakeViewPadding(top: 24, bottom: 48),
+      1.0,
+      'en',
+      true,
+    ),
+    (
+      Size(384, 832),
+      FakeViewPadding(top: 49, bottom: 48),
+      2.0,
+      'ar',
+      false,
+    ),
   ]) {
-    testWidgets('Random actions fit or scroll: $size ${scale}x $language', (
-      tester,
-    ) async {
-      tester.view
-        ..devicePixelRatio = 1
-        ..physicalSize = size;
-      addTearDown(tester.view.reset);
-      tester.platformDispatcher.textScaleFactorTestValue = scale;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      SharedPreferences.setMockInitialValues({});
-      await tester.pumpWidget(
-        await viewerTestApp(
-          locale: Locale(language),
-          theme: await viewerPhoneTheme(tester),
-          home: const FractalViewerScreen(),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await _revealTool(tester, 'viewerRandomFractalFab');
-      await tester.longPress(find.byKey(const Key('viewerRandomFractalFab')));
-      await tester.pumpAndSettle();
-      final panel = find.byKey(const Key('viewerPanel'));
-      final body = find.descendant(
-        of: panel,
-        matching: find.byType(SingleChildScrollView),
-      );
-      final l10n = AppLocalizations.of(tester.element(panel))!;
-      void checkIntro(String subtitle, Finder firstRow) {
-        final bounds = tester.getRect(panel);
-        final text = find.text(subtitle);
-        final paragraph = tester.renderObject<RenderParagraph>(text);
-        expect(paragraph.textAlign, TextAlign.start);
-        expect(
-          paragraph.textDirection,
-          language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+    testWidgets(
+      'Random actions fit or scroll: $size ${scale}x $language '
+      '(top ${padding.top}, large $large)',
+      (tester) async {
+        tester.view
+          ..devicePixelRatio = 1
+          ..physicalSize = size
+          ..viewPadding = padding
+          ..padding = padding;
+        addTearDown(tester.view.reset);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        SharedPreferences.setMockInitialValues(
+          large ? {'accessibility_large_targets': true} : {},
         );
-        final intro = tester.getRect(text);
-        expect(intro.left - bounds.left, closeTo(12, 1));
-        expect(bounds.right - intro.right, closeTo(12, 1));
-        expect(
-          tester.getRect(firstRow).top - intro.bottom,
-          greaterThanOrEqualTo(8),
+        await tester.pumpWidget(
+          await viewerTestApp(
+            locale: Locale(language),
+            theme: await viewerPhoneTheme(tester),
+            home: const FractalViewerScreen(),
+          ),
         );
-      }
-
-      checkIntro(
-        l10n.randomOptionsSubtitle,
-        find.byKey(const Key('randomOption_fractal')),
-      );
-      final fits = size.height == 844 && scale == 1 && language == 'en';
-      expect(
-        tester.getSize(panel).height,
-        lessThanOrEqualTo((size.height - 16) / 2),
-      );
-      for (final name in ['fractal', 'params', 'colors', 'categories']) {
-        final action = find.byKey(ValueKey('randomOption_$name'));
-        if (!fits) {
-          await tester.ensureVisible(action);
-          await tester.pumpAndSettle();
+        await tester.pumpAndSettle();
+        await _revealTool(tester, 'viewerRandomFractalFab');
+        expect(
+          find.byKey(const Key('viewerRandomFractalFab')).hitTestable(),
+          findsOneWidget,
+        );
+        await tester.longPress(find.byKey(const Key('viewerRandomFractalFab')));
+        await tester.pumpAndSettle();
+        final panel = find.byKey(const Key('viewerPanel'));
+        final body = find.descendant(
+          of: panel,
+          matching: find.byType(SingleChildScrollView),
+        );
+        final l10n = AppLocalizations.of(tester.element(panel))!;
+        void checkIntro(String subtitle, Finder firstRow) {
+          final bounds = tester.getRect(panel);
+          final text = find.text(subtitle);
+          final paragraph = tester.renderObject<RenderParagraph>(text);
+          expect(paragraph.textAlign, TextAlign.start);
+          expect(
+            paragraph.textDirection,
+            language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          );
+          final intro = tester.getRect(text);
+          expect(intro.left - bounds.left, closeTo(12, 1));
+          expect(bounds.right - intro.right, closeTo(12, 1));
+          expect(
+            tester.getRect(firstRow).top - intro.bottom,
+            greaterThanOrEqualTo(8),
+          );
         }
-        final bounds = tester.getRect(action);
-        expect(tester.getRect(body).intersect(bounds), bounds, reason: name);
-        expect(action.hitTestable(), findsOneWidget);
-      }
-      final last = find.byKey(const Key('randomOption_categories'));
-      if (fits) {
-        await tester.tap(find.byTooltip('Expand'));
-        await tester.pumpAndSettle();
-        expect(
-          tester.getRect(panel).bottom - tester.getRect(last).bottom,
-          inInclusiveRange(0, 24),
+
+        final viewportHeight =
+            size.height - padding.top - padding.bottom - 16;
+        final randomLimit = viewportHeight * .6;
+        final fits =
+            size.height >= 832 && scale == 1 && language == 'en';
+        ScrollableState optionsScroll() => tester.state<ScrollableState>(
+              find.descendant(of: body, matching: find.byType(Scrollable)),
+            );
+        checkIntro(
+          l10n.randomOptionsSubtitle,
+          find.byKey(const Key('randomOption_fractal')),
         );
-      }
-      await tester.tap(last);
-      await tester.pumpAndSettle();
-      expect(find.text(l10n.randomCategoriesTitle), findsOneWidget);
-      checkIntro(
-        l10n.randomCategoriesSubtitle,
-        find.byType(CheckboxListTile).first,
-      );
-      if (fits) {
-        expect(tester.getSize(panel).height, (size.height - 16) / 2);
-        final category = find.byType(CheckboxListTile).last;
-        await tester.ensureVisible(category);
+        final optionsHeight = tester.getSize(panel).height;
+        expect(optionsHeight, lessThanOrEqualTo(randomLimit + 0.01));
+        final optionsPosition = optionsScroll().position;
+        if (fits) {
+          expect(optionsPosition.maxScrollExtent, 0);
+          expect(optionsHeight, lessThan(randomLimit));
+        } else if (optionsPosition.maxScrollExtent > 0) {
+          expect(optionsHeight, closeTo(randomLimit, 0.01));
+        }
+        for (final name in ['fractal', 'params', 'colors', 'categories']) {
+          final action = find.byKey(ValueKey('randomOption_$name'));
+          if (!fits) {
+            await tester.ensureVisible(action);
+            await tester.pumpAndSettle();
+          }
+          final bounds = tester.getRect(action);
+          expect(tester.getRect(body).intersect(bounds), bounds, reason: name);
+          expect(action.hitTestable(), findsOneWidget);
+        }
+        expect(
+          find.byKey(const Key('viewerRandomFractalFab')).hitTestable(),
+          findsOneWidget,
+        );
+        final last = find.byKey(const Key('randomOption_categories'));
+        if (fits) {
+          await tester.tap(find.byTooltip('Expand'));
+          await tester.pumpAndSettle();
+          expect(
+            tester.getRect(panel).bottom - tester.getRect(last).bottom,
+            inInclusiveRange(0, 24),
+          );
+        }
+        await tester.ensureVisible(last);
         await tester.pumpAndSettle();
-        expect(category.hitTestable(), findsOneWidget);
-      }
-      expect(tester.takeException(), isNull);
-    });
+        await tester.tap(last);
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.randomCategoriesTitle), findsOneWidget);
+        checkIntro(
+          l10n.randomCategoriesSubtitle,
+          find.byType(CheckboxListTile).first,
+        );
+        final categoriesHeight = tester.getSize(panel).height;
+        expect(categoriesHeight, lessThanOrEqualTo(randomLimit + 0.01));
+        final categoriesPosition = optionsScroll().position;
+        if (categoriesPosition.maxScrollExtent == 0) {
+          expect(categoriesHeight, lessThan(randomLimit));
+        } else {
+          expect(categoriesHeight, closeTo(randomLimit, 0.01));
+        }
+        if (fits) {
+          final category = find.byType(CheckboxListTile).last;
+          await tester.ensureVisible(category);
+          await tester.pumpAndSettle();
+          expect(category.hitTestable(), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   testWidgets('long-pressing Mix offers category selection', (tester) async {
