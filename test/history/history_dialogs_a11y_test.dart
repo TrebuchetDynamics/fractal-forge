@@ -43,8 +43,7 @@ Future<void> _pumpWithEnabledHeader(
       ],
       child: MaterialApp(
         theme: largeTargets
-            ? AppTheme.dark.copyWith(
-                visualDensity: const VisualDensity(horizontal: 4, vertical: 4))
+            ? AppTheme.withLargeTargets(AppTheme.dark)
             : AppTheme.dark,
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -77,6 +76,9 @@ void main() {
       (tester) async {
     await _pumpWithEnabledHeader(tester,
         largeTargets: true, size: const Size(320, 568));
+    await expectLater(tester, meetsGuideline(const MinimumTapTargetGuideline(
+      size: Size.square(56), link: 'docs/engineering/UI_GUIDELINES.md',
+    )));
     for (final name in ['Go back', 'Save as favorite']) {
       final rect = tester.getRect(find.byTooltip(name).first);
       expect(rect.width, greaterThanOrEqualTo(56), reason: name);

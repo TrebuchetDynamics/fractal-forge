@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/rendering/compare_renderer.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -65,10 +66,7 @@ void main() {
       await tester.pumpWidget(ChangeNotifierProvider.value(
         value: a,
         child: MaterialApp(
-          theme: ThemeData(
-              visualDensity: large
-                  ? const VisualDensity(horizontal: 4, vertical: 4)
-                  : VisualDensity.standard),
+          theme: large ? AppTheme.withLargeTargets(AppTheme.dark) : AppTheme.dark,
           locale: const Locale('es'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

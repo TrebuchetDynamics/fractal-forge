@@ -74,7 +74,7 @@ class _SectionHeader extends StatelessWidget {
       canRequestFocus: false,
       borderRadius: BorderRadius.circular(8),
       onTap: toggle,
-      child: _buildRow(theme.colorScheme, badgeLabel, badgeStyle),
+      child: _buildRow(context, badgeLabel, badgeStyle),
     );
     final header = Semantics(
       header: true,
@@ -101,9 +101,12 @@ class _SectionHeader extends StatelessWidget {
   }
 
   Widget _buildRow(
-      ColorScheme colors, String badgeLabel, TextStyle badgeStyle) {
+      BuildContext context, String badgeLabel, TextStyle badgeStyle) {
+    final colors = Theme.of(context).colorScheme;
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: BoxConstraints(
+        minHeight: AccessibleSizing.themedTouchTarget(context),
+      ),
       child: Padding(
         padding: const EdgeInsets.only(
           top: AppSpacing.md,
@@ -187,7 +190,7 @@ class _CategoryFilterRail extends StatefulWidget {
 }
 
 class _CategoryFilterRailState extends State<_CategoryFilterRail> {
-  static const _buttonWidth = 48.0;
+  double get _buttonWidth => AccessibleSizing.themedTouchTarget(context);
   final ScrollController _controller = ScrollController();
   bool _canScrollBack = false;
   bool _canScrollForward = false;
@@ -300,7 +303,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
       tooltip: label,
       onPressed: onTap,
       style: IconButton.styleFrom(
-        minimumSize: const Size.square(_buttonWidth),
+        minimumSize: Size.square(_buttonWidth),
         shape: const CircleBorder(),
         backgroundColor: colors.surface.withValues(alpha: 0.96),
         side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.7)),
@@ -530,6 +533,7 @@ class _SimpleIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final target = AccessibleSizing.themedTouchTarget(context);
     return Semantics(
       button: true,
       selected: isActive,
@@ -542,8 +546,8 @@ class _SimpleIconButton extends StatelessWidget {
           onTap: onTap,
           child: AnimatedContainer(
             duration: AppAnimations.fast,
-            width: 48,
-            height: 48,
+            width: target,
+            height: target,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: isActive
@@ -606,7 +610,9 @@ class _DimChip extends StatelessWidget {
           onTap: onTap,
           builder: (isPressed) => AnimatedContainer(
             duration: AppAnimations.fast,
-            constraints: const BoxConstraints(minHeight: 48),
+            constraints: BoxConstraints(
+              minHeight: AccessibleSizing.themedTouchTarget(context),
+            ),
             // The decoration adds its border to the padding. Keep the total
             // inset unchanged so the thicker outline doesn't resize the chip.
             padding: EdgeInsets.symmetric(
@@ -660,7 +666,6 @@ Key _catalogEntryKey(String part, String catalogId, bool startHere) {
   return Key('catalog${familyPart}_$catalogId');
 }
 
-const _catalogGridControlSize = 48.0;
 const _catalogGridBorderWidth = 1.0;
 
 String _catalogMetadata(CatalogEntry entry, AppLocalizations l10n) {
@@ -921,8 +926,8 @@ class _CatalogMathDetailsButton extends StatelessWidget {
     return IconButton(
       key: _catalogEntryKey('MathDetails', entry.catalogId, startHere),
       tooltip: l10n.catalogMathDetails,
-      constraints: const BoxConstraints.tightFor(
-          width: _catalogGridControlSize, height: _catalogGridControlSize),
+      constraints: BoxConstraints.tight(
+          Size.square(AccessibleSizing.themedTouchTarget(context))),
       padding: const EdgeInsets.all(8),
       icon: Container(
         width: 32,
@@ -961,6 +966,7 @@ class _CatalogFavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final size = Size.square(AccessibleSizing.themedTouchTarget(context));
     final label =
         isFavorite ? l10n.viewerRemoveFromFavorites : l10n.viewerAddToFavorites;
     return Semantics(
@@ -969,13 +975,12 @@ class _CatalogFavoriteButton extends StatelessWidget {
         key: _catalogEntryKey('Favorite', catalogId, startHere),
         tooltip: label,
         onPressed: onPressed,
-        constraints: const BoxConstraints.tightFor(
-            width: _catalogGridControlSize, height: _catalogGridControlSize),
+        constraints: BoxConstraints.tight(size),
         padding: const EdgeInsets.all(8),
         style: IconButton.styleFrom(
           backgroundColor: Colors.transparent,
-          minimumSize: const Size.square(48),
-          maximumSize: const Size.square(48),
+          minimumSize: size,
+          maximumSize: size,
           padding: const EdgeInsets.all(8),
           tapTargetSize: MaterialTapTargetSize.padded,
           visualDensity: VisualDensity.standard,

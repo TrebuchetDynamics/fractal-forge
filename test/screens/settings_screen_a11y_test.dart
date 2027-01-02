@@ -51,8 +51,10 @@ Future<AccessibilityService> _pumpScreen(
             value: accessibility),
         ChangeNotifierProvider<RendererSettingsService>.value(value: settings),
       ],
-      child: MaterialApp(
-        theme: theme ?? AppTheme.dark,
+      builder: (context, _) => MaterialApp(
+        theme: context.watch<AccessibilityService>().largeTargetsEnabled
+            ? AppTheme.withLargeTargets(theme ?? AppTheme.dark)
+            : theme ?? AppTheme.dark,
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

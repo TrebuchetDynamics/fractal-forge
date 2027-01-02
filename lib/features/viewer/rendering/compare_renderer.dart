@@ -130,8 +130,7 @@ class CompareRenderer extends StatelessWidget {
         final width = constraints.maxWidth;
         final clamped = divider.clamp(0.05, 0.95);
         final x = width * clamped;
-        final targetWidth = AccessibleSizing.minTouchTarget +
-            Theme.of(context).visualDensity.baseSizeAdjustment.dx.clamp(0, 8);
+        final targetWidth = AccessibleSizing.themedTouchTarget(context);
 
         return Stack(
           children: [

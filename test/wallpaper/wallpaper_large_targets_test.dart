@@ -12,13 +12,7 @@ void main() {
     // Match FlutterFractalsApp's largeTargetsEnabled theme, without enlarging
     // text: large labels must not accidentally mask an undersized hit target.
     await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.dark.copyWith(
-        visualDensity: const VisualDensity(
-          horizontal: VisualDensity.maximumDensity,
-          vertical: VisualDensity.maximumDensity,
-        ),
-        materialTapTargetSize: MaterialTapTargetSize.padded,
-      ),
+      theme: AppTheme.withLargeTargets(AppTheme.dark),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(

@@ -404,18 +404,25 @@ void main() {
       for (final scale in [1.0, 2.0, 3.0]) {
         testWidgets('filter header accounts for large-target density contrast=$highContrast scale=$scale',
             (tester) async {
-          final theme = (highContrast ? AppTheme.highContrast : AppTheme.dark)
-              .copyWith(visualDensity: const VisualDensity(horizontal: 4, vertical: 4));
+          final theme = AppTheme.withLargeTargets(
+            highContrast ? AppTheme.highContrast : AppTheme.dark,
+          );
           await expectNoOverflow(
             () => _pumpCatalog(tester, size: const Size(320, 780),
                 textScale: scale, theme: theme),
             reason: 'The search prefix icon grows with the app large-target theme',
           );
+          await expectLater(tester, meetsGuideline(const MinimumTapTargetGuideline(
+            size: Size.square(56), link: 'docs/engineering/UI_GUIDELINES.md',
+          )));
           final header = tester.renderObject<RenderSliver>(
               find.byKey(const Key('catalogPinnedFilterBar')));
           final search = tester.getSize(find.byKey(const Key('catalogSearchField')));
-          expect(search.height, greaterThanOrEqualTo(64));
-          expect(header.geometry!.maxPaintExtent, greaterThanOrEqualTo(search.height + 112));
+          expect(search.height, greaterThanOrEqualTo(56));
+          expect(
+            header.geometry!.maxPaintExtent,
+            greaterThanOrEqualTo(search.height + 2 * 56 + 16),
+          );
         });
       }
     }

@@ -726,10 +726,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
         _ => throw StateError('Unknown theme'),
       };
       final theme = inputs['large_targets'] == true
-          ? baseTheme.copyWith(
-              visualDensity: const VisualDensity(horizontal: 4, vertical: 4),
-              materialTapTargetSize: MaterialTapTargetSize.padded,
-            )
+          ? AppTheme.withLargeTargets(baseTheme)
           : baseTheme;
       final fakeExport = _ReportExportService();
       final isolated = state.startsWith('presets-') ||
